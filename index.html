@@ -481,6 +481,19 @@ nav button{font-size:11px;padding:0 2px}
 #game.lay-b .gscreen.tmode~* {}
 #game.lay-b .ghud{left:20%;right:20%}#game.lay-b .gdlg{left:21%;right:21%}
 #game.lay-b.ui-min .gside,#game.lay-b.ui-min .gpill{opacity:0;pointer-events:none}#game .gside,#game .gpill{transition:opacity .25s}
+#game.lay-b{background:#000}
+#game.lay-b .gtitle .menu{align-self:center;min-width:30%;max-width:34%}#game.lay-b .gtitle{padding-top:calc(var(--sh)*.08)}
+#game.lay-b .gcons{border-radius:0;box-shadow:none;background:#000}
+#game.lay-b .gsbox{left:0;top:0}
+#game.lay-b .gscreen{border-radius:0;box-shadow:none}
+#game.lay-b .gscreen::after{display:none}
+#game.lay-b .gtop{left:50%;right:auto;top:calc(4px + env(safe-area-inset-top,0px));transform:translateX(-50%);gap:6px;z-index:40;opacity:.8}
+#game.lay-b .gtop button{min-height:26px;font-size:11px;padding:0 10px;background:rgba(0,0,0,.45)}
+#game.lay-b .gtop label{font-size:0;gap:0}#game.lay-b .gtop input[type=range]{width:70px}
+#game.lay-b.ui-min .gtop{opacity:0;pointer-events:none}
+#game.lay-b .gleft{left:calc(var(--u)*6 + env(safe-area-inset-left,0px))}#game.lay-b .gright{right:calc(var(--u)*6 + env(safe-area-inset-right,0px))}
+#game.lay-b #gbalb{left:calc(var(--u)*6 + env(safe-area-inset-left,0px))}#game.lay-b #gbsnd{right:calc(var(--u)*6 + env(safe-area-inset-right,0px))}
+#game.lay-b .gpow{right:calc(2px + env(safe-area-inset-right,0px));top:42%}
 /* Kampf im Breitbild: links Feld + Text, rechts 6 Antworten */
 #game .gbattle{display:grid;grid-template-columns:57% 43%;grid-template-rows:1fr auto}
 #game .gbfield{grid-column:1;grid-row:1;min-height:0;flex:none}
@@ -801,7 +814,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     </div>
     <div class="gsbox">
       <div class="gscreen" id="gscreen">
-        <canvas id="gcv" width="288" height="162"></canvas>
+        <canvas id="gcv" width="420" height="162"></canvas>
         <div class="ghud"><span class="gpill2" id="ghpp"></span><span class="gpill2" id="galb"></span></div>
         <div class="gban" id="gban"></div>
         <div class="gdlg" id="gdlg" hidden><span class="who" id="gdwho"></span><span id="gdtxt"></span><span class="more">▼</span></div>
@@ -2147,7 +2160,7 @@ show('home');
 const $=s=>document.querySelector(s);
 const cv=$('#gcv'),cx=cv.getContext('2d');cx.imageSmoothingEnabled=false;
 const bc=$('#gbc'),bx=bc.getContext('2d');bx.imageSmoothingEnabled=false;
-const T=16,VW=18,VH=10,CW=288,CH=162;let W=26,H=20;
+const T=16,VH=10,CH=162;let CW=288,VW=18,W=26,H=20;
 const KEY='kanaquest.v3';
 let S={area:'oma',x:5,y:7,dir:'down',hp:6,found:{},srs:{},qn:0,dh:[],recent:[],badges:{},flags:{},chests:{},fox:{},monks:{},snd:true,vol:.6};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -3383,12 +3396,17 @@ function fit(){
   const vw=window.innerWidth,vh=window.innerHeight,rot=vh>vw*1.05,Wd=rot?vh:vw,Hd=rot?vw:vh;
   $('#gstage').classList.toggle('rot',rot);
   const g=$('#game'),c=$('#gcons');let cw,ch,u,sh,sw,side=0;
-  if(S.lay==='b'){sw=Math.min(Wd-14,(Hd-44)*16/9);sh=sw*9/16;u=sh/85;cw=sw+u*5;ch=sh+u*5}
+  let ncw=288;
+  if(S.lay==='b'){sw=Wd;sh=Hd;u=Math.min(sh/85,sw/150);cw=sw;ch=sh;ncw=Math.max(288,Math.min(420,Math.round(CH*sw/sh)))}
   else{ch=Math.min(Hd-46,(Wd-14)/2.35,560);cw=ch*2.35;u=ch/100;sh=ch*.74;sw=sh*16/9;side=(cw-sw-u*10)/2}
-  c.style.width=cw+'px';c.style.height=ch+'px';c.style.marginTop='34px';
+  CW=ncw;VW=Math.ceil(CW/T)+1;cv.style.width=(cv.width/CW*100)+'%';cv.style.right='auto'
+  c.style.width=cw+'px';c.style.height=ch+'px';c.style.marginTop=S.lay==='b'?'0':'34px';
   g.style.setProperty('--u',u+'px');g.style.setProperty('--sh',sh+'px');g.style.setProperty('--sw',sw+'px');g.style.setProperty('--side',side+'px');
 }
-$('#glay').addEventListener('click',()=>{S.lay=S.lay==='b'?'a':'b';save();applyLook();fit()});
+function fullOn(){try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen({navigationUI:'hide'}).then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
+function fullOff(){try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}catch(e){}}
+document.addEventListener('fullscreenchange',()=>{if(OPEN)setTimeout(fit,120)});
+$('#glay').addEventListener('click',()=>{S.lay=S.lay==='b'?'a':'b';save();applyLook();if(S.lay==='b')fullOn();else fullOff();fit()});
 window.addEventListener('resize',()=>{if(OPEN)fit()});window.addEventListener('orientationchange',()=>setTimeout(()=>{if(OPEN)fit()},200));
 function power(on){
   powered=on;$('#game').classList.toggle('on',on);bootT.forEach(clearTimeout);bootT=[];
@@ -3396,6 +3414,7 @@ function power(on){
     if(B){$('#gbattle').hidden=true;B=null}
     dq=[];if(typing){clearInterval(typing.t);typing=null}$('#gdlg').hidden=true;$('#galbum').hidden=true;$('#gtitle').classList.remove('show');$('#gboot').className='gboot';
     moving=null;petMove=null;held=null;GOD=null;if(FOX&&FOX.run)FOX.run=null;mode='off';$('#gscreen').classList.add('tmode');music(null);save();return}
+  if(S.lay==='b')fullOn();
   audioInit();music(null);mode='boot';const bt=$('#gboot');bt.className='gboot';void bt.offsetWidth;bt.className='gboot go';
   bootT.push(setTimeout(()=>sfx('boot'),1550));
   bootT.push(setTimeout(()=>bt.classList.add('out'),3000));
@@ -3477,7 +3496,7 @@ window.GAME={
     applyLook();fit();power(false);
     if(!rafOn){rafOn=true;requestAnimationFrame(frame)}
   },
-  close(){if(powered)power(false);OPEN=false;held=null;music(null);try{AC&&AC.suspend&&AC.suspend()}catch(e){}}
+  close(){fullOff();if(powered)power(false);OPEN=false;held=null;music(null);try{AC&&AC.suspend&&AC.suspend()}catch(e){}}
 };
 if(!$('#game').hidden)GAME.open();
 }
