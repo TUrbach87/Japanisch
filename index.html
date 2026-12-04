@@ -6,7 +6,7 @@
 <title>Japanisch-Quiz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700&family=Shippori+Mincho:wght@500;700&family=Yuji+Syuku&family=DotGothic16&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700&family=Shippori+Mincho:wght@500;700&family=Yuji+Syuku&family=DotGothic16&family=Potta+One&display=swap" rel="stylesheet">
 <style>
 /* VOICE: freundliches Übungsheft, ruhig und ermutigend
    IDEA: japanisches Schreibübungsheft (Kästchen mit Hilfslinien) und roter Hanko-Stempel als Note
@@ -338,11 +338,14 @@ nav button{font-size:11px;padding:0 2px}
 #game .gab button{position:absolute;width:calc(var(--u)*17);height:calc(var(--u)*17);border-radius:50%;border:0;background:#d9381e;color:#fff;font-size:calc(var(--u)*6);box-shadow:0 4px 0 #7a1a0a;touch-action:manipulation;font-family:inherit}
 #game .gab .a{right:0;top:0}#game .gab .b{left:0;bottom:0;background:#b8322a}
 #game .gab button:active{transform:translateY(3px);box-shadow:0 1px 0 #7a1a0a}
-#game .gpow{position:absolute;right:calc(var(--u)*-2.2);top:18%;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0;font-family:inherit;color:#c9d0f0;font-size:calc(var(--u)*2.6);touch-action:manipulation}
-#game .gpow .sw{width:calc(var(--u)*4.4);height:calc(var(--u)*14);border-radius:99px;background:#101528;box-shadow:inset 0 2px 4px #000,0 0 0 2px #3a4a8a;position:relative}
-#game .gpow .sw::after{content:"";position:absolute;left:12%;width:76%;height:44%;top:52%;border-radius:99px;background:#9aa4d0;transition:top .2s}
-#game.on .gpow .sw::after{top:4%;background:#7aff9a;box-shadow:0 0 6px #7aff9a}
-#game .gpow b{writing-mode:vertical-rl;font-weight:normal;letter-spacing:.1em}
+#game .gpow{position:absolute;left:calc(var(--side)/2);bottom:calc(var(--u)*7);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.9);border:0;background:none;padding:calc(var(--u)*1);font-family:inherit;touch-action:manipulation;cursor:pointer;z-index:6}
+#game .gpow .pl{display:flex;justify-content:space-between;width:100%;font-size:calc(var(--u)*2.2);letter-spacing:.12em;color:color-mix(in srgb,var(--kt) 55%,var(--k3));text-shadow:0 -1px 0 rgba(0,0,0,.35)}
+#game .gpow .psw{position:relative;display:block;width:calc(var(--u)*17);height:calc(var(--u)*5);border-radius:calc(var(--u)*2.5);background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.3));box-shadow:inset 0 calc(var(--u)*.6) calc(var(--u)*1) rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.3)}
+#game .gpow .psw::after{content:"";position:absolute;top:12%;left:4%;width:46%;height:76%;border-radius:calc(var(--u)*1.6);background:repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px) center/58% 60% no-repeat,linear-gradient(var(--k1),var(--k3));box-shadow:0 calc(var(--u)*.5) calc(var(--u)*.8) rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.45);transition:left .22s cubic-bezier(.5,1.6,.5,1)}
+#game.on .gpow .psw::after{left:50%}
+
+#game .gpow b{font-weight:normal;font-size:calc(var(--u)*2.3);letter-spacing:.2em;color:color-mix(in srgb,var(--kt) 55%,var(--k3));text-shadow:0 -1px 0 rgba(0,0,0,.35)}
+#game .gpow .pl i{font-style:normal;transition:color .2s}#game.on .gpow .pl i:last-child{color:#2fd36a;text-shadow:0 0 4px rgba(47,211,106,.7)}#game:not(.on) .gpow .pl i:first-child{color:var(--kt)}
 /* Einschalten und Titel */
 #game .gboot{position:absolute;inset:0;z-index:20;background:#000;display:none;align-items:center;justify-content:center;overflow:hidden}
 #game .gboot.go{display:flex}#game .gboot canvas{width:100%;height:100%;object-fit:contain;display:block}
@@ -355,7 +358,7 @@ nav button{font-size:11px;padding:0 2px}
 #game .gtitle{position:absolute;inset:0;z-index:15;display:none;flex-direction:column;justify-content:space-between;align-items:center;padding:5% 4% 4%;pointer-events:none}
 #game .gtitle.show{display:flex;animation:gfadein .8s}
 #game .gtitle .tt{text-align:center;color:#fff;text-shadow:0 2px 0 #7a1a2a,0 0 8px rgba(120,20,40,.6),2px 0 0 #7a1a2a,-2px 0 0 #7a1a2a,0 -2px 0 #7a1a2a}
-#game .gtitle .tt b{display:block;font-size:calc(var(--sh)*.13);line-height:1;font-family:"Zen Maru Gothic",sans-serif;font-weight:900}
+#game .gtitle .tt{font-family:"Potta One","Zen Maru Gothic",sans-serif}#game .gtitle .tt b{display:block;font-size:calc(var(--sh)*.14);line-height:1.05;font-family:"Potta One","Zen Maru Gothic",sans-serif;font-weight:400;letter-spacing:.02em}
 #game .gtitle .tt span{display:block;font-size:calc(var(--sh)*.06);margin-top:2px}
 #game .gtitle .tt em{display:block;font-style:normal;font-size:calc(var(--sh)*.045);color:#ffe0ea;margin-top:2px}
 #game .gscreen.tmode .ghud,#game .gscreen.tmode .gban{display:none}
@@ -465,9 +468,6 @@ nav button{font-size:11px;padding:0 2px}
 #game .gab button:active{transform:translateY(2px);box-shadow:0 2px 0 var(--kbd)}
 #game .gpill{position:absolute;top:calc(var(--u)*9);min-height:calc(var(--u)*7);min-width:0;padding:0 calc(var(--u)*3.6);font-size:calc(var(--u)*3);background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.45));color:var(--kt);box-shadow:0 calc(var(--u)*.8) 0 rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.18);letter-spacing:.08em;z-index:5}
 #game #gbalb{left:calc(var(--u)*12)}#game #gbsnd{right:calc(var(--u)*12)}
-#game .gpow{right:calc(var(--u)*-1.6);top:24%;color:var(--kt)}
-#game .gpow b{display:none}
-#game .gpow .sw{width:calc(var(--u)*3);height:calc(var(--u)*14)}
 /* Vollbild */
 #game.lay-b .gcons{border-radius:calc(var(--u)*7);background:linear-gradient(#202638,#10131d)}
 #game.lay-b .gsh,#game.lay-b .gscrew,#game.lay-b .gspk,#game.lay-b .gbrand{display:none}
@@ -494,7 +494,7 @@ nav button{font-size:11px;padding:0 2px}
 #game.lay-b.ui-min .gtop{opacity:0;pointer-events:none}
 #game.lay-b .gleft{left:calc(var(--u)*6 + env(safe-area-inset-left,0px))}#game.lay-b .gright{right:calc(var(--u)*6 + env(safe-area-inset-right,0px))}
 #game.lay-b #gbalb{left:calc(var(--u)*6 + env(safe-area-inset-left,0px))}#game.lay-b #gbsnd{right:calc(var(--u)*6 + env(safe-area-inset-right,0px))}
-#game.lay-b .gpow{right:calc(2px + env(safe-area-inset-right,0px));top:42%}
+#game.lay-b .gpow{left:auto;bottom:auto;transform:none;right:calc(var(--u)*5 + env(safe-area-inset-right,0px));top:calc(var(--u)*16);opacity:.75;z-index:28;background:rgba(0,0,0,.35);border-radius:calc(var(--u)*2.5)}#game.lay-b .gpow .pl,#game.lay-b .gpow b{color:#fff;text-shadow:none}#game.lay-b.ui-min .gpow{opacity:0;pointer-events:none}
 /* Kampf im Breitbild: links Feld + Text, rechts 6 Antworten */
 #game .gbattle{display:grid;grid-template-columns:57% 43%;grid-template-rows:1fr auto}
 #game .gbfield{grid-column:1;grid-row:1;min-height:0;flex:none}
@@ -669,8 +669,8 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
       <button class="sw" id="hint"><span>Romaji-Hilfe bei Vokabeln und Sätzen</span><i></i></button>
       <button class="sw" id="auto"><span>Nach jeder Antwort automatisch vorlesen</span><i></i></button>
     </div>
-    <h2>Kana-Abenteuer</h2>
-    <button class="cat" id="gameban"><span class="sq jp">冒</span><span class="txt"><b>Spielen: Kana-Abenteuer</b><small>Hol die gestohlene Schrift von Mojikui zurück</small></span></button>
+    <h2>Kana Quest</h2>
+    <button class="cat" id="gameban"><span class="sq jp">冒</span><span class="txt"><b>Spielen: Kana Quest</b><small>Die gestohlenen Zeichen – hol sie von Mojikui zurück</small></span></button>
     <h2>Lernpfad</h2>
     <button class="cat" id="pathban"></button>
     <h2>Eigene Mischung</h2>
@@ -807,7 +807,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
   <div class="gtop"><button id="gback">← Zurück</button><button id="glay" class="glay">⛶ Vollbild</button><label>Lautstärke <input type="range" id="gvol" min="0" max="100" value="60" aria-label="Lautstärke"></label></div>
   <div class="gcons" id="gcons">
     <span class="gsh l"></span><span class="gsh r"></span>
-    <span class="gscrew" style="left:7%;top:12%"></span><span class="gscrew" style="right:7%;top:12%"></span><span class="gscrew" style="left:9%;bottom:10%"></span><span class="gscrew" style="right:9%;bottom:10%"></span>
+    <span class="gscrew" style="left:7%;top:12%"></span><span class="gscrew" style="right:7%;top:12%"></span><span class="gscrew" style="right:9%;bottom:10%"></span>
     <button class="gpill" id="gbalb">ALBUM</button><button class="gpill" id="gbsnd" aria-label="Ton an oder aus">♪ AN</button>
     <div class="gspk"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="gside gleft">
@@ -825,17 +825,17 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
           <div class="gbopts" id="gbopts"></div>
         </div>
         <div class="galbum" id="galbum" hidden></div>
-        <div class="gtitle" id="gtitle"><div class="tt"><b>Japan in Gefahr</b><span>Das Kana-Abenteuer</span><em>かなクエスト</em></div><div class="menu" id="gmenu"><button data-m="0" class="sel">Spiel starten<small id="gmsub"></small></button><button data-m="1">Album<small>Erfolge und Sammlung</small></button></div></div>
+        <div class="gtitle" id="gtitle"><div class="tt"><b>Kana Quest</b><span>Die gestohlenen Zeichen</span><em>かなクエスト</em></div><div class="menu" id="gmenu"><button data-m="0" class="sel">Spiel starten<small id="gmsub"></small></button><button data-m="1">Album<small>Erfolge und Sammlung</small></button></div></div>
         <div class="gboot" id="gboot"><canvas id="gbootc" width="720" height="405"></canvas></div>
         <div class="gfade" id="gfade"></div>
-        <div class="goff" id="goff">Schalte die Konsole<br>rechts mit AN/AUS ein</div>
+        <div class="goff" id="goff">Schiebe den POWER-Schalter<br>auf AN</div>
       </div>
       <div class="gbrand"><span><span class="gled"></span>POWER</span><b>かなクエスト</b><span>Thanur Games</span></div>
     </div>
     <div class="gside gright">
       <div class="gab"><button class="b" id="gbb" aria-label="B-Knopf">B</button><button class="a" id="gba" aria-label="A-Knopf">A</button></div>
     </div>
-    <button class="gpow" id="gpow" aria-label="Konsole ein- oder ausschalten"><span class="sw"></span><b>AN/AUS</b></button>
+    <button class="gpow" id="gpow" aria-label="Konsole ein- oder ausschalten"><span class="pl"><i>AUS</i><i>AN</i></span><span class="psw"></span><b>POWER</b></button>
   </div>
  </div>
 </section>
@@ -2023,7 +2023,7 @@ function renderCustom(){
   $('#coversel').innerHTML=srt(COVERS,'cover').map(([k,n])=>{const ow=owns('cover',k);return `<button class="chip${ow?'':' locked'}" data-cv="${k}" aria-pressed="${(cfg.cover||'std')===k}"${ow?'':` data-lv="${reqLv('cover',k)}"`}><span class="cvdot cv-${k}"></span>${n}${ow?'':LK(reqLv('cover',k))}</button>`}).join('');
   $('#mascsel').innerHTML=srt(MASC,'masc').map(([k,v])=>{const ow=owns('masc',k);return `<button class="chip mchip${ow?'':' locked'}" data-c="${k}" aria-pressed="${cfg.masc===k}"${ow?'':` data-lv="${reqLv('masc',k)}"`}>${mascot(k,'happy')}${v.name}${ow?'':`<span class="lkb">Lv ${reqLv('masc',k)}</span>`}</button>`}).join('')+`<button class="chip" data-c="off" aria-pressed="${!m}">Aus</button>`;
   $('#placc').innerHTML=srt(ACC,'acc').map(([k,n])=>{const ow=owns('acc',k);return `<button class="chip mchip${ow?'':' locked'}" data-a="${k}" aria-pressed="${(P.acc||'none')===k}"${ow?'':` data-lv="${reqLv('acc',k)}"`}>${player('happy','',{...P,acc:k})}${n}${ow?'':LK(reqLv('acc',k))}</button>`}).join('');
-  const MF=cfg.mh||{},nf=MH.filter(c=>MF[c.id]).length;$('#mhcount').textContent=`${nf} von ${MH.length} Gullideckel-Karten gefunden. Die Deckel sind im Kana-Abenteuer versteckt und blitzen kurz auf, wenn du in der Nähe bist.`;
+  const MF=cfg.mh||{},nf=MH.filter(c=>MF[c.id]).length;$('#mhcount').textContent=`${nf} von ${MH.length} Gullideckel-Karten gefunden. Die Deckel sind in Kana Quest versteckt und blitzen kurz auf, wenn du in der Nähe bist.`;
   $('#mhgrid').innerHTML=MH.map(c=>MF[c.id]?`<button class="mhg" data-mh="${c.id}">${mhSVG(c)}${c.n}</button>`:`<button class="mhg no" disabled><span class="q">?</span>${MHAREA[c.area]}</button>`).join('');
   document.querySelectorAll('#rew .chip').forEach(b=>b.classList.replace('chip','rcard'));
 }
@@ -2094,7 +2094,7 @@ $('#stage').addEventListener('click',()=>{
   else{dlg.step=0;dlg.i++;$('#stage').innerHTML=duo('happy','idle','joy','tap')}
   heroTalk();clearTimeout(stT);stT=setTimeout(()=>{$('#stage').innerHTML=duo('happy','idle','happy','idle')},1500)});
 $('#plsel').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;PL().g=b.dataset.g;save();renderRew()});
-const lockedMsg=b=>{if(b.dataset.lv){toast(+b.dataset.lv>=99?'Das ist ein Schatz aus dem Kana-Abenteuer. Folge dem weißen Fuchs!':`Wird ab Level ${b.dataset.lv} freigeschaltet. Du bist gerade Level ${level()}.`);return true}return false};
+const lockedMsg=b=>{if(b.dataset.lv){toast(+b.dataset.lv>=99?'Das ist ein Schatz aus Kana Quest. Folge dem weißen Fuchs!':`Wird ab Level ${b.dataset.lv} freigeschaltet. Du bist gerade Level ${level()}.`);return true}return false};
 $('#mhgrid').addEventListener('click',e=>{const b=e.target.closest('[data-mh]');if(!b)return;mhShow(MH.find(c=>c.id===b.dataset.mh))});
 function mhShow(c){const m=$('#mhmodal'),d=(cfg.mh||{})[c.id];let back=false;const r=()=>{m.innerHTML=`<div class="mhflip">${mhCard(c,d,back)}</div><button class="x">Schließen</button>`};r();m.hidden=false;
   m.onclick=e=>{if(e.target.closest('.x')||e.target===m){m.hidden=true;return}if(e.target.closest('.mhflip')){back=!back;r()}}}
@@ -2159,7 +2159,7 @@ show('home');
 {
 /* ===================== Kana-Abenteuer: Die gestohlene Schrift ===================== */
 const $=s=>document.querySelector(s);
-const cv=$('#gcv'),cx=cv.getContext('2d');cx.imageSmoothingEnabled=false;
+const cv=$('#gcv');let cx=cv.getContext('2d');cx.imageSmoothingEnabled=false;const TFG=document.createElement('canvas');TFG.width=420;TFG.height=162;const TFX=TFG.getContext('2d');TFX.imageSmoothingEnabled=false;
 const bc=$('#gbc');let bx=bc.getContext('2d');bx.imageSmoothingEnabled=false;
 const T=16,VH=10,CH=162;let CW=288,VW=18,W=26,H=20;
 const KEY='kanaquest.v3';
@@ -3667,20 +3667,67 @@ function erfolge(){
    <h2 style="font-size:13px;margin:6px 0 4px">Gullideckel-Karten</h2>${mhGrid('erf')}<h2 style="font-size:13px;margin:8px 0 4px">Erfolge</h2>
    <div class="erf">${E.map(([i,n,d,v,m])=>`<div class="${v>=m?'ok':''}"><i>${i}</i><span>${n}<small>${d}</small></span><em>${v>=m?'✓':v+'/'+m}</em></div>`).join('')}</div>`;
 }
+function TVAR(){const d=new Date();if(d.getHours()<5)d.setDate(d.getDate()-1);const n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return 1+((n*7+3)%11)%3}
+const TSTARS=Array.from({length:70},(_,i)=>({x:(i*97.3)%420,y:(i*37.7)%78,s:i%9===0?2:1,p:i*1.7}));
+const TPATH=[[98,0],[80,-8],[110,-16],[76,-24],[104,-31],[84,-38],[96,-46],[88,-54]];
+function tPt(k){let L=0;const seg=[];for(let i=1;i<TPATH.length;i++){const a=TPATH[i-1],b=TPATH[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);seg.push([a,b,l]);L+=l}
+  let d=k*L;for(const [a,b,l] of seg){if(d<=l){const f=d/l;return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}d-=l}return TPATH[TPATH.length-1]}
+function titleSky(tm,NI,EV,V,X){
+  if(EV){const g=cx.createRadialGradient(X+88,80,4,X+88,80,70);g.addColorStop(0,'rgba(255,220,140,.9)');g.addColorStop(1,'rgba(255,160,90,0)');cx.fillStyle=g;cx.fillRect(0,0,CW,88);
+    TSTARS.slice(0,10).forEach(s=>{if(s.y<30){cx.globalAlpha=.5+.4*Math.sin(tm/500+s.p);R('#fff',Math.round(s.x),Math.round(s.y),1,1);cx.globalAlpha=1}});return}
+  if(V===2){cx.save();cx.translate(CW*.15,0);cx.rotate(.5);const g=cx.createLinearGradient(0,-14,0,14);g.addColorStop(0,'rgba(120,110,200,0)');g.addColorStop(.5,'rgba(170,160,230,.22)');g.addColorStop(1,'rgba(120,110,200,0)');cx.fillStyle=g;cx.fillRect(0,-14,260,28);
+    for(let i=0;i<90;i++){const x=(i*41.3)%260,y=((i*23.1)%24)-12;R(i%5?'rgba(220,220,255,.5)':'rgba(255,240,220,.8)',Math.round(x),Math.round(y),1,1)}cx.restore()}
+  TSTARS.forEach(s=>{const a=.35+.65*Math.abs(Math.sin(tm/(700+s.p*40)+s.p));cx.globalAlpha=a;R(s.s>1?'#fff8e0':'#dfe6ff',Math.round(s.x),Math.round(s.y),s.s,s.s);if(s.s>1){R('#fff8e0',Math.round(s.x)-1,Math.round(s.y)+0,1,1);R('#fff8e0',Math.round(s.x)+2,Math.round(s.y)+1,1,1)}cx.globalAlpha=1});
+  if(V===2){const c=tm%7000;if(c<700){const k=c/700,x=CW*.75-k*90,y=10+k*34;for(let i=0;i<10;i++){cx.globalAlpha=(1-i/10)*(1-k*.6);R('#fff',Math.round(x+i*2.2),Math.round(y-i*.8),1,1)}cx.globalAlpha=1}}
+  const full=V===3,mx=full?X+148:CW-46,my=full?22:16,mr=full?10:7;
+  const g=cx.createRadialGradient(mx,my,mr*.5,mx,my,mr*4);g.addColorStop(0,'rgba(255,250,220,.45)');g.addColorStop(1,'rgba(255,250,220,0)');cx.fillStyle=g;cx.fillRect(mx-mr*4,my-mr*4,mr*8,mr*8);
+  cx.fillStyle='#fff6d6';cx.beginPath();cx.arc(mx,my,mr,0,7);cx.fill();
+  if(full){cx.fillStyle='rgba(200,190,150,.45)';[[-3,-2,2.5],[3,2,2],[-1,4,1.5]].forEach(([a,b,r])=>{cx.beginPath();cx.arc(mx+a,my+b,r,0,7);cx.fill()})}
+  else{cx.fillStyle=SKYN;cx.beginPath();cx.arc(mx-3.5,my-1.5,mr,0,7);cx.fill()}}
+const SKYN='#06092a';
+function titleTrail(tm,X,a,V){if(V===3&&a===1)a=.8;cx.save();cx.translate(X,86);
+  for(let i=1;i<TPATH.length;i++){const p0=TPATH[i-1],p1=TPATH[i],l=Math.hypot(p1[0]-p0[0],p1[1]-p0[1]);for(let d=0;d<l;d+=3){const f=d/l,x=p0[0]+(p1[0]-p0[0])*f,y=p0[1]+(p1[1]-p0[1])*f,fl=.55+.35*Math.sin(tm/260+x*1.3+y);
+    cx.globalAlpha=a*fl*.35;R('#ffb04a',Math.round(x)-1,Math.round(y)-1,3,3);cx.globalAlpha=a*fl;R('#ffd890',Math.round(x),Math.round(y),1,1)}}
+  TPATH.slice(1,-1).forEach(([x,y],i)=>{cx.globalAlpha=a*.4;R('#ffa040',x-2,y-2,5,4);cx.globalAlpha=a;R('#ffe6a0',x-1,y-1,2,2)});
+  cx.globalAlpha=a*(.6+.4*Math.sin(tm/300));R('#fff2c0',87,-56,3,2);
+  for(let i=0;i<3;i++){const k=((tm/26000)+i/3)%1,[x,y]=tPt(k),bl=Math.floor(tm/90+i*7)%14===0;if(!bl){cx.globalAlpha=a*.5;R('#e8f4ff',Math.round(x)-1,Math.round(y)-1,3,3);cx.globalAlpha=a;R('#ffffff',Math.round(x),Math.round(y),1,1)}}
+  cx.globalAlpha=1;cx.restore()}
+function titleLake(tm,NI,V,X){
+  if(NI){const k=.55;TPATH.forEach(([x,y],i)=>{const w=Math.sin(tm/300+i)*1;cx.globalAlpha=.35;R('#ffb860',Math.round(X+x+w)-1,Math.round(86-y*k),3,1);cx.globalAlpha=1})}
+  if(NI&&V===3){const mx=X+148;for(let i=0;i<16;i++){const y=88+i*2.6,w=10-i*.35+Math.sin(tm/250+i)*2.5;cx.globalAlpha=.55-i*.025;R('#fff2c8',Math.round(mx-w/2+Math.sin(tm/400+i*1.7)*2),Math.round(y),Math.round(w),1)}cx.globalAlpha=1}
+  if(!NI){const g=cx.createLinearGradient(0,86,0,120);g.addColorStop(0,'rgba(255,190,120,.45)');g.addColorStop(1,'rgba(255,190,120,0)');cx.fillStyle=g;cx.fillRect(X+60,86,56,34)}}
+function toro(x,y,lit,tm){R('#6a6e7a',x,y+10,8,2);R('#7a7e8a',x+2,y+4,4,6);R('#8a8e9a',x,y+2,8,2);R('#6a6e7a',x+1,y,6,2);R('#5a5e6a',x+3,y-1,2,1);
+  if(lit){const f=.75+.25*Math.sin(tm/180);cx.globalAlpha=.25*f;R('#ffb050',x-4,y-2,16,14);cx.globalAlpha=1;R('#ffd070',x+2,y+4,4,3)}else R('#2a2e3a',x+2,y+4,4,3)}
+function titleLights(tm,NI,V,X){
+  /* Pagodenfenster */
+  const px0=CW-(288-214);[[58,1],[72,1],[86,1],[100,1],[114,0]].forEach(([y,l],i)=>{if(!l&&!NI)return;const f=.8+.2*Math.sin(tm/300+i);cx.globalAlpha=.3*f;R('#ffb050',px0-6,y-2,12,6);cx.globalAlpha=f;R('#ffd27a',px0-3,y,2,2);R('#ffd27a',px0+2,y,2,2);cx.globalAlpha=1});
+  /* Steinlaternen */
+  toro(118,124,1,tm);toro(CW-30,136,1,tm);
+  /* Lampionkette (Variante 2) */
+  if(V===2&&NI){for(let i=0;i<7;i++){const x=i*(CW/6.5)+6,y=Math.round(4+Math.sin(i*.9)*2+Math.sin(tm/700+i)*1);R('#3a2a2a',x-8,y-1,16,1);cx.globalAlpha=.3;R('#ff8a50',x-3,y,8,9);cx.globalAlpha=1;R('#e8402a',x-1,y+1,5,6);R('#ffd27a',x,y+2,3,3);R('#2a1a1a',x,y+7,3,1)}}
+  /* Glühwürmchen */
+  if(NI){const n=V===2?18:8;for(let i=0;i<n;i++){const x=((i*53+tm/40*(i%2?1:-1))%(CW+20)+CW+20)%(CW+20)-10,y=118+((i*17)%38)+Math.sin(tm/500+i)*4,b=Math.max(0,Math.sin(tm/(400+i*30)+i*2));if(b>.2){cx.globalAlpha=b*.35;R('#c8ff60',Math.round(x)-1,Math.round(y)-1,3,3);cx.globalAlpha=b;R('#eaff9a',Math.round(x),Math.round(y),1,1);cx.globalAlpha=1}}}
+}
 function drawTitle(tm){
   const W0=CW,X=(CW-176)/2;
-  const sk=cx.createLinearGradient(0,0,0,86);sk.addColorStop(0,'#6aa8e8');sk.addColorStop(.6,'#c8d8f4');sk.addColorStop(1,'#ffd6e0');cx.fillStyle=sk;cx.fillRect(0,0,W0,88);
-  const co=(tm/90)%360;cx.fillStyle='rgba(255,255,255,.85)';[[co-40,14],[co+80,26],[co+170,10],[co+260,20]].forEach(([x,y])=>{x=((x%360)+360)%360-40;cx.fillRect(x,y,26,4);cx.fillRect(x+5,y-3,14,3)});
+  const P=window.__TP||dayPhase(),V=window.__TV||TVAR(),NI=P==='night',EV=P==='evening',MO=P==='morning';
+  const SKY={day:['#6aa8e8','#c8d8f4','#ffd6e0'],evening:['#2c2a6e','#b8508e','#ffa860'],night:['#03061a','#0c1442','#24306c'],morning:['#5a78c0','#f2b0c0','#ffe0a8']}[P];
+  const sk=cx.createLinearGradient(0,0,0,86);sk.addColorStop(0,SKY[0]);sk.addColorStop(.6,SKY[1]);sk.addColorStop(1,SKY[2]);cx.fillStyle=sk;cx.fillRect(0,0,W0,88);
+  if(NI||EV)titleSky(tm,NI,EV,V,X);
+  const co=(tm/90)%360;cx.fillStyle=NI?'rgba(90,110,170,.35)':EV?'rgba(255,190,200,.6)':'rgba(255,255,255,.85)';[[co-40,14],[co+80,26],[co+170,10],[co+260,20]].forEach(([x,y])=>{x=((x%360)+360)%360-40;cx.fillRect(x,y,26,4);cx.fillRect(x+5,y-3,14,3)});
   const fuji=(y0,flip,a)=>{cx.save();cx.globalAlpha=a;cx.translate(X,y0);cx.scale(1,flip);
-    cx.fillStyle='#8aa6d4';cx.beginPath();cx.moveTo(-X-10,0);cx.lineTo(-X+20,-14);cx.lineTo(-10,-6);cx.lineTo(30,-18);cx.lineTo(60,-8);cx.lineTo(120,-20);cx.lineTo(190,-4);cx.lineTo(220,-16);cx.lineTo(176+X+10,-6);cx.lineTo(176+X+10,0);cx.fill();
-    cx.fillStyle='#4f6fb0';cx.beginPath();cx.moveTo(20,0);cx.lineTo(76,-54);cx.lineTo(100,-54);cx.lineTo(156,0);cx.fill();
-    cx.fillStyle='#5f80c0';cx.beginPath();cx.moveTo(88,-54);cx.lineTo(100,-54);cx.lineTo(156,0);cx.lineTo(118,0);cx.fill();
-    cx.fillStyle='#fff';cx.beginPath();cx.moveTo(64,-42);cx.lineTo(76,-54);cx.lineTo(100,-54);cx.lineTo(112,-42);cx.lineTo(104,-44);cx.lineTo(98,-38);cx.lineTo(91,-44);cx.lineTo(84,-37);cx.lineTo(78,-44);cx.lineTo(71,-39);cx.fill();cx.restore()};
+    const FC=NI?['#151d44','#121a46','#1b2558','#b4c4ec']:EV?['#5a4a8e','#3e3a80','#50468e','#ffc6c0']:['#8aa6d4','#4f6fb0','#5f80c0','#fff'];
+    cx.fillStyle=FC[0];cx.beginPath();cx.moveTo(-X-10,0);cx.lineTo(-X+20,-14);cx.lineTo(-10,-6);cx.lineTo(30,-18);cx.lineTo(60,-8);cx.lineTo(120,-20);cx.lineTo(190,-4);cx.lineTo(220,-16);cx.lineTo(176+X+10,-6);cx.lineTo(176+X+10,0);cx.fill();
+    cx.fillStyle=FC[1];cx.beginPath();cx.moveTo(20,0);cx.lineTo(76,-54);cx.lineTo(100,-54);cx.lineTo(156,0);cx.fill();
+    cx.fillStyle=FC[2];cx.beginPath();cx.moveTo(88,-54);cx.lineTo(100,-54);cx.lineTo(156,0);cx.lineTo(118,0);cx.fill();
+    cx.fillStyle=FC[3];cx.beginPath();cx.moveTo(64,-42);cx.lineTo(76,-54);cx.lineTo(100,-54);cx.lineTo(112,-42);cx.lineTo(104,-44);cx.lineTo(98,-38);cx.lineTo(91,-44);cx.lineTo(84,-37);cx.lineTo(78,-44);cx.lineTo(71,-39);cx.fill();cx.restore()};
   fuji(86,1,1);
-  const lk=cx.createLinearGradient(0,86,0,130);lk.addColorStop(0,'#7ab0e0');lk.addColorStop(1,'#3a74b8');cx.fillStyle=lk;cx.fillRect(0,86,W0,50);
+  const lk=cx.createLinearGradient(0,86,0,130);if(NI){lk.addColorStop(0,'#16224e');lk.addColorStop(1,'#070c26')}else if(EV){lk.addColorStop(0,'#c07aa0');lk.addColorStop(1,'#3a3a80')}else{lk.addColorStop(0,'#7ab0e0');lk.addColorStop(1,'#3a74b8')}cx.fillStyle=lk;cx.fillRect(0,86,W0,50);
   fuji(86,-.55,.28);
-  for(let i=0;i<14;i++){const y=90+i*3,o=Math.sin(tm/600+i)*6;R('rgba(255,255,255,.35)',20+((i*53+o)%240),y,8+(i%3)*4,1)}
-  R('#ffe0ea',0,86,W0,1);
+  if(NI||EV)titleLake(tm,NI,V,X);
+  for(let i=0;i<14;i++){const y=90+i*3,o=Math.sin(tm/600+i)*6;R(NI?'rgba(150,170,230,.18)':'rgba(255,255,255,.35)',20+((i*53+o)%240),y,8+(i%3)*4,1)}
+  R(NI?'#2a3670':EV?'#ffb8a0':'#ffe0ea',0,86,W0,1);if(NI||EV)titleTrail(tm,X,NI?1:.6,V);
+  const FGd=NI||EV,mainC=cx;if(FGd){TFX.clearRect(0,0,420,162);cx=TFX}
   cx.fillStyle='#6cc052';cx.beginPath();cx.moveTo(0,124);cx.quadraticCurveTo(90,116,180,126);cx.lineTo(186,112);cx.quadraticCurveTo(230,98,288,100);cx.lineTo(288,162);cx.lineTo(0,162);cx.fill();
   cx.fillStyle='#8ad870';cx.beginPath();cx.moveTo(0,126);cx.quadraticCurveTo(90,118,180,128);cx.lineTo(180,130);cx.quadraticCurveTo(90,122,0,129);cx.fill();
   for(let i=0;i<36;i++){const x=(i*29)%288,y=132+(i*13)%28;R('#4aa040',x,y,1,2);R('#9ae47c',x+1,y,1,1)}
@@ -3702,9 +3749,10 @@ function drawTitle(tm){
     if(t<3){x=-24+t/3*58;walk=1;d='right'}else if(t<6.5){x=34;d=t<4.5?'down':(t<5.5?'right':'down')}else if(t<9.5){x=34-(t-6.5)/3*60;walk=1;d='left'}
     if(x!==null){const old=CK;CK=kind;const hop=kind==='usagi'&&walk?-Math.abs(Math.sin(tm/120))*4:0;
       cx.save();cx.translate(Math.round(x),Math.round(138+hop));cx.scale(1.5,1.5);pet(cx,0,0,d,walk?(Math.floor(tm/140)%2):0,tm);cx.restore();CK=old}}
-  PARTS.forEach(p=>{p.y+=p.v*.9;p.x+=.45+Math.sin(tm/600+p.s)*.3;if(p.y>CH){p.y=-4;p.x=Math.random()*200-20}if(p.x>CW+4){p.x=-4;p.y=Math.random()*130}
-    const c=p.i%3?'#ffc0d8':'#ffffff';R(c,Math.round(p.x),Math.round(p.y),2,1);R(c,Math.round(p.x)+1,Math.round(p.y)+1,1,1)});
-  const lg=cx.createLinearGradient(0,0,CW,CH);lg.addColorStop(0,'rgba(255,200,220,.12)');lg.addColorStop(1,'rgba(60,30,90,.1)');cx.fillStyle=lg;cx.fillRect(0,0,CW,CH);
+  if(FGd){cx=mainC;TFX.globalCompositeOperation='source-atop';TFX.fillStyle=NI?'rgba(8,12,46,.6)':'rgba(80,30,100,.3)';TFX.fillRect(0,0,420,162);TFX.globalCompositeOperation='source-over';cx.drawImage(TFG,0,0);titleLights(tm,NI,V,X)}
+  if(!(NI&&V===2))PARTS.forEach(p=>{p.y+=p.v*.9;p.x+=.45+Math.sin(tm/600+p.s)*.3;if(p.y>CH){p.y=-4;p.x=Math.random()*200-20}if(p.x>CW+4){p.x=-4;p.y=Math.random()*130}
+    const c=NI?(p.i%3?'#7a6080':'#8890b0'):p.i%3?'#ffc0d8':'#ffffff';R(c,Math.round(p.x),Math.round(p.y),2,1);R(c,Math.round(p.x)+1,Math.round(p.y)+1,1,1)});
+  const lg=cx.createLinearGradient(0,0,CW,CH);lg.addColorStop(0,NI?'rgba(40,60,140,.08)':'rgba(255,200,220,.12)');lg.addColorStop(1,'rgba(60,30,90,.1)');cx.fillStyle=lg;cx.fillRect(0,0,CW,CH);
 }
 /* ---------- Öffnen / Schließen aus der App ---------- */
 /* ---------- Öffnen / Schließen aus der App ---------- */
