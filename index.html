@@ -559,7 +559,7 @@ nav button{font-size:11px;padding:0 2px}
 .pn.open .pnode,.pn.lock .pnode{background:#fff;color:#596082}.band.dark~.prow .pn.lock .pnode{opacity:.85}
 
 .pline{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:visible}
-.prow{position:absolute;left:0;right:0;height:96px;pointer-events:none}.prow .pn{pointer-events:auto}
+.prow{position:absolute;left:0;right:0;height:128px;pointer-events:none}.prow .pn{pointer-events:auto}
 .pn{position:absolute;top:6px;transform:translateX(-50%);width:120px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
 .pnode{width:62px;height:62px;border-radius:50%;border:3px solid var(--line);background:var(--paper);color:var(--mute);font-size:26px;display:grid;place-items:center;padding:0;box-shadow:0 4px 0 var(--line)}
 .pn.done .pnode{background:var(--red);border-color:#a82710;color:#fff;box-shadow:0 4px 0 #a82710}
@@ -1980,7 +1980,7 @@ function renderPath(){
   if(pv==='manga'){$('#pmap').hidden=true;$('#mg').hidden=false;renderManga(false);return}
   if(mpf){try{mpf.destroy()}catch(e){}mpf=null;$('#mghost').innerHTML=''}
   $('#mg').hidden=true;$('#pmap').hidden=false;
-  const R=LESSONS,H=96,xs=[50,72,80,64,40,22,20,36],cur=curLesson();
+  const R=LESSONS,H=128,xs=[50,72,80,64,40,22,20,36],cur=curLesson();
   let li=0;const pos=R.map(r=>r.hdr?50:xs[(li++)%xs.length]);
   const ci=cur?R.indexOf(cur):R.length-1;
   let d=`M${pos[0]} ${H/2}`,dd=d;
