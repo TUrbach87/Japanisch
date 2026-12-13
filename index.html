@@ -66,6 +66,7 @@ h2{font-size:20px;margin:28px 0 10px;line-height:1.2}
 .cat.err{border-color:var(--red);background:light-dark(#fff4f1,#2a1a26)}
 .cat.err .sq{background:var(--red);color:#fff;border-color:var(--red)}.cat.err .sq::before{display:none}
 .note{color:var(--mute);font-size:14px;margin:22px 0 8px}
+.bkup{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 2px}.bkup .ghost{min-height:44px;font-size:14px}
 .link{border:0;background:none;color:var(--redt);text-decoration:underline;padding:10px 0;min-height:44px;font-size:14px}
 .msg{background:var(--badbg);color:var(--bad);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:10px}
 /* Quiz */
@@ -84,7 +85,7 @@ h2{font-size:20px;margin:28px 0 10px;line-height:1.2}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
 .opts.one{grid-template-columns:minmax(0,1fr)}.opts.six,.opts.nine{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .opts.nine .opt{min-height:56px;padding:6px;font-size:18px}.opts.nine .opt.k{font-size:30px}.opts.nine .opt.de{font-size:14px}
-.card.small{min-height:clamp(150px,25vh,230px);padding:18px 14px}.card.small .s-xl{font-size:clamp(70px,22vw,110px)}
+.card.small{min-height:0;width:min(100%,clamp(170px,27vh,240px));padding:14px}.card.small .s-xl{font-size:clamp(70px,22vw,110px)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;width:100%}
 .chip{min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:22px;padding:0 14px;font-size:15px}
 .chip[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700}
@@ -97,6 +98,13 @@ h2{font-size:20px;margin:28px 0 10px;line-height:1.2}
 .card.small .hear{width:88px;height:88px}.card.small .hear svg{width:40px;height:40px}
 .slow{min-height:44px;border:1.5px solid #d8dbea;background:#fff;color:#1f2f6b;border-radius:22px;padding:0 16px;font-size:15px}
 .nov{position:relative;font-size:13px;color:#b02914;max-width:30em}
+/* Quizfeld quadratisch, Zeichen genau auf dem Kreuz */
+.card{aspect-ratio:1/1;min-height:0;width:min(100%,clamp(210px,38vh,310px));margin-inline:auto;padding:16px;overflow:hidden}
+.card .cw .r{position:absolute;left:0;right:0;bottom:12px;margin:0}
+.card .cw .p{line-height:1;padding:4px 8px}
+.card .cw .p.jp,.card .cw .p.kl,.sq,.opt.k{line-height:1;text-box:trim-both ideographic}
+.card .cw .p:not(.jp):not(.kl){text-box:trim-both ex alphabetic}
+.sq.jp,.sq{text-align:center}
 /* Begleiter */
 .masc{display:block;width:100%;height:100%;overflow:visible}
 .hero .wrap{display:block}
@@ -683,6 +691,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
     <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran.</p>
+    <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
 </section>
@@ -1109,6 +1118,15 @@ const SHORT={hira:'Hiragana',kata:'Katakana',daku:'Dakuten',yoon:'Kombinationen'
 const PRESETS=[['Hiragana + Katakana',['hira','kata']],['Alle Kana',['hira','kata','daku','yoon']],['Hiragana + Katakana + Kanji',['hira','kata','kanji']],['Kana + Kanji komplett',['hira','kata','daku','yoon','kanji']],['Wörter + Sätze',['len','voc','sen']],['Alles',['hira','kata','daku','yoon','len','voc','sen','kanji']]];
 try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(d.cfg)cfg={...cfg,...d.cfg};if(d.stats)stats=d.stats}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cfg,stats}))}catch(e){}};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+const BKEYS=['jpquiz.v1','kanaquest.v3'];
+async function bkSave(){save();const d={typ:'japanisch-quiz-spielstand',v:1,datum:new Date().toISOString(),daten:{}};BKEYS.forEach(k=>{const v=localStorage.getItem(k);if(v)d.daten[k]=v});
+  const name='japanisch-spielstand-'+new Date().toISOString().slice(0,10)+'.json',blob=new Blob([JSON.stringify(d)],{type:'application/json'});
+  try{const f=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Japanisch-Spielstand'});toast('Spielstand gesichert.');return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Spielstand gespeichert: '+name)}
+function bkLoad(file){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.typ!=='japanisch-quiz-spielstand'||!d.daten)throw 0;
+  if(!confirm('Spielstand vom '+new Date(d.datum).toLocaleDateString('de-DE')+' laden? Der jetzige Fortschritt wird dabei ersetzt.'))return;
+  BKEYS.forEach(k=>{if(d.daten[k])localStorage.setItem(k,d.daten[k])});location.reload()}catch(e){toast('Diese Datei ist kein Spielstand der Japanisch-App.')}};r.readAsText(file)}
 
 /* ---------- Begleiter ---------- */
 const MASC={
@@ -1589,7 +1607,7 @@ function ask(){
   }else{
     const ptxt=rev?it.a:it.q,pjp=!rev;
     const sub=!rev&&T==='voc'&&cfg.hint?`<span class="r">${it.r}</span>`:'';
-    card=`<div><span class="p ${pjp?(T==='kanji'?'kl':'jp'):''} ${sz(ptxt,pjp)}">${ptxt}</span>${sub}</div>`;
+    card=`<div class="cw"><span class="p ${pjp?(T==='kanji'?'kl':'jp'):''} ${sz(ptxt,pjp)}">${ptxt}</span>${sub}</div>`;
   }
   $('#card').innerHTML=(cur.retry?'<span class="tag">Nochmal</span>':'')+card;
   $('#card').className='card'+(cur.opts.length>6?' small':'');
@@ -2139,6 +2157,7 @@ $('#wcheck').addEventListener('click',check);
 $('#wtpl').addEventListener('click',()=>{cfg.tpl=!cfg.tpl;save();$('#wtpl').setAttribute('aria-pressed',String(cfg.tpl));reveal=false;redraw()});
 $('#wspk').addEventListener('click',()=>{const w=wItem();const k=KJ.find(x=>x.q===w.c);speak(k?(k.kun!=='–'?k.kun.split(',')[0].replace(/[()]/g,''):k.on.split(',')[0]):w.c)});
 let armed=false;
+$('#bksave').addEventListener('click',bkSave);$('#bkload').addEventListener('click',()=>$('#bkfile').click());$('#bkfile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)bkLoad(f)});
 $('#reset').addEventListener('click',e=>{
   if(!armed){armed=true;e.target.textContent='Wirklich alles löschen? Nochmal tippen';setTimeout(()=>{armed=false;e.target.textContent='Fortschritt zurücksetzen'},4000);return}
   stats={};cfg.xp=0;cfg.path={};cfg.day=null;cfg.str={c:0,last:'',best:0};cfg.hist={};save();armed=false;e.target.textContent='Fortschritt zurücksetzen';renderHome();
