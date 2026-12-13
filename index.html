@@ -101,9 +101,10 @@ h2{font-size:20px;margin:28px 0 10px;line-height:1.2}
 /* Quizfeld quadratisch, Zeichen genau auf dem Kreuz */
 .card{aspect-ratio:1/1;min-height:0;width:min(100%,clamp(210px,38vh,310px));margin-inline:auto;padding:16px;overflow:hidden}
 .card .cw .r{position:absolute;left:0;right:0;bottom:12px;margin:0}
-.card .cw .p{line-height:1;padding:4px 8px}
-.card .cw .p.jp,.card .cw .p.kl,.sq,.opt.k{line-height:1;text-box:trim-both ideographic}
-.card .cw .p:not(.jp):not(.kl){text-box:trim-both ex alphabetic}
+.card .cw .p{line-height:1;padding:0;background:none}
+.card .cw .p.jp,.card .cw .p.kl,.sq,.opt.k{line-height:1}
+.sq .g{font-style:normal;display:inline-block;line-height:1}
+.card .cw .p,.sq .g{will-change:transform}
 .sq.jp,.sq{text-align:center}
 /* Begleiter */
 .masc{display:block;width:100%;height:100%;overflow:visible}
@@ -690,7 +691,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran.</p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 13.12.2026</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -1120,6 +1121,19 @@ try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(d.cfg)cfg={...cfg,...
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cfg,stats}))}catch(e){}};
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
 const BKEYS=['jpquiz.v1','kanaquest.v3'];
+/* Schriftzeichen exakt mittig: echte Tinte des Zeichens messen und auf die Feldmitte schieben */
+const GCV=document.createElement('canvas').getContext('2d');
+function centerGlyph(el,box){if(!el||!box||!el.firstChild)return;el.style.transform='';const t=el.textContent;if(!t||t.length>6)return;
+  const cs=getComputedStyle(el);GCV.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;const m=GCV.measureText(t);
+  if(!m.actualBoundingBoxAscent&&!m.actualBoundingBoxDescent)return;
+  const rg=document.createRange();rg.selectNodeContents(el);const rr=rg.getClientRects()[0];if(!rr)return;
+  const pr=document.createElement('span');pr.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';el.appendChild(pr);const base=pr.getBoundingClientRect().top;pr.remove();
+  const inkY=base+(m.actualBoundingBoxDescent-m.actualBoundingBoxAscent)/2,inkX=rr.left+(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2;
+  const b=box.getBoundingClientRect(),cy=b.top+b.height/2,cx2=b.left+b.width/2;
+  const dy=cy-inkY,dx=cx2-inkX;if(Math.abs(dy)>b.height/3||Math.abs(dx)>b.width/3)return;el.style.transform=`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`}
+function centerAll(){requestAnimationFrame(()=>{document.querySelectorAll('#card .cw .p').forEach(p=>centerGlyph(p,$('#card')));document.querySelectorAll('.lc .sq .g').forEach(g=>centerGlyph(g,g.parentElement))})}
+try{document.fonts&&document.fonts.ready.then(centerAll);document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',centerAll)}catch(e){}
+addEventListener('resize',()=>setTimeout(centerAll,60));
 async function bkSave(){save();const d={typ:'japanisch-quiz-spielstand',v:1,datum:new Date().toISOString(),daten:{}};BKEYS.forEach(k=>{const v=localStorage.getItem(k);if(v)d.daten[k]=v});
   const name='japanisch-spielstand-'+new Date().toISOString().slice(0,10)+'.json',blob=new Blob([JSON.stringify(d)],{type:'application/json'});
   try{const f=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Japanisch-Spielstand'});toast('Spielstand gesichert.');return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -1610,7 +1624,7 @@ function ask(){
     card=`<div class="cw"><span class="p ${pjp?(T==='kanji'?'kl':'jp'):''} ${sz(ptxt,pjp)}">${ptxt}</span>${sub}</div>`;
   }
   $('#card').innerHTML=(cur.retry?'<span class="tag">Nochmal</span>':'')+card;
-  $('#card').className='card'+(cur.opts.length>6?' small':'');
+  $('#card').className='card'+(cur.opts.length>6?' small':'');centerAll();
   const ot=o=>T==='gap'?o.a:rev?o.q:o.a;
   const long=cur.opts.some(o=>[...ot(o)].length>(rev||T==='gap'?7:14));
   $('#opts').className='opts'+(cur.opts.length>6?' nine':cur.opts.length>4?' six':long?' one':'');
@@ -1797,7 +1811,7 @@ function renderLesson(l){
   $('#lbub').innerHTML=(m?`<b class="who">${m.name}</b><span class="jp">さあ、はじめよう!</span> `:'')+`${pName()?pName()+', das':'Das'} sind die neuen ${t==='kana'?'Zeichen':t==='kanji'?'Kanji':t==='voc'&&l.items[0].set==='voc'?'Wörter':t==='len'?'Wörter':'Sätze'}. Tippe sie an, um sie zu hören. Danach kommt ein kurzes Quiz.`;
   const wide=!['kana','kanji'].includes(t);
   $('#lcards').className='lcards'+(wide?' wide':'');
-  $('#lcards').innerHTML=l.items.map((it,i)=>{const f=info(it);return wide?`<button class="lc w" data-i="${i}"><b class="jp">${f.jp}</b><span>${f.rd}</span>${f.de?`<span>${f.de}</span>`:''}</button>`:`<button class="lc" data-i="${i}"><span class="sq ${t==='kanji'?'kl':'jp'}">${it.q}</span><b>${it.a}</b>${t==='kanji'?`<span>${it.r}</span>`:''}</button>`}).join('');
+  $('#lcards').innerHTML=l.items.map((it,i)=>{const f=info(it);return wide?`<button class="lc w" data-i="${i}"><b class="jp">${f.jp}</b><span>${f.rd}</span>${f.de?`<span>${f.de}</span>`:''}</button>`:`<button class="lc" data-i="${i}"><span class="sq ${t==='kanji'?'kl':'jp'}"><i class="g">${it.q}</i></span><b>${it.a}</b>${t==='kanji'?`<span>${it.r}</span>`:''}</button>`}).join('');centerAll();
 }
 function runLesson(l){
   curL=l;
