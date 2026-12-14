@@ -762,7 +762,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 15.12.2026 · 4</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 15.12.2026 · 5</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -1999,7 +1999,7 @@ const WIDE={
  hills:`<path d="M0 120V60Q60 30 120 54T240 40T400 50V120Z" fill="#c8e0b8" opacity=".7"/><path d="M0 120V86Q70 60 150 80T300 72T400 82V120Z" fill="#a8d498"/>`,
  bambus:`${Array.from({length:26},(_,i)=>`<rect x="${i*16-4+(i%3)*3}" y="${(i*13)%30}" width="${5+(i%2)*2}" height="120" fill="${['#3f8a36','#5ab04a','#2f7a2a'][i%3]}" opacity=".55"/>`).join('')}`,
  herbst:`<path d="M0 120V50Q50 20 100 40T200 30T300 46T400 34V120Z" fill="#d4885a" opacity=".6"/><path d="M0 120V76Q80 50 160 70T320 64T400 70V120Z" fill="#c0603a" opacity=".7"/><path d="M0 120V98Q100 84 200 100T400 94V120Z" fill="#8a4a2a" opacity=".6"/>`,
- fujitall:`<path d="M0 120L150 10Q175 2 200 5Q225 2 250 10L400 120Z" fill="#5a7ac0"/><path d="M200 5Q225 2 250 10L400 120H300Z" fill="#4a68b0"/><path d="M150 10Q175 2 200 5Q225 2 250 10L282 34L266 30L254 40L240 31L226 42L212 32L198 43L184 32L170 41L158 31L134 34Z" fill="#fff"/><path d="M0 120V100Q100 88 200 98T400 96V120Z" fill="#3f8a4a"/><path d="M0 120V108Q120 100 240 110T400 106V120Z" fill="#2f7a3a"/>`,
+ fujitall:`<path d="M0 120L150 16Q175 9 200 10Q225 9 250 16L400 120Z" fill="#5a7ac0"/><path d="M200 10Q225 9 250 16L400 120H300Z" fill="#4a68b0"/><path d="M150 16Q175 9 200 10Q225 9 250 16L282 40L266 36L254 46L240 37L226 48L212 38L198 49L184 38L170 47L158 37L134 40Z" fill="#fff"/><path d="M0 120V100Q100 88 200 98T400 96V120Z" fill="#3f8a4a"/><path d="M0 120V108Q120 100 240 110T400 106V120Z" fill="#2f7a3a"/>`,
  fuji:`<path d="M0 120L130 30Q150 18 170 22Q190 18 210 30L400 120Z" fill="#6a8ac8"/><path d="M130 30Q150 18 170 22Q190 18 210 30L226 40L210 38L198 46L186 38L172 48L160 38L146 46L136 38L116 42Z" fill="#fff"/><path d="M0 120Q100 92 200 104T400 98V120Z" fill="#4a6aa8"/>`
 };
 const SCENES={
@@ -2177,7 +2177,7 @@ function renderPath(){
   if(mpf){try{mpf.destroy()}catch(e){}mpf=null;$('#mghost').innerHTML=''}
   $('#mg').hidden=true;$('#pmap').hidden=false;
   const R=LESSONS,H=128,xs=[50,72,80,64,40,22,20,36],cur=curLesson();
-  const N=R.length,Y=i=>(N-1-i)*H;/* von unten nach oben: erste Lektion unten, Gipfel oben */
+  const N=R.length,TOP=120,Y=i=>TOP+(N-1-i)*H;/* von unten nach oben: erste Lektion unten, Gipfel oben */
   const kj=R.filter(r=>r.sec==='Kanji'&&!r.hdr);
   let li=0;const pos=R.map(r=>{if(r.hdr)return 50;const b=xs[(li++)%xs.length];if(r.sec==='Kanji'){const t=kj.indexOf(r)/Math.max(1,kj.length-1);return Math.round(50+(b-50)*(1-.85*t))}return b});
   const ci=cur?R.indexOf(cur):R.length-1;
@@ -2185,11 +2185,11 @@ function renderPath(){
   for(let i=1;i<R.length;i++){const seg=` C${pos[i-1]} ${Y(i-1)}, ${pos[i]} ${Y(i)+H}, ${pos[i]} ${Y(i)+H/2}`;d+=seg;if(i<=ci)dd+=seg}
   let h='';const lidN={};
   /* Landschaften je Abschnitt */
-  R.forEach((r,i)=>{if(!r.hdr)return;const sc=SCENES[r.hdr]||{};let j=i+1;while(j<R.length&&!R[j].hdr)j++;const top=Y(j-1),ht=(j-i)*H;
+  R.forEach((r,i)=>{if(!r.hdr)return;const sc=SCENES[r.hdr]||{};let j=i+1;while(j<R.length&&!R[j].hdr)j++;const top=j>=R.length?0:Y(j-1),ht=(j-i)*H+(j>=R.length?TOP:0);
     const fx=sc.fx||[];let fxh='';
     if(fx.includes('river'))fxh+=`<svg class="fxriver" style="top:${Math.round(ht*.42)}px" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20Q100 0 200 22T400 16V56Q300 70 200 52T0 58Z" fill="#6ab4e8"/><path class="wv" d="M0 34Q50 26 100 36T200 36T300 34T400 32" stroke="#d4eeff" stroke-width="3" fill="none" stroke-dasharray="14 16"/><path class="wv" d="M0 46Q60 40 120 48T240 46T400 44" stroke="#b8e2ff" stroke-width="2" fill="none" stroke-dasharray="10 18"/></svg>`;
     if(fx.includes('train'))fxh+=`<div class="rail" style="top:${Math.round(ht*.36)}px"><div class="shk" data-fact="train">${DECO.train()}</div></div>`;
-    if(fx.includes('hikers'))fxh+=`<div class="fxsun" data-fact="goal"></div>`+[['hut',28,30],['hut',64,52],['hiker',30,15],['hiker',44,40],['hiker',56,62],['hiker',47,78],['torii',44,89]].map(([k,l,b])=>`<div class="deco ${k==='hiker'?'hk lit':'lit'} onm" data-fact="${k}" style="left:${l}%;bottom:${b}%">${DECO[k]()}</div>`).join('');
+    if(fx.includes('hikers'))fxh+=`<div class="fxsun" data-fact="goal"></div>`+[['hut',28,30],['hut',64,52],['hiker',30,15],['hiker',44,40],['hiker',56,62],['hiker',47,78],['torii',30,74]].map(([k,l,b])=>`<div class="deco ${k==='hiker'?'hk lit':'lit'} onm" data-fact="${k}" style="left:${l}%;bottom:${b}%">${DECO[k]()}</div>`).join('');
     fxh+=`<div class="nsky"></div>`;
     h+=`<div class="band${sc.dark?' dark':''}" data-fx="${fx.join(' ')}" style="top:${top}px;height:${ht}px;--sky:${sc.sky||'none'};--skn:${sc.skn||sc.sky||'none'}">${fxh}${sc.wide?`${sc.wide==='fuji'?'<div class="sun"></div>':''}<svg class="wide ${sc.wide}" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">${WIDE[sc.wide]}</svg>`:''}</div>`;
     let n=0,skip=false;
@@ -2200,9 +2200,9 @@ function renderPath(){
       const nm=it[0],cls=(LIT.has(nm)?' lit':'')+(nm==='neon'?' neon':'')+(nm==='cloud'?' drift':'')+(nm==='hiker'?' hk':'');
       h+=`<div class="deco${cls}" ${FACT[nm]?`data-fact="${nm}"`:''} style="top:${Y(k)+(big?-10:4)}px;${left?'left:3%':'right:3%'}">${DECO[nm](it[1])}</div>`;
       if(false)h+=`<div class="deco arch" style="top:${(k+1)*H-34}px;left:calc(${(pos[k]+pos[k+1])/2}% - 32px)">${DECO.torii()}</div>`}
-    if(sc.goal)h+=`<div class="deco lit" data-fact="goal" style="top:${Y(j-1)+20}px;left:calc(${pos[j-1]}% ${pos[j-1]>50?'- 124px':'+ 54px'})">${DECO.goal()}</div>`;
+    if(sc.goal)h+=`<div class="deco lit summit" data-fact="goal" style="top:${top+Math.round(ht*10/120)-88}px;left:calc(50% - 14px)">${DECO.goal()}</div>`;
   });
-  h+=`<svg class="pline" viewBox="0 0 100 ${R.length*H}" preserveAspectRatio="none" style="height:${R.length*H}px"><path d="${d}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".55" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="#b8a48a" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${dd}" fill="none" stroke="var(--red)" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+  h+=`<svg class="pline" viewBox="0 0 100 ${R.length*H+TOP}" preserveAspectRatio="none" style="height:${R.length*H+TOP}px"><path d="${d}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".55" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="#b8a48a" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${dd}" fill="none" stroke="var(--red)" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
   h+=R.map((r,i)=>{
     if(r.hdr){const sc=SCENES[r.hdr]||{};return `<div class="prow" style="top:${Y(i)}px"><span class="phdr">${r.hdr}${sc.place?`<small>${sc.place}</small>`:''}</span></div>`}
     const st=(cfg.path||{})[r.id]||0,c=r===cur?'cur':st?'done':unlocked(r)?'open':'lock';
@@ -2210,7 +2210,7 @@ function renderPath(){
     const ms=r===cur?`<div class="pm wide" style="left:calc(${pos[i]}% ${pos[i]>50?'- 186px':'+ 54px'})">${duo('happy','idle','happy','idle')}</div>`:'';
     return `<div class="prow" style="top:${Y(i)}px">${ms}<div class="pn ${c}${un?' unlock':''}" style="left:${pos[i]}%"><button class="pnode mhn" data-l="${r.id}" aria-label="${r.title}"><span class="hole"></span><span class="pk ${r.icon==='復'?'kl':'jp'}">${r.icon}</span>${r===cur?`<span class="gh">${GHOST(r.icon)}</span>`:''}<span class="lid">${mhSVG(lidc)}</span></button><small>${r.title}</small>${st?`<span class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span>`:''}</div></div>`}).join('');
   h+='<div class="petl"></div>';
-  $('#pmap').style.height=(R.length*H)+'px';$('#pmap').innerHTML=h;$('#pmap').dataset.ph=lpPhase();
+  $('#pmap').style.height=(R.length*H+TOP)+'px';$('#pmap').innerHTML=h;$('#pmap').dataset.ph=lpPhase();
   if(cur&&cfg.lpOpen!==cur.id){cfg.lpOpen=cur.id;save()}
   $('#pcont').textContent=cur?`Weiter: ${cur.sec} · ${cur.title}`:'Alles geschafft! おめでとう!';
   $('#pcont').disabled=!cur;
