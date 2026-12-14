@@ -101,6 +101,19 @@ h2{font-size:20px;margin:28px 0 10px;line-height:1.2}
 /* Quizfeld quadratisch, Zeichen genau auf dem Kreuz */
 .card{aspect-ratio:1/1;min-height:0;width:min(100%,clamp(210px,38vh,310px));margin-inline:auto;padding:16px;overflow:hidden}
 .card .cw .r{position:absolute;left:0;right:0;bottom:12px;margin:0}
+/* mehrere Zeichen: jedes Zeichen ein eigenes Feld */
+.card.multi{aspect-ratio:auto;width:100%;background:none;border:0;padding:0;overflow:visible;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:clamp(150px,25vh,230px);justify-content:center}
+.card.multi::before{display:none}
+.mcells{display:flex;justify-content:center;gap:8px;width:100%}
+.mcell{position:relative;flex:0 0 auto;width:min(150px,calc((100% - (var(--n) - 1)*8px)/var(--n)));aspect-ratio:1/1;background:#fff;border:2px solid var(--guide);border-radius:8px;display:grid;place-items:center;overflow:hidden;container-type:inline-size}
+.mcell::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,var(--guide) 0 6px,transparent 6px 12px) center/100% 1.5px no-repeat,repeating-linear-gradient(0deg,var(--guide) 0 6px,transparent 6px 12px) center/1.5px 100% no-repeat}
+.mcell .g{position:relative;font-size:40px;font-size:64cqw;line-height:1;color:#141a33;font-style:normal}
+.card.multi .r{position:static;margin:0;color:var(--mute)}
+.card.small.multi{width:100%}.card.small .mcell{width:min(118px,calc((100% - (var(--n) - 1)*8px)/var(--n)))}
+/* Vokabeln und Sätze: ein großes Feld, Text mittig */
+.card.wide{aspect-ratio:auto;width:100%;min-height:clamp(160px,26vh,230px);padding:20px 16px}
+.card.wide::before{display:none}
+.card.wide .cw .r{position:static;margin-top:10px}
 .card .cw .p{line-height:1;padding:0;background:none}
 .card .cw .p.jp,.card .cw .p.kl,.sq,.opt.k{line-height:1}
 .sq .g{font-style:normal;display:inline-block;line-height:1}
@@ -747,7 +760,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 15.12.2026</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 15.12.2026 · 2</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -1187,7 +1200,7 @@ function centerGlyph(el,box){if(!el||!box||!el.firstChild)return;el.style.transf
   const inkY=base+(m.actualBoundingBoxDescent-m.actualBoundingBoxAscent)/2,inkX=rr.left+(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2;
   const b=box.getBoundingClientRect(),cy=b.top+b.height/2,cx2=b.left+b.width/2;
   const dy=cy-inkY,dx=cx2-inkX;if(Math.abs(dy)>b.height/3||Math.abs(dx)>b.width/3)return;el.style.transform=`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`}
-function centerAll(){requestAnimationFrame(()=>{document.querySelectorAll('#card .cw .p').forEach(p=>centerGlyph(p,$('#card')));document.querySelectorAll('.lc .sq .g').forEach(g=>centerGlyph(g,g.parentElement))})}
+function centerAll(){requestAnimationFrame(()=>{document.querySelectorAll('#card .cw .p').forEach(p=>centerGlyph(p,$('#card')));document.querySelectorAll('.lc .sq .g,#card .mcell .g').forEach(g=>centerGlyph(g,g.parentElement))})}
 try{document.fonts&&document.fonts.ready.then(centerAll);document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',centerAll)}catch(e){}
 addEventListener('resize',()=>setTimeout(centerAll,60));
 async function bkSave(){save();const d={typ:'japanisch-quiz-spielstand',v:1,datum:new Date().toISOString(),daten:{}};BKEYS.forEach(k=>{const v=localStorage.getItem(k);if(v)d.daten[k]=v});
@@ -1666,21 +1679,23 @@ function ask(){
   $('#count').textContent=cur.retry?'Wiederholung':`Frage ${Math.min(Q.first+1,firstN)} von ${firstN}`;
   $('#pbar').style.width=(Q.i/Q.queue.length*100)+'%';
   $('#ask').textContent=listen?'Was hast du gehört?':T==='gap'?'Welches Wort fehlt?':rev?(T==='kana'?'Welches Zeichen ist das?':T==='kanji'?'Welches Kanji bedeutet das?':'Wie sagt man das auf Japanisch?'):(T==='kana'?'Wie liest man das?':T==='len'?'Wie liest man das Wort? Achte auf die Länge.':T==='kanji'?'Was bedeutet dieses Kanji?':'Was bedeutet das?');
-  let card;
+  let card,mode='';
   if(listen){
     const vs=('speechSynthesis' in window)?speechSynthesis.getVoices():[];
     const warn=!('speechSynthesis' in window)?'Dieser Browser hat keine Sprachausgabe.':(vs.length&&!vs.some(v=>v.lang&&v.lang.toLowerCase().startsWith('ja'))?'Auf diesem Gerät wurde keine japanische Stimme gefunden. Installiere sie in den Einstellungen deines Handys.':'');
     card=`<div class="hearbox"><button class="hear" data-r=".8" aria-label="Anhören">${SPK}</button><button class="slow" data-r=".45">Langsam anhören</button>${warn?`<span class="nov">${warn}</span>`:''}</div>`;
-  }else if(T==='gap'){
+  }else if(T==='gap'){mode='wide';
     const s=it.q.replace('＿＿','<span class="gap">　</span>');
     card=`<div><span class="p jp s-s">${s}</span>${cfg.hint?`<span class="r">${it.r.replace(/\[.*?\]/,'＿＿')}</span>`:''}<span class="de">${it.m}</span></div>`;
   }else{
     const ptxt=rev?it.a:it.q,pjp=!rev;
     const sub=!rev&&T==='voc'&&cfg.hint?`<span class="r">${it.r}</span>`:'';
-    card=`<div class="cw"><span class="p ${pjp?(T==='kanji'?'kl':'jp'):''} ${sz(ptxt,pjp)}">${ptxt}</span>${sub}</div>`;
+    const chs=[...ptxt];
+    if(pjp&&T!=='voc'&&chs.length>=2&&chs.length<=8){mode='multi';card=`<div class="mcells" style="--n:${chs.length}">${chs.map(ch=>`<span class="mcell"><span class="g ${T==='kanji'?'kl':'jp'}">${ch}</span></span>`).join('')}</div>${sub}`}
+    else{if(T==='voc')mode='wide';card=`<div class="cw"><span class="p ${pjp?(T==='kanji'?'kl':'jp'):''} ${sz(ptxt,pjp)}">${ptxt}</span>${sub}</div>`}
   }
   $('#card').innerHTML=(cur.retry?'<span class="tag">Nochmal</span>':'')+card;
-  $('#card').className='card'+(cur.opts.length>6?' small':'');centerAll();
+  $('#card').className='card'+(cur.opts.length>6?' small':'')+(mode?' '+mode:'');centerAll();
   const ot=o=>T==='gap'?o.a:rev?o.q:o.a;
   const long=cur.opts.some(o=>[...ot(o)].length>(rev||T==='gap'?7:14));
   $('#opts').className='opts'+(cur.opts.length>6?' nine':cur.opts.length>4?' six':long?' one':'');
