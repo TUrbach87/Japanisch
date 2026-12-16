@@ -1081,7 +1081,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 17.12.2026 · 3</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 17.12.2026 · 4</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -4152,6 +4152,44 @@ function battleBg(tm,w,h,P){
   pl(124,52,34,8);pl(46,96,44,10);
   if(id==='fuji'||id==='kyoto'||id==='shiro')PARTS.slice(0,8).forEach(p=>P(id==='fuji'?'#fff':id==='shiro'?'#b08ad8':'#ffc0d8',(p.x+tm/30)%w,(p.y+tm/20)%h,2,2));
 }
+
+/* ---------- Kampf: Figur und Begleiter schräg von hinten (Pixel-Premium) ---------- */
+const BKH=["........oooooo..........", "......ooHHHHHHoo........", ".....oHHHHLLHHHHo.......", "....oHHHHHLLLHHHHo......", "...ohHHHHHHHLHHHHHo.....", "...ohHHHHHHHHHHHHHo.....", "..ohhHHHHHHHHHHHHSSo....", "..ohhHHHHHHHHHHHHSSSo...", "..ohhHHHHHHHHHHHHSsSo...", "..ohhHHHHHHHHHHHHSSSo...", "...ohhHHHHHHHHHHHsSo....", "...ohhhHHHHHHHHHSSo.....", "....ohhhHHHHHHHoSo......", ".....oohhhhhhhooo.......", ".......osSSSso..........", "....ooCCCCCCCCCoo.......", "...oAACCCCCCCCCAAo......", "..oaABBBBBBBBBBBAAo.....", "..oaABbBBBBBBBBBBAo.....", "..oaABbBBBBBBBBBBAAo....", "..oaABbBBBBBBBBBBBAo....", "..oaABbBBBBBBBBBBBAo....", "..oaABbBBBBBBBBBBBAo....", "..osABbBBBBBBBBBBBSo....", "..oSsbbBBBBBBBBBBBSSo...", "...ooRRRRRRRRRRRRoo....."],BKP=["....oGGGGGGGGGGGGo......", "....oGgGGGGoGGGGGo......", "....ogGGGGGoGGGGGo......", "....ogGGGGo.oGGGGo......", "....ogGGGGo.oGGGGo......", "....ogGGGGo.oGGGGo......", "....ogGGGGo.oGGGGo......", "....ogGGGGo.oGGGGo......", "....oOOOOOo.oOOOOOo.....", "....oOOOOOo.oOOOOOo.....", ".....ooooo...oooooo....."],BKS=["...oKKKKKKKKKKKKKo......", "..oKkKKKkKKKKkKKKKo.....", "..oKkKKKkKKKKkKKKKo.....", ".okKkKKKkKKKKkKKKKKo....", ".ooooooooooooooooooo....", ".....oSSo...oSSo........", ".....osSo...osSo........", ".....oWWo...oWWo........", "....oOOOOo.oOOOOo.......", "....oOOOOo.oOOOOo.......", ".....oooo...oooo........"],BKR=["...oGGGGGGGGGGGGGo......", "...ogGGGGGGGGGGGGo......", "..ogGGGGGGGGGGGGGGo.....", "..ogGGGGGGgGGGGGGGo.....", "..ogGGGGGGgGGGGGGGo.....", ".ogGGGGGGGgGGGGGGGGo....", ".ogGGGGGGGgGGGGGGGGo....", ".ogGGGGGGGgGGGGGGGGo....", ".oooooooooooooooooooo...", "....oOOOOo.oOOOOo.......", ".....oooo...oooo........"],BKL={"13": "....ohhhHHHHHHHHo.......", "14": "....ohHHHHHHHHHHo.......", "15": "....ohHHHHHHHHHHHo......", "16": "...oAhHHHHHHHHHHHAo.....", "17": "..oaAhHHHHHHHHHHHAAo....", "18": "..oaABhHHHHHHHHHHBAo....", "19": "..oaABbhHHHHHHHHhBAAo...", "20": "..oaABbBohhhhhhoBBBAo...", "21": "..oaABbBBooooooBBBBAo..."},BKSA={"15": "....ooCCCCCCCCCoo.......", "16": "...oAACCCCCCCCCAAo......", "17": "..oaACCCCCCCCCCCAAo.....", "18": "..oaACWWWWWWWWWCBAo.....", "19": "..oaACCCCCCCCCCCBAAo....", "20": "..oaABbBBBBBBBBBBBAo...."},BKPET=["...o.........o......", "..oEo.......oEo.....", "..oEEo.....oEEo.....", "..oMMMooooooMMMo....", ".oMMMMMMMMMMMMMMo...", ".oMMMMMMMLMMMMMMMo..", ".omMMMMMMMLLMMMMMo..", ".omMMMMMMMMMMMMMMo..", "..omMMMMMMMMMMMMo...", "..oommMMMMMMMMMoo...", ".oMMMMMMMMMMMMMMMo..", "oTMMMMMMMMMMMMMMMMo.", "oTTmMMMMMMMMMMMMMMo.", "oTTmMMMMMMMMMMMMMMo.", ".oTmmMMMMMMMMMMMMo..", "..oDDo.......oDDo...", "..oooo.......oooo..."];
+const shd=(c,f)=>{const m=/^#([0-9a-f]{6})$/i.exec(c||'');if(!m)return c||'#555';const n=parseInt(m[1],16);let r=n>>16,g=n>>8&255,b=n&255;const t=f<0?0:255,k=Math.abs(f);r=Math.round(r+(t-r)*k);g=Math.round(g+(t-g)*k);b=Math.round(b+(t-b)*k);return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)};
+function bkGrid(ctx,ox,oy,S,rows,pal,dy0,bob){rows.forEach((row,y)=>{for(let x=0;x<row.length;x++){const ch=row[x];if(ch==='.')continue;const c=pal[ch];if(!c)continue;ctx.fillStyle=c;const yy=y+dy0;ctx.fillRect(Math.round(ox+x*S),Math.round(oy+(yy+(yy<15?bob:0))*S),Math.ceil(S),Math.ceil(S))}})}
+function drawBackP(ctx,ox,oy,S,o,tm){
+  const bob=Math.round(Math.sin(tm/420)),HC=o.hair||'#26232f',B0=o.body||'#2a3050',A0=o.sleeve||B0,G0=o.leg||B0,K0=o.skirt||B0;
+  const pal={o:'#24161a',H:HC,h:shd(HC,-.3),L:shd(HC,.35),S:'#ffdcc0',s:'#f0b898',B:B0,b:shd(B0,-.22),A:A0,a:shd(A0,-.25),C:o.col||shd(B0,-.15),R:o.obi||shd(B0,-.3),G:G0,g:shd(G0,-.25),K:K0,k:shd(K0,-.22),O:o.shoe||'#1a1a1a',W:'#ffffff'};
+  let top=BKH.slice();if(o.uni==='sailor')for(const k in BKSA)top[+k]=BKSA[k];if(o.long)for(const k in BKL)top[+k]=BKL[k];
+  const low=o.robe?BKR:o.skirt?BKS:BKP;
+  bkGrid(ctx,ox,oy,S,top,pal,0,bob);bkGrid(ctx,ox,oy,S,low,pal,top.length,0);
+  /* Kopfbedeckung */
+  const A=o.acc;if(A&&A!=='none'){const P=(c,x,y,w,h)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(ox+x*S),Math.round(oy+(y+bob)*S),Math.ceil(w*S),Math.ceil(h*S))};
+    const hat={kasa:'#d9b25a',kabuto:'#1d2338',shogunkabuto:'#1d1d24',heitai:'#5a6a3a',gakubo:'#1d1d24',ninjahood:'#2b2b36',onigiri:'#fff',astro:'#dfe6ee',chef:'#ffffff',eboshi:'#1a1a1a',mortar:'#1a1a1a',kanmuri:'#1a1a1a',kappa:'#e9f7ff',crown:'#f2c14e'}[A];
+    if(['band','hissho'].includes(A)){P('#24161a',2,5,18,3);P(A==='band'?'#d9381e':'#ffffff',3,5.5,16,2);P(A==='band'?'#d9381e':'#ffffff',1,6,3,4)}
+    else if(A==='kasa'){P('#24161a',-1,1,26,4);P(hat,0,1.5,24,3);P(shd(hat,-.2),0,3.5,24,1)}
+    else if(A==='halo'){P('#f6c343',5,-3,12,1.5)}
+    else if(['catears','kitsune','bunny','horns'].includes(A)){const c={catears:'#2a2632',kitsune:'#f39143',bunny:'#fffdf9',horns:'#ffd34d'}[A],t=A==='bunny'?7:4;P('#24161a',5,-t,4,t+2);P('#24161a',13,-t,4,t+2);P(c,6,-t+1,2,t);P(c,14,-t+1,2,t)}
+    else if(hat){P('#24161a',3,-1,17,6);P(hat,4,-.5,15,5);P(shd(hat,.25),8,0,6,1);if(A==='shogunkabuto'){P('#f2c14e',6,-4,11,2)}if(A==='eboshi'||A==='chef'){P('#24161a',7,-5,9,5);P(hat,8,-4.5,7,5)}}}
+}
+function drawBackPet(ctx,ox,oy,S,tm){if(CK==='off')return;
+  if(typeof HUMANF!=='undefined'&&HUMANF[CK]){drawBackP(ctx,ox-2*S,oy-16*S,S*.8,HUMANF[CK],tm);return}
+  const [a,b,c,d]=PETC[CK]||PETC.fox,bob=Math.round(Math.sin(tm/360+1)),wag=Math.round(Math.sin(tm/160));
+  const pal={o:'#24161a',M:a,m:shd(a,-.22),L:shd(a,.3),E:['fox','shiba','cat'].includes(CK)?(c==='#4a2414'?'#ffffff':b):b,T:['fox','shiba'].includes(CK)?a:CK==='arai'?shd(a,-.1):a,D:c};
+  let rows=BKPET.slice();
+  if(['panda','arai','pon','saru','zou','fuku','kame','maneki','mori'].includes(CK)){rows[0]="....................";rows[1]="..ooo.......ooo.....";rows[2]=".oEEEo.....oEEEo....";if(CK==='panda')pal.E=c}
+  if(CK==='usagi'){rows=["....oo.....oo.......","...oEEo...oEEo......","...oEEo...oEEo......","...oEEo...oEEo......","...oEEo...oEEo......",...rows.slice(3)];pal.E=b}
+  const off=rows.length-BKPET.length;
+  ctx.save();bkGrid(ctx,ox+(wag&&false?1:0),oy-off*S,S,rows.map((r,i)=>i<rows.length-7?r:r),pal,0,0);ctx.restore();
+  const P=(cl,x,y,w,h)=>{ctx.fillStyle=cl;ctx.fillRect(Math.round(ox+x*S),Math.round(oy+y*S),Math.ceil(w*S),Math.ceil(h*S))};
+  if(CK==='panda'){P(c,1,10,3,4);P(c,15,10,3,4)}
+  if(CK==='shima'){for(const x of [5,8,11,14])P('#1d1d24',x,10,1,5);P('#1d1d24',7,3,4,1)}
+  if(CK==='arai'){for(const y of [11,13])P('#2a2630',0,y,3,1)}
+  if(['fox','shiba'].includes(CK)){P('#24161a',-1+wag,9,3,3);P('#ffffff',-.5+wag,9.5,2,2)}
+  if(CK==='kame'){P('#3a6a2a',3,9,13,6);for(const [x,y] of [[5,10],[9,10],[13,10],[7,12],[11,12]])P('#8ac860',x,y,2,1.5)}
+  if(d&&CK!=='kame')P(d,3,9,13,.8);
+}
+let BVIEW='ganz';
 function drawBattle(tm){
   const w=176,h=124,P=(c,x,y,ww,hh)=>{bx.fillStyle=c;bx.fillRect(x,y,ww,hh)};
   battleBg(tm,w,h,P);
@@ -4176,9 +4214,14 @@ function drawBattle(tm){
     bx.font='bold 12px "DotGothic16",sans-serif';bx.textAlign='center';bx.fillStyle='#1a1a2a';bx.fillText('-1',cx0+15,cy0-12-(1-hitk)*14+1);bx.fillStyle='#ffd34d';bx.fillText('-1',cx0+14,cy0-13-(1-hitk)*14)}
   /* Spieler und Begleiter (gleiten herein) */
   const hk=B.hurt?Math.max(0,1-(tm-B.hurt)/500):0,po=-eo*70;
-  bx.save();bx.translate(24+hk*4*Math.sin(tm/25)+po,54);bx.scale(2.3,2.3);person(bx,0,8,'up',0,PL());bx.restore();
-  const atk=B.shot?Math.max(0,1-(tm-B.shot)/300):0;
-  if(CK!=='off'){bx.save();bx.translate(70+po+atk*6,76-atk*6);bx.scale(1.7,1.7);follower(bx,0,0,'up',atk>0?1:0,tm);bx.restore()}
+  const atk=B.shot?Math.max(0,1-(tm-B.shot)/300):0,sh=hk*4*Math.sin(tm/25);
+  if((window.__BV||BVIEW)==='alt'){bx.save();bx.translate(24+sh+po,54);bx.scale(2.3,2.3);person(bx,0,8,'up',0,PL());bx.restore();
+    if(CK!=='off'){bx.save();bx.translate(70+po+atk*6,76-atk*6);bx.scale(1.7,1.7);follower(bx,0,0,'up',atk>0?1:0,tm);bx.restore()}}
+  else{const S=2,px=6+sh+po,py=124-37*S-4,qx=58+po+atk*6,qy=124-17*S-8-atk*6;
+    const pg=bx.createRadialGradient(px+24,py+72,2,px+24,py+72,34);pg.addColorStop(0,'rgba(255,250,220,.35)');pg.addColorStop(1,'rgba(255,250,220,0)');bx.fillStyle=pg;bx.fillRect(px-12,py+52,72,30);
+    bx.fillStyle='rgba(20,30,10,.28)';bx.beginPath();bx.ellipse(px+23,py+73,22,4.5,0,0,7);bx.fill();
+    if(CK!=='off'){bx.fillStyle='rgba(20,30,10,.24)';bx.beginPath();bx.ellipse(qx+19,qy+33,17,3.5,0,0,7);bx.fill();drawBackPet(bx,qx,qy,S,tm)}
+    drawBackP(bx,px,py,S,PL(),tm)}
   /* Angriff des Begleiters: leuchtender Pinselstern */
   if(B.shot&&tm-B.shot<260){const k=(tm-B.shot)/260,x0=84,y0=78,x1=B.kind==='boss'?124:gx+18,y1=B.kind==='boss'?22:gy+20,x=x0+(x1-x0)*k,y=y0+(y1-y0)*k-Math.sin(k*Math.PI)*18;
     for(let t=0;t<6;t++){const kk=Math.max(0,k-t*.05),xx=x0+(x1-x0)*kk,yy=y0+(y1-y0)*kk-Math.sin(kk*Math.PI)*18;bx.fillStyle=`rgba(255,${200+t*8},120,${.6-t*.09})`;bx.fillRect(xx-2+t*.3,yy-2+t*.3,4-t*.5,4-t*.5)}
