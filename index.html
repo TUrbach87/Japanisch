@@ -434,6 +434,40 @@ nav button{font-size:11px;padding:0 2px}
 #game .gbopts button.ok{background:#8fe0a8}#game .gbopts button.bad{background:#ffb3a8}
 #game .gbopts button.run{grid-column:1/3;background:#d8dbea;font-size:13px;min-height:28px}
 #game .gshake{animation:gsh .35s}@keyframes gsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* ---------- Premium Stufe 4: Spiel ---------- */
+#game .gvig{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(10,6,30,.32) 100%)}
+#game .gtrans.prem{background:none;animation:none}
+#game .gtrans.prem .fl{position:absolute;inset:0;background:#fff;animation:gtfl .6s ease-out forwards}
+@keyframes gtfl{0%{opacity:0}12%{opacity:1}30%{opacity:0}45%{opacity:.9}60%,100%{opacity:0}}
+#game .gtrans.prem .sw{position:absolute;left:50%;top:50%;width:260%;aspect-ratio:1;transform:translate(-50%,-50%) scale(0) rotate(0);border-radius:50%;background:repeating-conic-gradient(#1a1030 0 12deg,#3a1e66 12deg 24deg);animation:gtsw .62s cubic-bezier(.6,0,.4,1) .12s forwards}
+@keyframes gtsw{to{transform:translate(-50%,-50%) scale(1) rotate(200deg)}}
+#game .gbattle{background:linear-gradient(#fbf6e6,#efe4c8)}
+#game .gbfield{position:relative;overflow:hidden}
+#game .gehud,#game .gphud{background:linear-gradient(rgba(255,253,244,.95),rgba(244,236,214,.95))!important;border:2px solid #3a2418!important;box-shadow:inset 0 0 0 2px #e8c860,0 3px 0 rgba(0,0,0,.25)!important;border-radius:8px!important}
+#game .hpbar i{box-shadow:0 0 6px currentColor;transition:width .5s cubic-bezier(.3,1.2,.5,1)}
+#game .gbmsg{background:linear-gradient(#fffef8,#f4efe0)!important;box-shadow:inset 0 2px 0 #e8c860}
+#game .gbopts{background:linear-gradient(#2a1a12,#1a0e08)!important;gap:5px!important;padding:5px!important}
+#game .gbopts button{background:linear-gradient(#fffef8,#efe6d0)!important;border:1.5px solid #c9a23c!important;box-shadow:0 2px 0 #7a5a1a,inset 0 1px 0 #fff;border-radius:6px!important;transition:transform .08s}
+#game .gbopts button:active:not(:disabled){transform:translateY(2px);box-shadow:0 0 0 #7a5a1a}
+#game .gbopts button.ok{background:linear-gradient(#b8f4c8,#6ad08a)!important;border-color:#2a8a4a!important;animation:gokp .4s cubic-bezier(.3,1.6,.5,1);box-shadow:0 0 12px rgba(80,220,120,.8)!important}
+#game .gbopts button.bad{background:linear-gradient(#ffd0c8,#ff8a7a)!important;border-color:#b8301c!important;animation:gbadp .4s}
+#game .gbopts button.run{background:linear-gradient(#e8e4f4,#cfcae4)!important;border-color:#8a86a8!important}
+@keyframes gokp{40%{transform:scale(1.07)}}@keyframes gbadp{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+#game .gdmg{position:absolute;z-index:6;transform:translate(-50%,0);font-weight:900;font-size:18px;pointer-events:none;white-space:nowrap;animation:gdmg 1.05s cubic-bezier(.2,.9,.3,1) forwards;text-shadow:0 2px 0 #1a1a2a,0 0 8px rgba(0,0,0,.4)}
+#game .gdmg.hit{color:#ffd34a}#game .gdmg.hurt{color:#ff6a5a}#game .gdmg small{font-size:12px}
+@keyframes gdmg{0%{opacity:0;transform:translate(-50%,8px) scale(.6)}20%{opacity:1;transform:translate(-50%,-4px) scale(1.25)}100%{opacity:0;transform:translate(-50%,-26px) scale(1)}}
+#game .gspark{position:absolute;z-index:5;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c);pointer-events:none;animation:gspk .65s cubic-bezier(.2,.8,.4,1) forwards}
+@keyframes gspk{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+#game .gwin{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;animation:gwinf 2.5s ease forwards}
+#game .gwin .rays{position:absolute;left:50%;top:50%;width:220%;aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(rgba(255,220,120,.45) 0 8deg,transparent 8deg 22deg);animation:grays 2.5s linear forwards;border-radius:50%;-webkit-mask:radial-gradient(circle,#000 20%,transparent 60%);mask:radial-gradient(circle,#000 20%,transparent 60%)}
+#game .gwin b{position:relative;font-family:"Potta One","Zen Maru Gothic",sans-serif;font-weight:400;font-size:34px;color:#fff;text-shadow:0 3px 0 #b8301c,0 0 16px rgba(255,180,60,.9);animation:gwinb .6s cubic-bezier(.3,1.7,.5,1)}
+#game .gwin small{position:relative;font-weight:900;font-size:13px;color:#fff;background:#b8301c;padding:2px 10px;border-radius:10px;margin-top:2px;box-shadow:0 2px 0 #7a1a0c}
+#game .gwin.big b{font-size:44px}
+@keyframes gwinb{0%{transform:scale(0) rotate(-12deg)}70%{transform:scale(1.2) rotate(3deg)}100%{transform:none}}
+@keyframes grays{to{transform:translate(-50%,-50%) rotate(60deg)}}
+@keyframes gwinf{0%,75%{opacity:1}100%{opacity:0}}
+#game .gdlg{box-shadow:inset 0 0 0 2px #fffdf4,inset 0 0 0 4px #c9a23c,0 4px 0 rgba(0,0,0,.3),0 8px 18px rgba(0,0,0,.25)!important}
+@media (prefers-reduced-motion:reduce){#game .gtrans.prem .sw,#game .gwin .rays{animation-duration:.01s}}
 #game .gtrans{position:absolute;inset:0;z-index:9;background:repeating-linear-gradient(0deg,#1a1a2a 0 8px,transparent 8px 16px);animation:gtr .6s steps(6) forwards;pointer-events:none}
 @keyframes gtr{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 #game .galbum{position:absolute;inset:0;z-index:10;background:#fffdf4;color:#1a1a2a;padding:8px 10px;overflow:auto}
@@ -650,6 +684,37 @@ nav button{font-size:11px;padding:0 2px}
 .stars{font-size:13px;color:#e0a100;letter-spacing:1px;line-height:1}
 .phdr{position:absolute;left:50%;top:30px;transform:translateX(-50%);background:var(--indigo);color:#fff;border-radius:20px;padding:6px 16px;font-weight:700;font-size:15px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.15)}
 .pm{position:absolute;top:-8px;width:78px;height:78px;pointer-events:none}
+/* ---------- Premium Stufe 3: Tabellen, Figur, Schreiben ---------- */
+.pagehead.prem{position:relative;margin-top:18px;padding:16px 16px 16px 84px;border-radius:20px;background:linear-gradient(135deg,#2a1a12,#4a2a1a);color:#f6e7c8;box-shadow:0 0 0 2px #1a1208,0 0 0 4px #c9a23c,0 12px 24px rgba(60,30,0,.25);overflow:hidden;min-height:84px}
+.pagehead.prem::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 45%,transparent 60%);transform:translateX(-120%);animation:shn 7s ease-in-out infinite;pointer-events:none}
+.pagehead.prem h1{font-family:"Potta One","Zen Maru Gothic",sans-serif;font-weight:400;font-size:26px;color:#fff;margin:0 0 4px}
+.pagehead.prem p{color:#e8d4b0;font-size:14px}
+.phic{position:absolute;left:14px;top:50%;margin-top:-28px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:900;color:#3a2608;background:radial-gradient(circle at 35% 30%,#fff6c8,#f6c343 35%,#a8761a 80%);box-shadow:0 0 0 3px #1a1208,0 6px 12px rgba(0,0,0,.5),inset 0 3px 4px rgba(255,255,255,.6)}
+.seg{background:linear-gradient(#efe6d4,#e6dac2);border-color:#d8c49a;box-shadow:inset 0 2px 4px rgba(90,60,20,.12)}
+.seg button[aria-pressed=true]{background:linear-gradient(#2a3a7a,#1a2558);box-shadow:0 2px 0 #0e1638,0 4px 10px rgba(20,30,80,.3),inset 0 1px 0 rgba(255,255,255,.2);transition:background .2s}
+.ghost{background:linear-gradient(#fff,#f6f0e4);border-color:#e2d4b8;box-shadow:0 3px 0 #e2d4b8;transition:transform .1s}
+.ghost:active{transform:translateY(2px);box-shadow:0 1px 0 #e2d4b8}
+#tbody h2{font-family:"Potta One","Zen Maru Gothic",sans-serif;font-weight:400;font-size:20px;position:relative;padding-bottom:6px}
+#tbody h2::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:4px;border-radius:3px;background:linear-gradient(90deg,#c9a23c,#f6e08a)}
+.kc,.kjc{position:relative;background:linear-gradient(#fffdf8,#f7f0e2)!important;border:1.5px solid #e8d8b8!important;box-shadow:0 3px 0 #e2cfa8,0 6px 12px rgba(90,60,20,.07);overflow:hidden;transition:transform .1s}
+.kc::before,.kjc::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#c9a23c,#f6e08a,#c9a23c);opacity:.8}
+.kc:active,.kjc:active{transform:translateY(2px)}
+.kc.tapd,.kjc.tapd{animation:lctap .45s cubic-bezier(.3,1.6,.5,1)}
+.kc.e{visibility:hidden}
+.rewhero{background:radial-gradient(120% 140% at 30% 20%,#3a3f8a,#141838)!important;box-shadow:0 0 0 2px #1a1208,0 0 0 4px #c9a23c,0 12px 24px rgba(20,20,60,.3);position:relative;overflow:hidden}
+.rewhero::before{content:"";position:absolute;left:4%;top:-30%;width:46%;height:160%;background:radial-gradient(ellipse at 50% 30%,rgba(255,240,180,.35),transparent 60%);pointer-events:none}
+.rewstage{position:relative}
+.rtabs button{background:linear-gradient(#fff,#f6f0e4);border-color:#e2d4b8;box-shadow:0 2px 0 #e2d4b8}
+.rtabs button[aria-pressed=true]{background:linear-gradient(#e2533a,#b8301c)!important;border-color:#8a1f10!important;box-shadow:0 2px 0 #7a1a0c}
+.rcard{background:linear-gradient(#fffdf8,#f7f0e2);border-color:#e8d8b8;box-shadow:0 3px 0 #e2cfa8;transition:transform .12s}
+.rcard:active{transform:translateY(2px)}
+.rcard[aria-pressed=true]{border-color:#c9a23c!important;box-shadow:0 0 0 3px rgba(246,195,67,.55),0 3px 0 #c9a23c!important;background:linear-gradient(#fffbea,#fff2c8)}
+.rcard[aria-pressed=true]::after{content:"✓";position:absolute;left:6px;top:4px;width:20px;height:20px;border-radius:50%;background:#c9a23c;color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center}
+.rlist li{background:linear-gradient(#fffdf8,#f7f0e2);border-color:#e8d8b8}
+.rlist li.got{box-shadow:0 2px 0 #e2cfa8}
+.pad{background:#fffdf6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")!important;border:3px solid #c9a23c!important;box-shadow:0 0 0 3px #3a2418,0 10px 24px rgba(60,30,0,.2)!important;border-radius:14px!important}
+.wtop .wch b{font-family:"Zen Maru Gothic",sans-serif}
+.wres.on{animation:okpop .4s cubic-bezier(.3,1.6,.5,1)}
 /* ---------- Premium Stufe 2: Lernpfad & Lektionen ---------- */
 .phero{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px;border-radius:20px;background:linear-gradient(135deg,#2a1a12,#4a2a1a);color:#f6e7c8;box-shadow:0 0 0 2px #1a1208,0 0 0 4px #c9a23c,0 12px 24px rgba(60,30,0,.25);position:relative;overflow:hidden}
 .phero::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 45%,transparent 60%);transform:translateX(-120%);animation:shn 7s ease-in-out infinite;pointer-events:none}
@@ -947,7 +1012,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 16.12.2026 · 5</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 16.12.2026 · 7</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -1013,7 +1078,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
 
 <section id="rew" hidden>
   <div class="wrap">
-    <div class="pagehead"><h1>Belohnungen</h1><p>Gestalte deine Figur und deinen Begleiter. Mit jedem Level wird mehr freigeschaltet.</p></div>
+    <div class="pagehead prem"><span class="phic jp">賞</span><h1>Figur &amp; Belohnungen</h1><p>Gestalte deine Figur und deinen Begleiter. Mit jedem Level wird mehr freigeschaltet.</p></div>
     <div class="rewhero"><div class="rewstage" id="rewstage"></div><div class="rewinfo" id="rewinfo"></div></div>
     <div class="rtabs" id="rtabs"><button data-t="fig">Figur</button><button data-t="out">Kleidung</button><button data-t="acc">Extras</button><button data-t="masc">Begleiter</button><button data-t="mh">Karten</button><button data-t="cover">Heft</button></div>
     <div class="rpanel" data-p="fig">
@@ -1036,7 +1101,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
 
 <section id="tab" hidden>
   <div class="wrap">
-    <div class="pagehead"><h1>Tabellen</h1><p>Tippe ein Zeichen an, um es anzuhören und nachzuzeichnen.</p></div>
+    <div class="pagehead prem"><span class="phic jp">表</span><h1>Tabellen</h1><p>Tippe ein Zeichen an, um es anzuhören und nachzuzeichnen.</p></div>
     <div class="tabsel"><div class="seg" id="tsel"><button data-v="hira">Hiragana</button><button data-v="kata">Katakana</button><button data-v="kanji">Kanji</button></div></div>
     <div id="tbody"></div>
     <div style="height:20px"></div>
@@ -1045,7 +1110,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
 
 <section id="write" hidden>
   <div class="wrap">
-    <div class="pagehead"><h1>Schreiben</h1><p>Zeichne das Zeichen mit dem Finger nach.</p></div>
+    <div class="pagehead prem"><span class="phic jp">書</span><h1>Schreiben</h1><p>Zeichne das Zeichen mit dem Finger nach.</p></div>
     <div class="seg" id="wsel" style="margin-top:12px"><button data-v="hira">Hiragana</button><button data-v="kata">Katakana</button><button data-v="kanji">Kanji</button></div>
     <div class="wtop">
       <button class="ico" id="wprev" aria-label="Vorheriges Zeichen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
@@ -1081,7 +1146,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     </div>
     <div class="gsbox">
       <div class="gscreen" id="gscreen">
-        <canvas id="gcv" width="420" height="162"></canvas>
+        <canvas id="gcv" width="420" height="162"></canvas><div class="gvig"></div>
         <div class="ghud"><span class="gpill2" id="ghpp"></span><span class="gpill2" id="galb"></span></div>
         <div class="gban" id="gban"></div>
         <div class="gdlg" id="gdlg" hidden><span class="who" id="gdwho"></span><span id="gdtxt"></span><span class="more">▼</span></div>
@@ -2069,7 +2134,7 @@ function check(){
   for(let i=0;i<G*G;i++){if(gm[i]){gN++;if(dd[i])gH++}if(dm[i]){dN++;if(gd[i])dH++}}
   const R=gN?gH/gN:0,P=dN?dH/dN:0,F=P+R?2*P*R/(P+R):0,pc=Math.round(F*100);
   const [cls,t,m]=pc>=80?['ok','Sehr sauber!','Das sieht der Vorlage sehr ähnlich.']:pc>=60?['mid','Fast!','Die Form stimmt grob. Achte auf Länge und Lage der Striche.']:['bad','Nochmal versuchen','Vergleiche dein Zeichen mit der roten Vorlage.'];
-  box.className='wres on '+cls;
+  box.className='wres on '+cls;sfx2(cls==='ok'?'combo':cls==='mid'?'ok':'bad',cls==='bad'?[30,40,30]:15);if(cls==='ok')burst($('#cv'));
   let wx=pc>=80?8:pc>=60?5:0,wG=wx?gain(wx):null;
   const txt=`<b>${t} ${pc} % Übereinstimmung${wx?` <span class="xpp">+${wx} XP</span>`:''}</b><p>${wG?gainMsg(wG):''} ${m}${R<.6&&P>=.6?' Es fehlen noch Teile.':''}${P<.6&&R>=.6?' Einige Striche liegen außerhalb.':''}</p>`;
   box.innerHTML=MASC[cfg.masc]?`<div class="fbm"><div class="mm">${mascot(cfg.masc,pc>=80?'joy':pc>=60?'happy':'sad',pc>=80?'cheer':pc>=60?'idle':'droop')}</div><div class="fbtx">${txt}</div></div>`:txt;
@@ -2626,7 +2691,7 @@ $('#ragain').addEventListener('click',()=>{if(Q&&Q.lesson)startLesson(Q.lesson,f
 $('#rhome').addEventListener('click',()=>show(Q&&Q.lesson?'path':'home'));
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.go)});
 $('#tsel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cfg.ts=b.dataset.v;save();renderTab()});
-$('#tbody').addEventListener('click',e=>{const b=e.target.closest('[data-c],[data-s]');if(!b)return;
+$('#tbody').addEventListener('click',e=>{const b=e.target.closest('[data-c],[data-s]');if(!b)return;b.classList.remove('tapd');void b.offsetWidth;b.classList.add('tapd');
   if(b.dataset.s){speak(b.dataset.s);return}
   const c=b.dataset.c,k=KJ.find(x=>x.q===c);speak(k?(k.kun!=='–'?k.kun.split(',')[0].replace(/[()]/g,''):k.on.split(',')[0]):c);openWrite(c)});
 $('#wsel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(cfg.ws!==b.dataset.v){cfg.ws=b.dataset.v;cfg.wi=0}strokes=[];save();renderWrite()});
@@ -3767,8 +3832,13 @@ function turnAfter(){if(!B)return;
     if(B.hp<=0){if(o&&!o.down){const nm=foeArt(B.foe)+' '+B.name;B.foes[B.ai].down=true;sfx('win');setActive(1-B.ai);B.hit=0;bhud();bmsg(`${esc(nm)} ist besiegt! Jetzt ist <b>${esc(B.name)}</b> dran.`);setTimeout(ask,1300);return}return win()}
     if(o&&!o.down){setActive(1-B.ai);bhud()}return ask()}
   if(B.hp<=0)win();else ask()}
+/* ---------- Premium-Effekte im Kampf ---------- */
+const VIB=p=>{try{const c=window.APP&&APP.cfg;if(c&&c.uivib===false)return;navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+function fxFloat(txt,cls,x,y){const f=$('#gbattle .gbfield');if(!f)return;const d=document.createElement('div');d.className='gdmg '+cls;d.innerHTML=txt;d.style.left=x+'%';d.style.top=y+'%';f.appendChild(d);setTimeout(()=>d.remove(),1100)}
+function fxSparks(x,y,cols){const f=$('#gbattle .gbfield');if(!f)return;for(let k=0;k<16;k++){const d=document.createElement('i');d.className='gspark';const a=k/16*Math.PI*2,dist=18+Math.random()*26;d.style.cssText=`left:${x}%;top:${y}%;--dx:${Math.cos(a)*dist}px;--dy:${Math.sin(a)*dist}px;--c:${cols[k%cols.length]}`;f.appendChild(d);setTimeout(()=>d.remove(),700)}}
+function fxWin(big){const f=$('#gbattle .gbfield');if(!f)return;const d=document.createElement('div');d.className='gwin'+(big?' big':'');d.innerHTML=`<i class="rays"></i><b>勝利!</b><small>${big?'Großartiger Sieg!':'Sieg!'}</small>`;f.appendChild(d);setTimeout(()=>d.remove(),2600)}
 function startBattle(kind,id){
-  mode='trans';held=null;music(null);sfx('encounter');const tr=document.createElement('div');tr.className='gtrans';$('#gscreen').appendChild(tr);
+  mode='trans';held=null;music(null);sfx('encounter');VIB([15,40,15,40,25]);const tr=document.createElement('div');tr.className='gtrans prem';tr.innerHTML='<i class="fl"></i><i class="sw"></i>';$('#gscreen').appendChild(tr);
   const r=regionOf(AREA.id);
   setTimeout(()=>{tr.remove();
     if(kind==='foe'){B={kind,area:r,foes:[mkFoe(r)]};if(r!=='dorf'&&Math.random()<1/6){let f2,n=0;do{f2=mkFoe(r)}while(f2.kind===B.foes[0].kind&&n++<20);B.foes.push(f2)}B.hp=B.foes[0].hp}
@@ -3807,14 +3877,14 @@ function answer(j){
     bmsg(`Richtig! ${esc(PETN())} greift an! <span class="xpp">+4 XP</span>`);
     if(B.kind==='boss'&&B.ph===1&&B.hp<=10){B.ph=2;flash=performance.now();sfx('evil');bmsg('Richtig! Mojikui brüllt: „Grrr! Jetzt werde ich wütend!“ <span class="xpp">+4 XP</span>')}
     else if(B.kind==='boss'&&B.ph===2&&B.hp<=5){B.ph=3;flash=performance.now();bmsg('Richtig! Mojikui wankt! Die Zeichen um ihn herum beginnen zu leuchten! <span class="xpp">+4 XP</span>')}
-    bhud();setTimeout(turnAfter,1000)}
-  else{sfx('wrong');sfx('hurt');S.hp-=B.kind==='boss'&&B.ph>=2?1:1;save();B.hurt=performance.now();const sc=$('#gscreen');sc.classList.remove('gshake');void sc.offsetWidth;sc.classList.add('gshake');
+    fxSparks(66,38,['#ffd34a','#fff','#ff8ab8','#7ad890']);fxFloat('−1 <small>✦</small>','hit',62,22);VIB(18);bhud();setTimeout(turnAfter,1000)}
+  else{sfx('wrong');sfx('hurt');S.hp-=B.kind==='boss'&&B.ph>=2?1:1;save();B.hurt=performance.now();const sc=$('#gscreen');sc.classList.remove('gshake');void sc.offsetWidth;sc.classList.add('gshake');fxFloat('−1 ♥','hurt',78,62);VIB([30,40,30]);
     [...$('#gbopts').children].forEach((b,i)=>{if(q.opts[i]&&q.opts[i].ok)b.classList.add('ok')});
     bmsg(`Leider falsch. Richtig ist: ${q.sol}${q.d==='jp'&&q.it.cat!=='gap'?'':` <small>(${deLabel(q.it).replace(/<[^>]+>/g,' ')})</small>`}. Das kommt bald wieder!`);bhud();
     setTimeout(()=>{if(S.hp<=0)lose();else turnAfter()},1900)}
 }
 function win(){
-  music(null);sfx('win');B.dead=performance.now();
+  music(null);sfx('win');B.dead=performance.now();fxWin(B.kind==='master'||B.kind==='boss');VIB([20,30,20,30,60]);
   const neu=B.got.filter(id=>!S.found[id]);B.got.forEach(id=>S.found[id]=1);save();
   const show=B.got.slice(0,6).map(id=>`<span class="jp">${esc(BYID[id].cat==='gap'?BYID[id].ans:BYID[id].jp.length>8?BYID[id].jp.slice(0,7)+'…':BYID[id].jp)}</span>`).join(' ');
   const two=B.foes&&B.foes.length===2,gold=B.foes&&B.foes.some(f=>f.gold),gx={foe:10*(two?2:1)+(gold?30:0),monk:25,master:100,boss:300}[B.kind];xp(gx);
