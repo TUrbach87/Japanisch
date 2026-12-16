@@ -949,6 +949,14 @@ button.go:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #7a
 .rkst small{font-size:10px;opacity:.85}
 .rk i{font-style:normal;font-size:16px}
 .rkfoot{font-size:12px;color:#7a6a5a;margin:12px 2px 0}
+.rkhd ruby,.rkt ruby{ruby-position:over}.rkhd rt{font-size:11px;color:#b8301c;font-weight:700}.rkt rt{font-size:9.5px;color:#b8301c;font-weight:700}
+.rkhd b{font-size:26px!important}.rkro{display:block;font-size:12px;color:#7a6a5a;font-style:italic}
+.rkt .rkde{display:block;font-size:13px;font-weight:700;color:#3a2a1a}.rkt b{font-size:18px!important;line-height:1.5}
+.rkc{display:block;font-size:11px;color:#b8301c;font-weight:700;margin-top:2px}.rkc.ok{color:#2a8a4a}
+.rkxp{text-align:right;font-size:11px;color:#7a6a5a;white-space:nowrap}.rkxp b{display:block;font-size:13px;color:#2a1a12}.rk.cur .rkxp b{color:#d9381e}
+.rkgrp{margin:14px 2px 2px;font-size:13px;color:#8a6a3a;letter-spacing:.05em}
+.rkblk{margin:8px 0 0;font-size:13px;color:#b8301c;background:#fff0ec;border-radius:10px;padding:8px 10px}
+.rk{opacity:.62}
 .tostart{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;border:0;border-radius:20px;padding:10px 16px;background:#3a2418;color:#f6e7c8;font:700 15px system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 body.stb{padding-bottom:72px}
 nav{display:none!important}
@@ -1012,7 +1020,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 16.12.2026 · 7</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 16.12.2026 · 8</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -1824,6 +1832,21 @@ const DIALOG=[
 let dlg={i:0,step:0};
 /* ---------- Level, Punkte, Lernserie, Belohnungen ---------- */
 const RANKS=[['初心者','Anfänger'],['見習い','Lehrling'],['生徒','Schüler'],['先輩','Senpai'],['忍者','Ninja'],['侍','Samurai'],['先生','Sensei'],['達人','Meister'],['将軍','Shōgun'],['名人','Legende']];
+
+/* ---------- Status-Stufen (Kindergarten bis Legende) ---------- */
+const STAGES=[["保育園", "ほいくえん", "hoikuen", "Krippe", "園", "幼稚園 · Kindergarten", 0], ["幼稚園 年少", "ようちえん ねんしょう", "yōchien nenshō", "Kindergarten · Kleine", "園", "", 10], ["幼稚園 年中", "ようちえん ねんちゅう", "yōchien nenchū", "Kindergarten · Mittlere", "園", "", 95], ["幼稚園 年長", "ようちえん ねんちょう", "yōchien nenchō", "Kindergarten · Große", "園", "", 320], ["小学一年生", "しょうがく いちねんせい", "shōgaku ichinensei", "Grundschule 1. Klasse", "小", "小学校 · Grundschule", 750], ["小学二年生", "しょうがく にねんせい", "shōgaku ninensei", "Grundschule 2. Klasse", "小", "", 1450], ["小学三年生", "しょうがく さんねんせい", "shōgaku sannensei", "Grundschule 3. Klasse", "小", "", 2550], ["小学四年生", "しょうがく よねんせい", "shōgaku yonensei", "Grundschule 4. Klasse", "小", "", 4050], ["小学五年生", "しょうがく ごねんせい", "shōgaku gonensei", "Grundschule 5. Klasse", "小", "", 6000], ["小学六年生", "しょうがく ろくねんせい", "shōgaku rokunensei", "Grundschule 6. Klasse", "小", "", 8550], ["中学一年生", "ちゅうがく いちねんせい", "chūgaku ichinensei", "Mittelschule 7. Klasse", "中", "中学校 · Mittelschule", 11500], ["中学二年生", "ちゅうがく にねんせい", "chūgaku ninensei", "Mittelschule 8. Klasse", "中", "", 15500], ["中学三年生", "ちゅうがく さんねんせい", "chūgaku sannensei", "Mittelschule 9. Klasse", "中", "", 20500], ["塾生", "じゅくせい", "jukusei", "Juku-Schüler (Paukschule)", "塾", "", 26000], ["高校一年生", "こうこう いちねんせい", "kōkō ichinensei", "Oberschule 10. Klasse", "高", "高校 · Oberschule", 32000], ["高校二年生", "こうこう にねんせい", "kōkō ninensei", "Oberschule 11. Klasse", "高", "", 39500], ["高校三年生", "こうこう さんねんせい", "kōkō sannensei", "Oberschule 12. Klasse", "高", "", 48000], ["生徒会長", "せいとかいちょう", "seitokaichō", "Schülersprecher", "会", "", 57500], ["浪人生", "ろうにんせい", "rōninsei", "Rōnin (lernt für die Aufnahmeprüfung)", "浪", "", 68500], ["大学一年生", "だいがく いちねんせい", "daigaku ichinensei", "Student · 1. Jahr", "大", "大学 · Universität", 80500], ["大学二年生", "だいがく にねんせい", "daigaku ninensei", "Student · 2. Jahr", "大", "", 94000], ["留学生", "りゅうがくせい", "ryūgakusei", "Austauschstudent", "留", "", 110000], ["大学三年生", "だいがく さんねんせい", "daigaku sannensei", "Student · 3. Jahr", "大", "", 125000], ["大学四年生", "だいがく よねんせい", "daigaku yonensei", "Student · 4. Jahr", "大", "", 145000], ["首席", "しゅせき", "shuseki", "Jahrgangsbester", "首", "", 160000], ["修士一年", "しゅうし いちねん", "shūshi ichinen", "Master · 1. Jahr", "修", "大学院 · Master & Doktor", 185000], ["修士二年", "しゅうし にねん", "shūshi ninen", "Master · 2. Jahr", "修", "", 205000], ["博士課程 一年", "はかせかてい いちねん", "hakase katei ichinen", "Doktorand · 1. Jahr", "博", "", 230000], ["博士課程 二年", "はかせかてい にねん", "hakase katei ninen", "Doktorand · 2. Jahr", "博", "", 260000], ["博士課程 三年", "はかせかてい さんねん", "hakase katei sannen", "Doktorand · 3. Jahr", "博", "", 285000], ["博士", "はかせ", "hakase", "Doktor", "博", "", 315000], ["研究員", "けんきゅういん", "kenkyūin", "Forscher", "研", "研究と教育 · Forschung & Lehre", 350000], ["助教", "じょきょう", "jokyō", "Assistenzprofessor", "助", "", 385000], ["講師", "こうし", "kōshi", "Dozent", "講", "", 420000], ["准教授", "じゅんきょうじゅ", "junkyōju", "Außerordentlicher Professor", "准", "", 460000], ["教授", "きょうじゅ", "kyōju", "Professor", "教", "", 505000], ["学部長", "がくぶちょう", "gakubuchō", "Dekan", "部", "", 550000], ["学長", "がくちょう", "gakuchō", "Universitätspräsident", "長", "", 595000], ["名誉教授", "めいよきょうじゅ", "meiyo kyōju", "Ehrenprofessor", "誉", "", 645000], ["先輩", "せんぱい", "senpai", "Senpai", "輩", "道の頂 · Die höchsten Ränge", 695000], ["先生", "せんせい", "sensei", "Sensei", "師", "", 750000], ["師範", "しはん", "shihan", "Großmeister-Lehrer", "範", "", 810000], ["達人", "たつじん", "tatsujin", "Meister", "達", "", 870000], ["名人", "めいじん", "meijin", "Großmeister", "名", "", 935000], ["伝説", "でんせつ", "densetsu", "Legende", "伝", "", 1000000]];
+const STC={39:{t:'Alle Hiragana und Katakana zu 90 % sehr gut',f:()=>stPct(['hira','kata'])>=90},
+ 40:{t:'Kanji zu 80 % sehr gut',f:()=>stPct(['kanji'])>=80},
+ 41:{t:'Lernpfad bis zum Fuji-Gipfel geschafft',f:()=>{const L=lessonList();return L.every(l=>passed(l.id))}},
+ 42:{t:'Mojikui im Spiel besiegt',f:()=>{try{return !!(JSON.parse(localStorage.getItem('kanaquest.v3')||'{}').flags||{}).end}catch(e){return false}}},
+ 43:{t:'Alle Vokabeln und Sätze zu 80 % sehr gut',f:()=>stPct(['voc','sen'])>=80},
+ 44:{t:'Alle Bedingungen erfüllt',f:()=>[39,40,41,42,43].every(i=>STC[i].f())}};
+function stPct(keys){let n=0,k=0;SETS.filter(x=>keys.includes(x.key)).forEach(x=>x.items.forEach(it=>{n++;if((stats[it.id]?.s||0)>=2)k++}));return n?Math.round(k/n*100):0}
+const stMin=i=>STAGES[Math.min(i,STAGES.length-1)][6];
+function stOf(x){let i=0;while(i<STAGES.length-1&&x>=stMin(i+1)&&(!STC[i+1]||STC[i+1].f()))i++;return i}
+const stName=i=>STAGES[i];
+const xpS=v=>v>=10000?Math.round(v/1000)+'k XP':v.toLocaleString('de-DE')+' XP';
+const rb=(k,f)=>`<ruby>${k}<rt>${f}</rt></ruby>`;
 const MAXL=30;
 const lvMin=i=>i<=0?0:Math.round(20*Math.pow(i,1.65)/5)*5;
 const lvOf=x=>{let i=0;while(i<MAXL-1&&x>=lvMin(i+1))i++;return i};
@@ -1853,7 +1876,7 @@ function dayXp(){const t=today();if(!cfg.day||cfg.day.d!==t)cfg.day={d:t,xp:0,hi
 function streakNow(){const S=cfg.str||{c:0,last:''},t=today();return S.last===t||S.last===dayShift(t,-1)?S.c:0}
 /* zentrale Punktevergabe: gibt Level-up, erreichtes Tagesziel und neue Belohnungen zurück */
 function gain(n){
-  const before=lvOf(cfg.xp||0),D=dayXp();
+  const before=lvOf(cfg.xp||0),sBefore=stOf(cfg.xp||0),D=dayXp();
   cfg.xp=(cfg.xp||0)+n;D.xp+=n;
   cfg.hist=cfg.hist||{};cfg.hist[D.d]=(cfg.hist[D.d]||0)+n;
   let goal=false;
@@ -1864,11 +1887,11 @@ function gain(n){
   const keys=Object.keys(cfg.hist).sort();while(keys.length>14)delete cfg.hist[keys.shift()];
   save();
   const after=lvOf(cfg.xp),news=REWARDS.filter(r=>!r.tr&&r.lv>before+1&&r.lv<=after+1&&!owns(r.t,r.k));
-  return {up:after>before,goal,news,lv:after};
+  const sAfter=stOf(cfg.xp);return {up:sAfter>sBefore,goal,news,lv:after,st:sAfter};
 }
 function gainMsg(g){let t='';
   if(g.goal)t+=` Tagesziel geschafft! +30 XP Bonus, Lernserie: ${streakNow()} ${streakNow()===1?'Tag':'Tage'}.`;
-  if(g.up){const [j,d]=lvName(g.lv);t+=` Level up! ${pName()?pName()+', du':'Du'} bist jetzt Level ${g.lv+1}: ${j} (${d}).`}
+  if(g.up){const S0=stName(g.st);t+=` Aufgestiegen! ${pName()?pName()+', du':'Du'} bist jetzt Stufe ${g.st+1}: ${S0[0]} (${S0[3]}).`}
   if(g.news.length)t+=' Neu freigeschaltet: '+g.news.map(r=>r.n).join(', ')+'! Schau unter „Figur“.';
   return t}
 function xpFor(it,cur){
@@ -1940,11 +1963,12 @@ function renderHome(){
   const li=lvOf(xp),[lj,ld]=lvName(li),lo=lvMin(li),hi=lvMin(li+1),D=dayXp(),gl=cfg.goal||100,sk=streakNow();
   const nxt=REWARDS.find(r=>r.lv>li+1);
   const days=[6,5,4,3,2,1,0].map(n=>{const ds=dayShift(today(),-n),v=(cfg.hist||{})[ds]||0;return `<i class="${v>=gl?'full':v>0?'part':''}" title="${ds}"></i>`}).join('');
-  $('#hlv').innerHTML=`Level ${li+1}: <b class="jp">${lj}</b> (${ld}) · ${xp} XP`+(li<MAXL-1?`<div class="bar"><span style="width:${Math.min(100,Math.round((xp-lo)/(hi-lo)*100))}%"></span></div><small>Noch ${hi-xp} XP bis Level ${li+2}</small>`:'<small>Höchstes Level erreicht!</small>')
+  const si=stOf(xp),S0=stName(si),slo=stMin(si),shi=si<STAGES.length-1?stMin(si+1):slo;
+  $('#hlv').innerHTML=`Stufe ${si+1}: <b class="jp">${S0[0]}</b> (${S0[3]}) · ${xp.toLocaleString('de-DE')} XP`+(si<STAGES.length-1?`<div class="bar"><span style="width:${Math.min(100,Math.round((xp-slo)/Math.max(1,shi-slo)*100))}%"></span></div><small>Noch ${Math.max(0,shi-xp).toLocaleString('de-DE')} XP bis Stufe ${si+2}: ${stName(si+1)[0]}${STC[si+1]&&xp>=shi?' – Bedingung: '+STC[si+1].t:''}</small>`:'<small>Höchste Stufe erreicht: Legende!</small>')
    +`<div class="daily"><span class="flame">${sk}</span><span><b class="jp">連続</b> ${sk} ${sk===1?'Tag':'Tage'} · Heute ${Math.min(D.xp,9999)}/${gl} XP</span><span class="week">${days}</span></div><div class="bar day"><span style="width:${Math.min(100,Math.round(D.xp/gl*100))}%"></span></div>`
-   +(nxt?`<small>Nächste Belohnung ab Level ${nxt.lv}: ${nxt.n}</small>`:'<small>Alle Belohnungen freigeschaltet!</small>');
+   +(nxt?`<small>Nächste Belohnung ab ${lvMin(nxt.lv-1).toLocaleString('de-DE')} XP: ${nxt.n}</small>`:'<small>Alle Belohnungen freigeschaltet!</small>');
   segSet('goalsel',cfg.goal||100);
-  {const nx=REWARDS.find(r=>r.lv>level());$('#rewlink').innerHTML=`<span><b>Figur &amp; Belohnungen</b><small>${REWARDS.filter(r=>r.lv<=level()).length} von ${REWARDS.length} freigeschaltet${nx?` · nächste ab Level ${nx.lv}`:''}</small></span><span aria-hidden="true">›</span>`}
+  {const nx=REWARDS.find(r=>r.lv>level());$('#rewlink').innerHTML=`<span><b>Figur &amp; Belohnungen</b><small>${REWARDS.filter(r=>r.lv<=level()).length} von ${REWARDS.length} freigeschaltet${nx?` · nächste ab ${lvMin(nx.lv-1).toLocaleString('de-DE')} XP`:''}</small></span><span aria-hidden="true">›</span>`}
   const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
   $('#presets').innerHTML=PRESETS.map(([n,k],i)=>`<button class="chip pre" data-p="${i}" aria-pressed="${same(k,cfg.mix)}">${n}</button>`).join('');
   $('#mixsel').innerHTML=SETS.map(s=>`<button class="chip" data-m="${s.key}" aria-pressed="${cfg.mix.includes(s.key)}">${SHORT[s.key]}</button>`).join('');
@@ -2480,13 +2504,13 @@ function renderCustom(){
   const P=PL(),m=MASC[cfg.masc];
   $('#plsel').innerHTML=[['m','Schüler'],['f','Schülerin']].map(([g,n])=>`<button class="rcard" data-g="${g}" aria-pressed="${P.g===g}">${player('happy','',{...P,g})}${n}</button>`).join('');
   if(document.activeElement!==$('#plname'))$('#plname').value=P.name||'';
-  const LK=lv=>`<span class="lkb">${lv>=99?'Schatz':'Lv '+lv}</span>`;
+  const LK=lv=>`<span class="lkb">${lv>=99?'Schatz':xpS(lvMin(lv-1))}</span>`;
   $('#plhair').innerHTML=srt(HAIR,'hair').map(([k,[n,c]])=>{const ow=owns('hair',k);return `<button class="chip${ow?'':' locked'}" data-h="${k}" aria-pressed="${P.hair===k}"${ow?'':` data-lv="${reqLv('hair',k)}"`}><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${c};vertical-align:-2px;margin-right:6px;border:1px solid #0003"></span>${n}${ow?'':LK(reqLv('hair',k))}</button>`}).join('');
   $('#pleye').innerHTML=Object.entries(EYES).map(([k,[n,c]])=>`<button class="chip" data-e="${k}" aria-pressed="${(P.eye||'brown')===k}"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 18%,${c} 20% 70%,#2a1a14 72%);vertical-align:-2px;margin-right:6px;border:1px solid #0003"></span>${n}</button>`).join('');
   $('#plcons').innerHTML=Object.entries(CONSC).map(([k,[n,c]])=>`<button class="chip" data-k="${k}" aria-pressed="${(cfg.cons||'blue')===k}"><span style="display:inline-block;width:14px;height:14px;border-radius:30%;background:linear-gradient(160deg,#fff6,${c} 45%,#0004);vertical-align:-2px;margin-right:6px;border:1px solid #0003"></span>${n}</button>`).join('');
   $('#plout').innerHTML=srt(OUTFIT,'out').map(([k,n])=>{const ow=owns('out',k);return `<button class="chip mchip${ow?'':' locked'}" data-o="${k}" aria-pressed="${(P.out||'school')===k}"${ow?'':` data-lv="${reqLv('out',k)}"`}>${player('happy','',{...P,out:k})}${n}${ow?'':LK(reqLv('out',k))}</button>`}).join('');
   $('#coversel').innerHTML=srt(COVERS,'cover').map(([k,n])=>{const ow=owns('cover',k);return `<button class="chip${ow?'':' locked'}" data-cv="${k}" aria-pressed="${(cfg.cover||'std')===k}"${ow?'':` data-lv="${reqLv('cover',k)}"`}><span class="cvdot cv-${k}"></span>${n}${ow?'':LK(reqLv('cover',k))}</button>`}).join('');
-  $('#mascsel').innerHTML=srt(MASC,'masc').map(([k,v])=>{const ow=owns('masc',k);return `<button class="chip mchip${ow?'':' locked'}" data-c="${k}" aria-pressed="${cfg.masc===k}"${ow?'':` data-lv="${reqLv('masc',k)}"`}>${mascot(k,'happy')}${v.name}${ow?'':`<span class="lkb">Lv ${reqLv('masc',k)}</span>`}</button>`}).join('')+`<button class="chip" data-c="off" aria-pressed="${!m}">Aus</button>`;
+  $('#mascsel').innerHTML=srt(MASC,'masc').map(([k,v])=>{const ow=owns('masc',k);return `<button class="chip mchip${ow?'':' locked'}" data-c="${k}" aria-pressed="${cfg.masc===k}"${ow?'':` data-lv="${reqLv('masc',k)}"`}>${mascot(k,'happy')}${v.name}${ow?'':`<span class="lkb">${xpS(lvMin(reqLv('masc',k)-1))}</span>`}</button>`}).join('')+`<button class="chip" data-c="off" aria-pressed="${!m}">Aus</button>`;
   $('#placc').innerHTML=srt(ACC,'acc').map(([k,n])=>{const ow=owns('acc',k);return `<button class="chip mchip${ow?'':' locked'}" data-a="${k}" aria-pressed="${(P.acc||'none')===k}"${ow?'':` data-lv="${reqLv('acc',k)}"`}>${player('happy','',{...P,acc:k})}${n}${ow?'':LK(reqLv('acc',k))}</button>`}).join('');
   const MF=cfg.mh||{},nf=MH.filter(c=>MF[c.id]).length;$('#mhcount').textContent=`${nf} von ${MH.length} Gullideckel-Karten gefunden. Die Deckel sind in Kana Quest versteckt und blitzen kurz auf, wenn du in der Nähe bist.`;
   $('#mhgrid').innerHTML=MH.map(c=>MF[c.id]?`<button class="mhg" data-mh="${c.id}">${mhSVG(c)}${c.n}</button>`:`<button class="mhg no" disabled><span class="q">?</span>${MHAREA[c.area]}</button>`).join('');
@@ -2498,9 +2522,10 @@ function renderRew(){
   document.querySelectorAll('.rpanel').forEach(p=>p.hidden=p.dataset.p!==t);
   $('#rewstage').innerHTML=duo('happy','idle','happy','idle');
   const xp=cfg.xp||0,li=lvOf(xp),[lj,ld]=lvName(li),lo=lvMin(li),hi=lvMin(li+1),got=REWARDS.filter(r=>owns(r.t,r.k)).length;
-  $('#rewinfo').innerHTML=`<b>Level ${li+1}</b> <span class="jp">${lj}</span> · ${ld}<div class="bar"><span style="width:${li<MAXL-1?Math.min(100,Math.round((xp-lo)/(hi-lo)*100)):100}%"></span></div><small>${xp} XP${li<MAXL-1?` · noch ${hi-xp} bis Level ${li+2}`:''}</small><div class="rgot">${got} / ${REWARDS.length} Belohnungen</div>`;
+  const si=stOf(xp),S0=stName(si),slo=stMin(si),shi=si<STAGES.length-1?stMin(si+1):slo;
+  $('#rewinfo').innerHTML=`<b>Stufe ${si+1}</b> <span class="jp">${S0[0]}</span> · ${S0[3]}<div class="bar"><span style="width:${si<STAGES.length-1?Math.min(100,Math.round((xp-slo)/Math.max(1,shi-slo)*100)):100}%"></span></div><small>${xp.toLocaleString('de-DE')} XP${si<STAGES.length-1?` · noch ${Math.max(0,shi-xp).toLocaleString('de-DE')} bis Stufe ${si+2}`:''}</small><div class="rgot">${got} / ${REWARDS.length} Belohnungen</div>`;
   const P=PL(),prev=r=>r.t==='hair'?`<span class="rsw" style="background:${HAIR[r.k][1]}"></span>`:r.t==='cover'?`<span class="rsw cvdot cv-${r.k}"></span>`:r.t==='masc'?mascot(r.k,'happy'):player('happy','',r.t==='out'?{...P,out:r.k,acc:'none'}:{...P,acc:r.k});
-  $('#rlist').innerHTML=REWARDS.map(r=>{const ow=owns(r.t,r.k);return `<li class="${ow?'got':''}"><span class="rlv">${r.tr?'Schatz':'Lv '+r.lv}</span><span class="rpv">${prev(r)}</span><span class="rn">${r.n}<small>${{hair:'Haarfarbe',out:'Kleidung',acc:'Extra',masc:'Begleiter',cover:'Manga-Heft'}[r.t]}${r.tr?' · '+r.tr:''}</small></span><span class="rst">${ow?'Freigeschaltet':'Gesperrt'}</span></li>`}).join('');
+  $('#rlist').innerHTML=REWARDS.map(r=>{const ow=owns(r.t,r.k);return `<li class="${ow?'got':''}"><span class="rlv">${r.tr?'Schatz':xpS(lvMin(r.lv-1))}</span><span class="rpv">${prev(r)}</span><span class="rn">${r.n}<small>${{hair:'Haarfarbe',out:'Kleidung',acc:'Extra',masc:'Begleiter',cover:'Manga-Heft'}[r.t]}${r.tr?' · '+r.tr:''}</small></span><span class="rst">${ow?'Freigeschaltet':'Gesperrt'}</span></li>`}).join('');
 }
 function heroTalk(){
   const m=MASC[cfg.masc],n=pName(),hr=new Date().getHours(),gr=hr<11?'おはよう':hr<18?'こんにちは':'こんばんは';
@@ -2559,7 +2584,7 @@ $('#stage').addEventListener('click',()=>{
   else{dlg.step=0;dlg.i++;$('#stage').innerHTML=duo('happy','idle','joy','tap')}
   heroTalk();clearTimeout(stT);stT=setTimeout(()=>{$('#stage').innerHTML=duo('happy','idle','happy','idle')},1500)});
 $('#plsel').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;PL().g=b.dataset.g;save();renderRew()});
-const lockedMsg=b=>{if(b.dataset.lv){toast(+b.dataset.lv>=99?'Das ist ein Schatz aus Kana Quest. Folge dem weißen Fuchs!':`Wird ab Level ${b.dataset.lv} freigeschaltet. Du bist gerade Level ${level()}.`);return true}return false};
+const lockedMsg=b=>{if(b.dataset.lv){toast(+b.dataset.lv>=99?'Das ist ein Schatz aus Kana Quest. Folge dem weißen Fuchs!':`Wird ab ${lvMin(+b.dataset.lv-1).toLocaleString('de-DE')} XP freigeschaltet. Du hast gerade ${(cfg.xp||0).toLocaleString('de-DE')} XP.`);return true}return false};
 $('#mhgrid').addEventListener('click',e=>{const b=e.target.closest('[data-mh]');if(!b)return;mhShow(MH.find(c=>c.id===b.dataset.mh))});
 function mhShow(c){const m=$('#mhmodal'),d=(cfg.mh||{})[c.id];let back=false;const r=()=>{m.innerHTML=`<div class="mhflip">${mhCard(c,d,back)}</div><button class="x">Schließen</button>`};r();m.hidden=false;
   m.onclick=e=>{if(e.target.closest('.x')||e.target===m){m.hidden=true;return}if(e.target.closest('.mhflip')){back=!back;r()}}}
@@ -2638,11 +2663,11 @@ const STP=[
  ['rew','Figur','フィギュア','p5','衣装の間','Du selbst','わたしの へや！','Mein Zimmer! Hier probiere ich Kostüme an und schaue meine Schätze an.',['#ffe2b8','#fff2dc'],'#b8601a','#d9381e'],
  ['write','Schreiben','書く','p6','書道場','Fude-kun im Stiftkostüm','かこう！','Schnapp dir den Stift! Wir üben die Zeichen Strich für Strich.',['#e0e2ea','#f6f6fa'],'#1e2130','#3a3e4a']];
 let STPET=null;
-function renderStart(){const P0=PL(),xp=cfg.xp||0,li=lvOf(xp),lo=lvMin(li),hi=lvMin(li+1),sk=streakNow(),ph=lpPhase();
+function renderStart(){const P0=PL(),xp=cfg.xp||0,li=stOf(xp),lo=stMin(li),hi=li<STAGES.length-1?stMin(li+1):lo,sk=streakNow(),ph=lpPhase(),MX=STAGES.length;
   $('#start').dataset.ph=ph;
   $('#stgr').textContent=`${ph==='night'||ph==='eve'?'こんばんは':new Date().getHours()<10?'おはよう':'こんにちは'}`;$('#sthi').textContent=P0&&P0.name?P0.name.trim():'Willkommen!';
-  $('#stsub').textContent=`${lvName(li)[1]} · ${xp.toLocaleString('de-DE')} XP`;
-  $('#stlvn').textContent='Lv '+(li+1);$('#stbar').style.width='0%';setTimeout(()=>{$('#stbar').style.width=(li<MAXL-1?Math.min(100,Math.round((xp-lo)/(hi-lo)*100)):100)+'%'},250);
+  $('#stsub').textContent=`${stName(li)[3]} · ${xp.toLocaleString('de-DE')} XP`;
+  $('#stlvn').textContent='Stufe '+(li+1);$('#stbar').style.width='0%';setTimeout(()=>{$('#stbar').style.width=(li<MX-1?Math.min(100,Math.round((xp-lo)/Math.max(1,hi-lo)*100)):100)+'%'},250);
   $('#stav').innerHTML=player('happy','');
   $('#stfire').className='stfire'+(sk?'':' off');$('#stfire').innerHTML=`<svg viewBox="0 0 24 24"><path d="M12 2C9 7 5 9 5 14a7 7 0 0 0 14 0c0-3-2-5-3-7-1 2-2 3-3 3 1-3 0-6-1-8z" fill="#ff7a3a"/><path d="M12 12c-2 2-3 3-3 5a3 3 0 0 0 6 0c0-2-1-3-3-5z" fill="#ffd34a"/></svg>${sk}`;$('#stfire').title=sk?`${sk} Tage in Folge gelernt`:'Heute noch nicht gelernt';
   $('#stsnd').innerHTML=SNDIC(cfg.uisnd!==false);
@@ -2652,14 +2677,15 @@ function renderStart(){const P0=PL(),xp=cfg.xp||0,li=lvOf(xp),lo=lvMin(li),hi=lv
     return `<button class="pan" data-i="${i}"><div class="art">${START_ART[k]}</div><span class="corner c1"></span><span class="corner c2"></span>${badge[p[0]]?`<span class="badge">${badge[p[0]]}</span>`:''}<div class="medal">${ic?ic.outerHTML:''}</div><div class="lab"><b>${p[1]}</b><i class="jp">${p[2]}</i></div></button>`}).join('');
   clearInterval(STPET);STPET=setInterval(()=>{const st=$('#start');if(st.hidden||document.hidden)return;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
     const q=document.createElement('i');q.className='stpet';q.style.left=(Math.random()*(innerWidth+60))+'px';const d=6+Math.random()*5;q.style.animationDuration=d+'s';st.appendChild(q);setTimeout(()=>q.remove(),d*1000)},800)}
-function openRanks(){const xp=cfg.xp||0,li=lvOf(xp),lo=lvMin(li),hi=lvMin(li+1),sk=streakNow(),[cj,cd]=lvName(li),pc=li<MAXL-1?Math.round((xp-lo)/(hi-lo)*100):100;
-  let h=`<div class="rkhd"><div class="rkav">${player('joy','')}</div><div><small>${pName()||'Dein Status'}</small><b class="jp">${cj}</b><span>${cd} · Level ${li+1}</span></div></div>
-   <div class="rkstats"><div><b>${xp.toLocaleString('de-DE')}</b><small>Punkte (XP)</small></div><div><b>${li<MAXL-1?(hi-xp).toLocaleString('de-DE'):'–'}</b><small>bis Level ${Math.min(MAXL,li+2)}</small></div><div><b>🔥 ${sk}</b><small>Tage in Folge</small></div></div>
-   <div class="stbar rkbar"><span style="width:${pc}%"></span></div>
-   <h3>Alle Ränge</h3><div class="rklist">`;
-  RANKS.forEach((r,ri)=>{const l0=ri*3,got=li>=l0,curR=Math.floor(li/3)===ri;
-    h+=`<div class="rk${got?' got':''}${curR?' cur':''}"><div class="rkic jp">${r[0][0]}</div><div class="rkt"><b><span class="jp">${r[0]}</span> · ${r[1]}</b><div class="rkst">${[0,1,2].map(st=>{const L=l0+st;return L<MAXL?`<span class="${li>=L?'on':''}${li===L?' me':''}">${['一','二','三'][st]} <small>${lvMin(L).toLocaleString('de-DE')} XP</small></span>`:''}).join('')}</div></div>${got?'<i>✓</i>':'<i>🔒</i>'}</div>`});
-  h+='</div><p class="rkfoot">Punkte bekommst du für richtige Antworten, abgeschlossene Lektionen und Kämpfe im Spiel. Jeder Rang hat drei Stufen: 一, 二, 三.</p>';
+function openRanks(){const xp=cfg.xp||0,li=stOf(xp),MX=STAGES.length,lo=stMin(li),hi=li<MX-1?stMin(li+1):lo,sk=streakNow(),C=stName(li),pc=li<MX-1?Math.min(100,Math.round((xp-lo)/Math.max(1,hi-lo)*100)):100;
+  const nx=li<MX-1?STC[li+1]:null,blocked=nx&&xp>=hi&&!nx.f();
+  let h=`<div class="rkhd"><div class="rkav">${player('joy','')}</div><div><small>${pName()||'Dein Status'} · Stufe ${li+1} von ${MX}</small><b class="jp">${rb(C[0],C[1])}</b><span class="rkro">${C[2]}</span><span>${C[3]}</span></div></div>
+   <div class="rkstats"><div><b>${xp.toLocaleString('de-DE')}</b><small>Punkte (XP)</small></div><div><b>${li<MX-1?Math.max(0,hi-xp).toLocaleString('de-DE'):'–'}</b><small>bis Stufe ${Math.min(MX,li+2)}</small></div><div><b>🔥 ${sk}</b><small>Tage in Folge</small></div></div>
+   <div class="stbar rkbar"><span style="width:${pc}%"></span></div>${blocked?`<p class="rkblk">🔒 Für die nächste Stufe fehlt noch: <b>${nx.t}</b></p>`:''}
+   <h3>Alle Stufen</h3><div class="rklist">`;
+  STAGES.forEach((r,ri)=>{if(r[5])h+=`<h4 class="rkgrp jp">${r[5]}</h4>`;const got=li>=ri,cur=li===ri,cd=STC[ri];
+    h+=`<div class="rk${got?' got':''}${cur?' cur':''}"><div class="rkic jp">${r[4]}</div><div class="rkt"><b class="jp">${rb(r[0],r[1])}</b><span class="rkro">${r[2]}</span><span class="rkde">${r[3]}</span>${cd?`<span class="rkc${cd.f()?' ok':''}">${cd.f()?'✓':'🔒'} + ${cd.t}</span>`:''}</div><div class="rkxp">Stufe ${ri+1}<b>${r[6].toLocaleString('de-DE')} XP</b></div></div>`});
+  h+='</div><p class="rkfoot">Punkte bekommst du für richtige Antworten, Lektionen, Schreiben und Kämpfe im Spiel. „Sehr gut“ heißt: ein Zeichen oder Wort zweimal in Folge richtig. Die höchsten Stufen brauchen zusätzlich die genannte Bedingung.</p>';
   $('#rkbody').innerHTML=h;$('#rkov').hidden=false;sfx2('bell',10);$('#rkov .rkbox').scrollTop=0}
 $('#stav').addEventListener('click',openRanks);
 $('#rkx').addEventListener('click',()=>{$('#rkov').hidden=true;sfx2('tap',8)});
