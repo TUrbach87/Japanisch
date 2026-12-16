@@ -657,6 +657,8 @@ nav button{font-size:11px;padding:0 2px}
 .lcards.wide{grid-template-columns:minmax(0,1fr)}
 .lc{border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .lc .sq{width:72px;height:72px;font-size:44px;border-radius:6px;color:#141a33}
+.lc .sqs{display:flex;gap:4px;justify-content:center}.lc .sqs .sq{width:min(48px,calc((100cqw - 4px)/2));width:46px;height:46px;font-size:30px;border-width:1.5px;border-radius:5px}
+.sq .g{white-space:nowrap}
 .lc b{font-size:17px;line-height:1.25}.lc span{font-size:13px;color:var(--mute);line-height:1.3}
 .lc.w{align-items:flex-start;text-align:left;padding:12px 14px;gap:2px}.lc.w b{font-size:20px}
 .starsbig{font-size:36px;color:#e0a100;letter-spacing:4px;line-height:1;margin:0 0 6px}
@@ -762,7 +764,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 15.12.2026 · 5</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 16.12.2026</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -1936,7 +1938,7 @@ function renderLesson(l){
   $('#lbub').innerHTML=(m?`<b class="who">${m.name}</b><span class="jp">さあ、はじめよう!</span> `:'')+`${pName()?pName()+', das':'Das'} sind die neuen ${t==='kana'?'Zeichen':t==='kanji'?'Kanji':t==='voc'&&l.items[0].set==='voc'?'Wörter':t==='len'?'Wörter':'Sätze'}. Tippe sie an, um sie zu hören. Danach kommt ein kurzes Quiz.`;
   const wide=!['kana','kanji'].includes(t);
   $('#lcards').className='lcards'+(wide?' wide':'');
-  $('#lcards').innerHTML=l.items.map((it,i)=>{const f=info(it);return wide?`<button class="lc w" data-i="${i}"><b class="jp">${f.jp}</b><span>${f.rd}</span>${f.de?`<span>${f.de}</span>`:''}</button>`:`<button class="lc" data-i="${i}"><span class="sq ${t==='kanji'?'kl':'jp'}"><i class="g">${it.q}</i></span><b>${it.a}</b>${t==='kanji'?`<span>${it.r}</span>`:''}</button>`}).join('');centerAll();
+  $('#lcards').innerHTML=l.items.map((it,i)=>{const f=info(it);return wide?`<button class="lc w" data-i="${i}"><b class="jp">${f.jp}</b><span>${f.rd}</span>${f.de?`<span>${f.de}</span>`:''}</button>`:`<button class="lc" data-i="${i}">${[...it.q].length>1?`<span class="sqs">${[...it.q].map(ch=>`<span class="sq ${t==='kanji'?'kl':'jp'}"><i class="g">${ch}</i></span>`).join('')}</span>`:`<span class="sq ${t==='kanji'?'kl':'jp'}"><i class="g">${it.q}</i></span>`}<b>${it.a}</b>${t==='kanji'?`<span>${it.r}</span>`:''}</button>`}).join('');centerAll();
 }
 function runLesson(l){
   curL=l;
