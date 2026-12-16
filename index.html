@@ -650,6 +650,38 @@ nav button{font-size:11px;padding:0 2px}
 .stars{font-size:13px;color:#e0a100;letter-spacing:1px;line-height:1}
 .phdr{position:absolute;left:50%;top:30px;transform:translateX(-50%);background:var(--indigo);color:#fff;border-radius:20px;padding:6px 16px;font-weight:700;font-size:15px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.15)}
 .pm{position:absolute;top:-8px;width:78px;height:78px;pointer-events:none}
+/* ---------- Premium Stufe 2: Lernpfad & Lektionen ---------- */
+.phero{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px;border-radius:20px;background:linear-gradient(135deg,#2a1a12,#4a2a1a);color:#f6e7c8;box-shadow:0 0 0 2px #1a1208,0 0 0 4px #c9a23c,0 12px 24px rgba(60,30,0,.25);position:relative;overflow:hidden}
+.phero::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 45%,transparent 60%);transform:translateX(-120%);animation:shn 7s ease-in-out infinite;pointer-events:none}
+.phero h1{font-family:"Potta One","Zen Maru Gothic",sans-serif;font-weight:400;font-size:26px;margin:0;line-height:1.1}.phero h1 .jp{font-size:14px;color:#f6c343;margin-left:4px}
+.phero p{margin:4px 0 0;font-size:13px;color:#e8d4b0}
+.pring{position:relative;width:72px;height:72px;flex:none;display:grid;place-items:center;text-align:center}
+.pring svg{position:absolute;inset:0;width:100%;height:100%}.pring svg circle:first-child{stroke:rgba(255,255,255,.12)}
+.pring b{position:relative;font-size:18px;line-height:1;color:#fff}.pring small{position:absolute;bottom:14px;font-size:10px;color:#e8d4b0}
+.pring b{margin-top:-8px}
+button.go{position:relative;overflow:hidden;background:linear-gradient(#e2533a,#b8301c);box-shadow:0 4px 0 #7a1a0c,0 8px 16px rgba(184,48,28,.3);text-shadow:0 1px 0 rgba(0,0,0,.25);transition:transform .1s,box-shadow .1s}
+button.go::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:shn 5s ease-in-out infinite;pointer-events:none}
+button.go:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #7a1a0c}
+.phdr{background:linear-gradient(#3a2418,#1e120a)!important;border:2px solid #c9a23c;box-shadow:0 0 0 3px #1a1208,0 8px 18px rgba(0,0,0,.35)!important;border-radius:10px!important;padding:8px 18px!important}
+.phdr{font-family:"Potta One","Zen Maru Gothic",sans-serif;font-weight:400!important;font-size:17px!important;letter-spacing:.04em;color:#fff}
+.phdr small{color:#f6c343!important;font-family:var(--jf),"Zen Maru Gothic",sans-serif;letter-spacing:.06em}
+.pn small{background:rgba(255,255,255,.82)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 2px 6px rgba(0,0,0,.12);border-radius:10px!important;padding:2px 8px!important;font-weight:700}
+.pn .stars{background:rgba(30,18,10,.78)!important;color:#ffd34a;text-shadow:0 0 6px rgba(255,200,80,.8);padding:2px 7px!important;border-radius:10px!important}
+.pn.cur::before{content:"";position:absolute;left:50%;top:-30px;width:150px;height:150px;margin-left:-75px;border-radius:50%;background:radial-gradient(rgba(255,230,140,.55),rgba(255,230,140,0) 65%);animation:curglow 2.2s ease-in-out infinite;pointer-events:none;z-index:-1}
+@keyframes curglow{50%{transform:scale(1.15);opacity:.7}}
+.pn.cur::after{content:"✦ ✧ ✦";position:absolute;top:-34px;left:50%;transform:translateX(-50%);color:#ffd34a;font-size:12px;letter-spacing:6px;text-shadow:0 0 6px #ffb84a;animation:twinkle 1.6s ease-in-out infinite;pointer-events:none;white-space:nowrap}
+@keyframes twinkle{50%{opacity:.3;transform:translate(-50%,-4px)}}
+.pn.nope{animation:oshake .4s}
+.glowp{filter:blur(2px)}
+.lhead .bubble{background:rgba(255,255,255,.85)!important;backdrop-filter:blur(8px);box-shadow:0 6px 16px rgba(20,26,51,.08)}
+#ltitle{font-family:"Potta One","Zen Maru Gothic",sans-serif;font-weight:400;letter-spacing:.02em}
+.lc{position:relative;background:linear-gradient(#fffdf8,#f7f0e2)!important;border:1.5px solid #e8d8b8!important;box-shadow:0 3px 0 #e2cfa8,0 8px 16px rgba(90,60,20,.08);overflow:hidden;transition:transform .12s;animation:lcin .45s cubic-bezier(.3,1.4,.5,1) backwards}
+.lc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#c9a23c,#f6e08a,#c9a23c)}
+.lc:active{transform:translateY(2px)}
+.lc .sq{box-shadow:0 2px 6px rgba(20,26,51,.08)}
+.lc.tapd{animation:lctap .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes lctap{40%{transform:scale(1.08)}}
+@keyframes lcin{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:none}}
 .lhead{display:flex;gap:10px;align-items:flex-start;margin:6px 0 4px}.lhead .mm{width:80px;height:80px}
 .lhead .bubble{flex:1;background:var(--paper);color:var(--ink);border:1px solid var(--line);margin-left:6px}.lhead .bubble::before{border-right-color:var(--line)}
 #ltitle{font-size:clamp(26px,7vw,32px);line-height:1.15;margin:14px 0 12px}
@@ -764,7 +796,7 @@ nav button{font-size:11px;padding:0 2px}
 .stgrid{position:relative;z-index:4;flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:12px;padding:14px 14px calc(16px + env(safe-area-inset-bottom))}
 @media (min-width:700px){.stgrid{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);max-width:980px;width:100%;margin:0 auto}}
 .pan{position:relative;border:0;padding:0;border-radius:18px;cursor:pointer;overflow:hidden;font:inherit;color:#fff;background:#2a1a12;
- box-shadow:0 0 0 2px #1a1208,0 0 0 4px var(--fr),0 0 0 5px var(--fr2),0 12px 24px rgba(60,30,0,.35);transition:transform .2s;opacity:0;animation:panin .5s cubic-bezier(.3,1.4,.5,1) forwards}
+ box-shadow:0 0 0 2px #1a1208,0 0 0 4px var(--fr),0 0 0 5px var(--fr2),0 12px 24px rgba(60,30,0,.35);transition:transform .2s;animation:panin .5s cubic-bezier(.3,1.4,.5,1) backwards}
 .pan:nth-child(2){animation-delay:.06s}.pan:nth-child(3){animation-delay:.12s}.pan:nth-child(4){animation-delay:.18s}.pan:nth-child(5){animation-delay:.24s}.pan:nth-child(6){animation-delay:.3s}
 @keyframes panin{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
 .pan:active{transform:scale(.96)!important}
@@ -875,7 +907,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 16.12.2026 · 3</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 16.12.2026 · 4</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -915,7 +947,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
 
 <section id="path" hidden>
   <div class="wrap">
-    <div class="pagehead"><h1>Lernpfad</h1><p>Schritt für Schritt von den Vokalen bis zu den ersten Kanji. Ganz freiwillig: Frei üben kannst du jederzeit.</p></div>
+    <div class="phero"><div class="pring" id="pring"></div><div class="phtx"><h1>Lernpfad <span class="jp">学びの道</span></h1><p id="phsub">Vom Sakura-Dorf bis auf den Gipfel des Fuji.</p></div></div>
     <div class="seg" id="pview" style="margin-top:12px"><button data-v="map">Karte</button><button data-v="manga">Manga-Heft</button></div>
     <button class="go" id="pcont" style="width:100%;margin-top:12px"></button>
     <div class="pmap" id="pmap"></div>
@@ -2054,7 +2086,7 @@ function renderLesson(l){
   $('#lbub').innerHTML=(m?`<b class="who">${m.name}</b><span class="jp">さあ、はじめよう!</span> `:'')+`${pName()?pName()+', das':'Das'} sind die neuen ${t==='kana'?'Zeichen':t==='kanji'?'Kanji':t==='voc'&&l.items[0].set==='voc'?'Wörter':t==='len'?'Wörter':'Sätze'}. Tippe sie an, um sie zu hören. Danach kommt ein kurzes Quiz.`;
   const wide=!['kana','kanji'].includes(t);
   $('#lcards').className='lcards'+(wide?' wide':'');
-  $('#lcards').innerHTML=l.items.map((it,i)=>{const f=info(it);return wide?`<button class="lc w" data-i="${i}"><b class="jp">${f.jp}</b><span>${f.rd}</span>${f.de?`<span>${f.de}</span>`:''}</button>`:`<button class="lc" data-i="${i}">${[...it.q].length>1?`<span class="sqs">${[...it.q].map(ch=>`<span class="sq ${t==='kanji'?'kl':'jp'}"><i class="g">${ch}</i></span>`).join('')}</span>`:`<span class="sq ${t==='kanji'?'kl':'jp'}"><i class="g">${it.q}</i></span>`}<b>${it.a}</b>${t==='kanji'?`<span>${it.r}</span>`:''}</button>`}).join('');centerAll();
+  $('#lcards').innerHTML=l.items.map((it,i)=>{const f=info(it);return wide?`<button class="lc w" data-i="${i}"><b class="jp">${f.jp}</b><span>${f.rd}</span>${f.de?`<span>${f.de}</span>`:''}</button>`:`<button class="lc" data-i="${i}" style="animation-delay:${Math.min(i,12)*.04}s">${[...it.q].length>1?`<span class="sqs">${[...it.q].map(ch=>`<span class="sq ${t==='kanji'?'kl':'jp'}"><i class="g">${ch}</i></span>`).join('')}</span>`:`<span class="sq ${t==='kanji'?'kl':'jp'}"><i class="g">${it.q}</i></span>`}<b>${it.a}</b>${t==='kanji'?`<span>${it.r}</span>`:''}</button>`}).join('');centerAll();
 }
 function runLesson(l){
   curL=l;
@@ -2320,7 +2352,7 @@ function renderPath(){
       if(false)h+=`<div class="deco arch" style="top:${(k+1)*H-34}px;left:calc(${(pos[k]+pos[k+1])/2}% - 32px)">${DECO.torii()}</div>`}
     if(sc.goal)h+=`<div class="deco lit summit" data-fact="goal" style="top:${top+Math.round(ht*10/120)-88}px;left:calc(50% - 14px)">${DECO.goal()}</div>`;
   });
-  h+=`<svg class="pline" viewBox="0 0 100 ${R.length*H+TOP}" preserveAspectRatio="none" style="height:${R.length*H+TOP}px"><path d="${d}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".55" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="#b8a48a" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${dd}" fill="none" stroke="var(--red)" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+  h+=`<svg class="pline" viewBox="0 0 100 ${R.length*H+TOP}" preserveAspectRatio="none" style="height:${R.length*H+TOP}px"><path d="${d}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".55" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="#b8a48a" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${dd}" fill="none" stroke="#f6c343" stroke-width="14" stroke-linecap="round" opacity=".45" vector-effect="non-scaling-stroke" class="glowp"/><path d="${dd}" fill="none" stroke="var(--red)" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
   h+=R.map((r,i)=>{
     if(r.hdr){const sc=SCENES[r.hdr]||{};return `<div class="prow" style="top:${Y(i)}px"><span class="phdr">${r.hdr}${sc.place?`<small>${sc.place}</small>`:''}</span></div>`}
     const st=(cfg.path||{})[r.id]||0,c=r===cur?'cur':st?'done':unlocked(r)?'open':'lock';
@@ -2330,6 +2362,9 @@ function renderPath(){
   h+='<div class="petl"></div>';
   $('#pmap').style.height=(R.length*H+TOP)+'px';$('#pmap').innerHTML=h;$('#pmap').dataset.ph=lpPhase();
   if(cur&&cfg.lpOpen!==cur.id){cfg.lpOpen=cur.id;save()}
+  {const LL=lessonList(),dn=LL.filter(l=>passed(l.id)).length,pc=Math.round(dn/LL.length*100);
+   $('#pring').innerHTML=`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="7"/><circle cx="32" cy="32" r="27" fill="none" stroke="url(#prg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(pc/100*169.6).toFixed(1)} 200" transform="rotate(-90 32 32)"/><defs><linearGradient id="prg"><stop offset="0" stop-color="#ff6a8a"/><stop offset="1" stop-color="#f6c343"/></linearGradient></defs></svg><b>${pc}%</b><small>${dn}/${LL.length}</small>`;
+   $('#phsub').textContent=cur?`Als Nächstes: ${cur.sec} · ${cur.title}`:'Du stehst auf dem Gipfel! おめでとう!'}
   $('#pcont').textContent=cur?`Weiter: ${cur.sec} · ${cur.title}`:'Alles geschafft! おめでとう!';
   $('#pcont').disabled=!cur;
   if(cur)requestAnimationFrame(()=>{const n=document.querySelector('.pn.cur');if(n)n.scrollIntoView({block:'center'})});
@@ -2405,12 +2440,12 @@ $('#mgr').addEventListener('click',()=>mGo(cfg.mrtl!==false?-1:1));
    if(l){mlastTap=now;const L=lessonList().find(x=>x.id===l.dataset.l);if(!L)return;if(unlocked(L))startLesson(L.id);else toast('Diese Lektion ist noch gesperrt. Schließe zuerst die vorherige ab.',L);return}
    const c=e.target.closest('[data-pg]');if(c){mlastTap=now;mJump(+c.dataset.pg)}});}
 $('#pcont').addEventListener('click',()=>{const c=curLesson();if(c)startLesson(c.id)});
-$('#pmap').addEventListener('click',e=>{const fct=e.target.closest('[data-fact]');if(fct&&!e.target.closest('[data-l]')){toast(FACT[fct.dataset.fact]);fct.classList.remove('boing');void fct.offsetWidth;fct.classList.add('boing');return}const b=e.target.closest('[data-l]');if(!b)return;const l=lessonList().find(x=>x.id===b.dataset.l);if(!l)return;
-  if(unlocked(l))startLesson(l.id);else toast('Diese Lektion ist noch gesperrt. Schließe zuerst die vorherige ab.',l)});
+$('#pmap').addEventListener('click',e=>{const fct=e.target.closest('[data-fact]');if(fct&&!e.target.closest('[data-l]')){sfx2('bell',8);toast(FACT[fct.dataset.fact]);fct.classList.remove('boing');void fct.offsetWidth;fct.classList.add('boing');return}const b=e.target.closest('[data-l]');if(!b)return;const l=lessonList().find(x=>x.id===b.dataset.l);if(!l)return;
+  if(unlocked(l)){sfx2('wood',12);startLesson(l.id)}else{sfx2('bad',[20]);b.closest('.pn').classList.remove('nope');void b.offsetWidth;b.closest('.pn').classList.add('nope');toast('Diese Lektion ist noch gesperrt. Schließe zuerst die vorherige ab.',l)}});
 $('#tbtn').addEventListener('click',()=>{$('#toast').hidden=true;if(toastL)startLesson(toastL.id)});
 $('#lback').addEventListener('click',()=>show('path'));
-$('#lgo').addEventListener('click',()=>{if(curL)runLesson(curL)});
-$('#lcards').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&curL)speak(say(curL.items[+b.dataset.i]))});
+$('#lgo').addEventListener('click',()=>{if(curL){sfx2('open',15);runLesson(curL)}});
+$('#lcards').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&curL){b.classList.remove('tapd');void b.offsetWidth;b.classList.add('tapd');speak(say(curL.items[+b.dataset.i]))}});
 let stT=0;
 $('#stage').addEventListener('click',()=>{
   const m=MASC[cfg.masc];
