@@ -107,7 +107,7 @@ h2{font-size:20px;margin:28px 0 10px;line-height:1.2}
 .mcells{display:flex;justify-content:center;gap:8px;width:100%}
 .mcell{position:relative;flex:0 0 auto;width:min(150px,calc((100% - (var(--n) - 1)*8px)/var(--n)));aspect-ratio:1/1;background:#fff;border:2px solid var(--guide);border-radius:8px;display:grid;place-items:center;overflow:hidden;container-type:inline-size}
 .mcell::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,var(--guide) 0 6px,transparent 6px 12px) center/100% 1.5px no-repeat,repeating-linear-gradient(0deg,var(--guide) 0 6px,transparent 6px 12px) center/1.5px 100% no-repeat}
-.mcell .g{position:relative;font-size:40px;font-size:64cqw;line-height:1;color:#141a33;font-style:normal}
+.mcell .g{position:relative;font-size:40px;font-size:66cqw;line-height:1;color:#141a33;font-style:normal}
 .card.multi .r{position:static;margin:0;color:var(--mute)}
 .card.small.multi{width:100%}.card.small .mcell{width:min(118px,calc((100% - (var(--n) - 1)*8px)/var(--n)))}
 /* Vokabeln und Sätze: ein großes Feld, Text mittig */
@@ -342,6 +342,10 @@ nav button{font-size:11px;padding:0 2px}
 #game .gstage.rot{width:100vh;width:100dvh;height:100vw;transform:translateX(100vw) rotate(90deg);transform-origin:0 0}
 #game .gtop{position:absolute;left:8px;right:8px;top:4px;display:flex;align-items:center;justify-content:space-between;z-index:3;pointer-events:none}
 #game .gtop>*{pointer-events:auto}
+#game .gset{position:absolute;inset:8% 14%;z-index:12;background:linear-gradient(#fffef8,#f4efe0);border:3px solid #1a1a2a;box-shadow:inset 0 0 0 2px #fffdf4,inset 0 0 0 4px #c9a23c,0 6px 18px rgba(0,0,0,.4);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;color:#1a1a2a;font-size:13px}
+#game .gset[hidden]{display:none}#game .gset>b{font-size:15px}
+#game .gset button{border:1.5px solid #c9a23c;background:linear-gradient(#fffef8,#efe6d0);border-radius:8px;padding:6px 8px;font-family:inherit;font-size:13px;text-align:left;box-shadow:0 2px 0 #7a5a1a}
+#game .gset button b{color:#b8301c}#game .gset small{font-size:10.5px;color:#596082}#game .gset .gsx{text-align:center;margin-top:auto}
 #game .gtop button{min-height:30px;border:1px solid #ffffff30;background:#ffffff14;color:#dfe3ff;border-radius:16px;padding:0 12px;font-size:12px;font-family:inherit}
 #game .gtop label{display:flex;align-items:center;gap:6px;font-size:11px;color:#b8c0e8}
 #game .gtop input[type=range]{width:90px;accent-color:#d9381e}
@@ -437,6 +441,9 @@ nav button{font-size:11px;padding:0 2px}
 #game .gbopts{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#1a1a2a}
 #game .gbopts button{min-height:34px;border:0;border-radius:4px;background:#fffdf4;color:#1a1a2a;font-size:15px;font-family:inherit}
 #game .gbopts button.k{font-family:"Zen Maru Gothic",sans-serif;font-size:19px}
+#game .gbopts button,#game .gbmsg,.opt,.jp{word-break:keep-all;line-break:strict;overflow-wrap:normal}
+#game .gbopts button.helpx{opacity:.38;text-decoration:line-through;position:relative;filter:grayscale(1)}
+#game .gbopts button.helpx::after{content:attr(data-pet);position:absolute;right:3px;top:2px;font-size:9px;background:#d9381e;color:#fff;border-radius:6px;padding:0 4px;text-decoration:none}
 #game .gbopts button.ok{background:#8fe0a8}#game .gbopts button.bad{background:#ffb3a8}
 #game .gbopts button.run{grid-column:1/3;background:#d8dbea;font-size:13px;min-height:28px}
 #game .gshake{animation:gsh .35s}@keyframes gsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
@@ -955,6 +962,15 @@ button.go:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #7a
 .rkst small{font-size:10px;opacity:.85}
 .rk i{font-style:normal;font-size:16px}
 .rkfoot{font-size:12px;color:#7a6a5a;margin:12px 2px 0}
+/* Schriftzeichen im Kästchen nach japanischen Schreibregeln: Kana ca. 2/3, Kanji ca. 3/4 der Kästchengröße, kleine Kana unten links */
+.card:not(.wide):not(.multi){container-type:inline-size}
+.card:not(.wide):not(.multi) .cw .p.jp{font-size:62cqw!important}
+.card:not(.wide):not(.multi) .cw .p.kl{font-size:72cqw!important}
+.mcell .g.kl{font-size:74cqw}
+
+.lc .sq.jp{font-size:46px}.lc .sq.kl{font-size:53px}
+.lc .sqs .sq.jp{font-size:30px}.lc .sqs .sq.kl{font-size:34px}
+
 .dress{background:radial-gradient(120% 90% at 50% 10%,#fff8e8,#f0e0c0);border:1.5px solid #e2cfa8;border-radius:20px;padding:10px;margin:0 0 14px;box-shadow:0 0 0 2px #fff inset,0 3px 0 #e2cfa8}
 .dstage{position:relative;height:300px;display:flex;align-items:flex-end;justify-content:center;gap:4px;overflow:hidden;border-radius:14px;background:linear-gradient(#fdf6e8 0 70%,#e8d4b0 70%);box-shadow:inset 0 -2px 0 #d8c094}
 .dstage::before{content:"";position:absolute;left:50%;top:-40px;width:260px;height:300px;margin-left:-130px;background:radial-gradient(ellipse at 50% 0,rgba(255,240,190,.9),transparent 65%);pointer-events:none}
@@ -1081,7 +1097,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 17.12.2026 · 4</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 17.12.2026 · 5</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -1205,7 +1221,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
 
 <section id="game" hidden>
  <div class="gstage" id="gstage">
-  <div class="gtop"><button id="gback">← Zurück</button><button id="glay" class="glay">⛶ Vollbild</button><label>Lautstärke <input type="range" id="gvol" min="0" max="100" value="60" aria-label="Lautstärke"></label></div>
+  <div class="gtop"><button id="gback">← Zurück</button><button id="gtrom">Romaji: AUS</button><button id="gthelp">Hilfe: AUS</button><button id="glay" class="glay">⛶ Vollbild</button><label>Lautstärke <input type="range" id="gvol" min="0" max="100" value="60" aria-label="Lautstärke"></label></div>
   <div class="gcons" id="gcons">
     <span class="gsh l"></span><span class="gsh r"></span>
     <span class="gscrew" style="left:7%;top:12%"></span><span class="gscrew" style="right:7%;top:12%"></span><span class="gscrew" style="right:9%;bottom:10%"></span>
@@ -1226,7 +1242,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
           <div class="gbopts" id="gbopts"></div>
         </div>
         <div class="galbum" id="galbum" hidden></div>
-        <div class="gtitle" id="gtitle"><div class="tt"><b>Kana Quest</b><span>Die gestohlenen Zeichen</span><em>かなクエスト</em></div><div class="menu" id="gmenu"><button data-m="0" class="sel">Spiel starten<small id="gmsub"></small></button><button data-m="1">Album<small>Erfolge und Sammlung</small></button></div></div>
+        <div class="gtitle" id="gtitle"><div class="tt"><b>Kana Quest</b><span>Die gestohlenen Zeichen</span><em>かなクエスト</em></div><div class="menu" id="gmenu"><button data-m="0" class="sel">Spiel starten<small id="gmsub"></small></button><button data-m="1">Album<small>Erfolge und Sammlung</small></button><button data-m="2">Einstellungen<small>Romaji · Hilfe vom Begleiter</small></button></div></div><div class="gset" id="gset" hidden><b>Einstellungen</b><button id="gsrom"></button><button id="gshelp"></button><small>Hilfe: Dein Begleiter streicht alle 10 Sekunden eine falsche Antwort, bis nur noch eine übrig ist.</small><button class="gsx" id="gsx">Zurück</button></div>
         <div class="gboot" id="gboot"><canvas id="gbootc" width="720" height="405"></canvas></div>
         <div class="gfade" id="gfade"></div>
         <div class="goff" id="goff">Schiebe den POWER-Schalter<br>auf AN</div>
@@ -1514,13 +1530,14 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().ca
 const BKEYS=['jpquiz.v1','kanaquest.v3'];
 /* Schriftzeichen exakt mittig: echte Tinte des Zeichens messen und auf die Feldmitte schieben */
 const GCV=document.createElement('canvas').getContext('2d');
-function centerGlyph(el,box){if(!el||!box||!el.firstChild)return;el.style.transform='';const t=el.textContent;if(!t||t.length>6)return;
+const SMALLK=new Set([...'ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ。、']);
+function centerGlyph(el,box){if(!el||!box||!el.firstChild)return;el.style.transform='';const t=el.textContent;if(!t||t.length>6)return;const smk=[...t].length===1&&SMALLK.has(t);el.classList.toggle('smk',smk);
   const cs=getComputedStyle(el);GCV.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;const m=GCV.measureText(t);
   if(!m.actualBoundingBoxAscent&&!m.actualBoundingBoxDescent)return;
   const rg=document.createRange();rg.selectNodeContents(el);const rr=rg.getClientRects()[0];if(!rr)return;
   const pr=document.createElement('span');pr.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';el.appendChild(pr);const base=pr.getBoundingClientRect().top;pr.remove();
   const inkY=base+(m.actualBoundingBoxDescent-m.actualBoundingBoxAscent)/2,inkX=rr.left+(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2;
-  const b=box.getBoundingClientRect(),cy=b.top+b.height/2,cx2=b.left+b.width/2;
+  const b=box.getBoundingClientRect(),cy=b.top+b.height*(smk?.62:.5),cx2=b.left+b.width*(smk?.38:.5);
   const dy=cy-inkY,dx=cx2-inkX;if(Math.abs(dy)>b.height/3||Math.abs(dx)>b.width/3)return;el.style.transform=`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`}
 function centerAll(){requestAnimationFrame(()=>{document.querySelectorAll('#card .cw .p').forEach(p=>centerGlyph(p,$('#card')));document.querySelectorAll('.lc .sq .g,#card .mcell .g').forEach(g=>centerGlyph(g,g.parentElement))})}
 try{document.fonts&&document.fonts.ready.then(centerAll);document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',centerAll)}catch(e){}
@@ -3007,7 +3024,7 @@ function learn(it,ok){
 }
 /* Richtung wechseln: nie dreimal dieselbe hintereinander */
 function nextDir(){const h=S.dh;let d;if(h.length>=2&&h[h.length-1]===h[h.length-2])d=h[h.length-1]==='jp'?'de':'jp';else d=Math.random()<.5?'jp':'de';S.dh=[...h,d].slice(-4);return d}
-const deLabel=i=>i.cat==='hira'||i.cat==='kata'||i.cat.startsWith('daku')||i.cat.startsWith('yoon')?esc(i.de):`${esc(i.de)}${i.ro?`<small>${esc(i.ro.replace(/[\[\]]/g,''))}</small>`:''}`;
+const deLabel=i=>i.cat==='hira'||i.cat==='kata'||i.cat.startsWith('daku')||i.cat.startsWith('yoon')?esc(i.de):`${esc(i.de)}${i.ro&&S.romaji?`<small>${esc(i.ro.replace(/[\[\]]/g,''))}</small>`:''}`;
 const fullSent=i=>i.jp.replace('＿＿',i.ans);
 function makeQ(it){
   const d=nextDir(),same=ITEMS.filter(x=>x.id!==it.id&&(x.cat===it.cat||(it.cat.startsWith('daku')&&x.cat.startsWith('daku')&&isKata(x.jp)===isKata(it.jp))||(it.cat.startsWith('yoon')&&x.cat.startsWith('yoon')&&isKata(x.jp)===isKata(it.jp))));
@@ -3021,7 +3038,7 @@ function makeQ(it){
   dist=pool.slice(0,5);const all=shuf([it,...dist]);
   const jpS=x=>x.cat==='gap'?fullSent(x):x.jp;
   if(d==='jp')return {d,it,prompt:`<span class="jp big">${esc(jpS(it))}</span>`,opts:all.map(o=>({h:deLabel(o),ok:o===it})),sol:deLabel(it),kana:1};
-  return {d,it,prompt:`<b>${deLabel(it)}</b>`,opts:all.map(o=>({h:`<span class="jp">${esc(jpS(o))}</span>`,ok:o===it,k:1})),sol:`<span class="jp">${esc(jpS(it))}</span>`};
+  return {d,it,prompt:`<b>${esc(it.de)}</b>`,opts:all.map(o=>({h:`<span class="jp">${esc(jpS(o))}</span>`,ok:o===it,k:1})),sol:`<span class="jp">${esc(jpS(it))}</span>`};
 }
 
 /* ---------- Paletten ---------- */
@@ -4085,16 +4102,20 @@ function qText(q){const i=q.it,w=B.kind==='foe'?`${foeArt(B.foe)} ${esc(B.name)}
   if(i.cat==='gap'&&q.d==='de')return `${w} fragt: ${q.prompt}`;
   if(q.d==='jp')return `${w} zeigt ${q.prompt} ${KANA(i.cat)?'Wie liest man das?':'Was bedeutet das?'}`;
   return KANA(i.cat)?`${w} ruft ${q.prompt}! Welches Zeichen ist das?`:i.cat==='kanji'?`${w} fragt: Welches Kanji bedeutet ${q.prompt}?`:`${w} fragt: Wie sagt man ${q.prompt} auf Japanisch?`}
+function startHelp(){stopHelp();if(S.help&&CK!=='off'&&B)B.helpT=setInterval(()=>{if(!B||B.busy||!B.q||mode!=='battle'){stopHelp();return}const bs=[...$('#gbopts').children].filter(b=>b.dataset.j!=null),live=bs.filter(b=>!b.disabled);const wr=live.filter(b=>!B.q.opts[+b.dataset.j].ok);if(live.length<=1||!wr.length){stopHelp();return}const b=wr[Math.floor(Math.random()*wr.length)];b.disabled=true;b.classList.add('helpx');b.dataset.pet='✕ '+PETN();sfx('blip');if(live.length-1<=1)stopHelp()},10000)}
+function stopHelp(){if(B&&B.helpT){clearInterval(B.helpT);B.helpT=null}}
 function ask(){
-  if(!B)return;B.busy=false;
+  if(!B)return;B.busy=false;stopHelp();
   const it=pickItem(B.area);S.qn++;B.q=makeQ(it);save();
   bmsg(qText(B.q));
   const long=B.q.opts.some(o=>o.h.replace(/<[^>]+>/g,'').length>11);
   $('#gbopts').className='gbopts'+(long?' long':'');
-  $('#gbopts').innerHTML=B.q.opts.map((o,j)=>`<button class="${o.k?'k':''}" data-j="${j}">${o.h}</button>`).join('')+(B.kind==='foe'?'<button class="run" data-run="1">Fliehen</button>':'');
+  const fz=h=>{const t=h.replace(/<small>.*?<\/small>/g,'').replace(/<[^>]+>/g,''),n=Math.max(...t.split(' ').map(w=>[...w].length));return n>=8?' style="font-size:.6em"':n>=6?' style="font-size:.72em"':n>=5?' style="font-size:.84em"':''};
+  $('#gbopts').innerHTML=B.q.opts.map((o,j)=>`<button class="${o.k?'k':''}" data-j="${j}"${o.k?fz(o.h):''}>${o.h}</button>`).join('')+(B.kind==='foe'?'<button class="run" data-run="1">Fliehen</button>':'');
+  startHelp();
 }
 function answer(j){
-  if(!B||B.busy||!B.q)return;B.busy=true;
+  if(!B||B.busy||!B.q)return;B.busy=true;stopHelp();
   const q=B.q,ok=q.opts[j].ok,btn=$('#gbopts').children[j];
   [...$('#gbopts').children].forEach(b=>b.disabled=true);btn.classList.add(ok?'ok':'bad');learn(q.it,ok);save();
   if(ok){sfx('correct');sfx('hit');xp(4);B.hp--;B.shot=performance.now();B.hit=B.shot+260;if(!B.got.includes(q.it.id))B.got.push(q.it.id);
@@ -4120,7 +4141,7 @@ function win(){
   if(['ghost','chochin','hira','kata','twins','tsu','gold'].includes(B.foe)&&!B.shadow)$('#gekana').textContent=BYID[B.got[0]]&&KANA(BYID[B.got[0]].cat)?BYID[B.got[0]].jp:'';
 }
 function lose(){music(null);sfx('lose');bmsg('Du bist erschöpft… '+esc(PETN())+' bringt dich zum Schrein, wo du dich ausruhst.');$('#gbopts').className='gbopts end';$('#gbopts').innerHTML='<button class="run" data-end="2">Weiter</button>'}
-function endBattle(how){
+function endBattle(how){stopHelp();
   const b=B;$('#gbattle').hidden=true;B=null;mode='walk';music(AREA.music||(AREA.cave?'cave':'inside'));
   if(how===2){S.hp=6;const r=regionOf(AREA.id);if(AREA.id!==r)loadArea(r,...AREAS[r].heal);else{const [hx,hy]=AREA.heal;px=hx;py=hy;petPos={x:hx,y:hy,dir:'up'};dir='down';S.x=px;S.y=py}save();music(AREA.music)}
   hud();
@@ -4482,12 +4503,21 @@ function power(on){
 }
 function showTitle(){$('#gscreen').classList.add('tmode');mode='title';menuI=0;menuMark();const n=ITEMS.filter(i=>S.found[i.id]).length;$('#gmsub').textContent=S.flags.prolog?`Weiter · ${n}/${ITEMS.length}`:'Ein neues Abenteuer beginnt';$('#gtitle').classList.add('show');music('title')}
 function menuMark(){document.querySelectorAll('#gmenu button').forEach((b,i)=>b.classList.toggle('sel',i===menuI))}
-function menuMove(d){menuI=(menuI+d+2)%2;menuMark();sfx('blip')}
-function menuGo(){sfx('select');if(menuI===1)return erfolge();
+function menuMove(d){menuI=(menuI+d+3)%3;menuMark();sfx('blip')}
+function menuGo(){sfx('select');if(menuI===1)return erfolge();if(menuI===2)return openGSet();
   $('#gtitle').classList.remove('show');const f=$('#gfade');f.classList.add('on');music(null);mode='trans';
   setTimeout(()=>{$('#gscreen').classList.remove('tmode');f.classList.remove('on');mode='walk';banner();music(AREA.music||(AREA.cave?'cave':'inside'));if(!S.flags.prolog)setTimeout(()=>{if(mode==='walk'&&!S.flags.prolog)prolog()},500)},500)}
 $('#gmenu').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||mode!=='title')return;audioInit();menuI=+b.dataset.m;menuMark();menuGo()});
 $('#gpow').addEventListener('click',()=>power(!powered));
+function gsetLbl(){$('#gsrom').innerHTML=`Romaji anzeigen: <b>${S.romaji?'AN':'AUS'}</b>`;$('#gshelp').innerHTML=`Hilfe vom Begleiter: <b>${S.help?'AN':'AUS'}</b>`;
+  const a=$('#gtrom'),b=$('#gthelp');if(a)a.textContent='Romaji: '+(S.romaji?'AN':'AUS');if(b)b.textContent='Hilfe: '+(S.help?'AN':'AUS')}
+function openGSet(){gsetLbl();$('#gset').hidden=false}
+$('#gsrom').addEventListener('click',()=>{S.romaji=!S.romaji;save();sfx('blip');gsetLbl()});
+$('#gshelp').addEventListener('click',()=>{S.help=!S.help;save();sfx('blip');gsetLbl()});
+$('#gsx').addEventListener('click',()=>{$('#gset').hidden=true;sfx('select')});
+$('#gtrom').addEventListener('click',()=>{S.romaji=!S.romaji;save();gsetLbl()});
+$('#gthelp').addEventListener('click',()=>{S.help=!S.help;save();gsetLbl();if(B&&B.q&&!B.busy&&mode==='battle'){if(S.help)startHelp();else stopHelp()}});
+gsetLbl();
 const ERF=()=>{const nf=ITEMS.filter(i=>S.found[i.id]).length,cat=id=>{const c=CATS.find(c=>c[0]===id)[2];return [c.filter(i=>S.found[i.id]).length,c.length]},
   bd=Object.keys(S.badges).length,fx=Object.values(S.fox).filter(v=>v>=2).length,ch=Object.keys(S.chests).length,mk=Object.keys(S.monks).length;
   return [['🌸','Auserwählt','Triff Moji-no-Kami am Schrein',S.flags.god?1:0,1],['✏️','Erster Fund','Hol das erste Zeichen zurück',Math.min(1,nf),1],
