@@ -1112,7 +1112,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 21.12.2026 · 11</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 21.12.2026 · 12</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -4342,7 +4342,7 @@ const G3=(()=>{
  const jit=(c,a=.05)=>{const k=1+rr(-a,a);return[Math.min(1,c[0]*k),Math.min(1,c[1]*k),Math.min(1,c[2]*k)]};
  /* Geometrie-Puffer: Position, Normale, Farbe(rgb+Leuchten), Wind-Gewicht */
  function Buf(){return{p:[],n:[],c:[],w:[]}}
- let B=null,LIT=[],objM=[],DYN=[],BIRDS=[],KOI=[];const addL=(x,y,z,i,c)=>LIT.push([x,y,z,i,...(Array.isArray(c)?c:hx(c))]);
+ let B=null,LIT=[],objM=[],treeM=[],DYN=[],BIRDS=[],KOI=[];const addL=(x,y,z,i,c)=>LIT.push([x,y,z,i,...(Array.isArray(c)?c:hx(c))]);
  function tri(a,b,c,col,n,cols,ws,em){const nn=n||nr(cr(sub(b,a),sub(c,a)));[a,b,c].forEach((q,i)=>{B.p.push(q[0],q[1],q[2]);B.n.push(nn[0],nn[1],nn[2]);const k=cols?cols[i]:col;B.c.push(k[0],k[1],k[2],em||0);B.w.push(ws?ws[i]:0)})}
  const quad=(a,b,c,d,col,n,em)=>{tri(a,b,c,col,n,0,0,em);tri(a,c,d,col,n,0,0,em)};
  const ptc=(x,y,z,q,a,c,wv,em)=>tri([x,y,z],[x+Math.cos(a)*q,y+.03,z+Math.sin(a)*q],[x+Math.cos(a+1.4)*q*.8,y-.01,z+Math.sin(a+1.4)*q*.8],c,[x,y,z],0,[wv,wv,wv],em);
@@ -4458,7 +4458,8 @@ const G3=(()=>{
   tokio:{g:['#5aa84a','#4a9040','#7ac060'],b:['#3a7a34','#90d060'],t:['#2a6a2a','#80c050']},fuji:{g:['#6a9a5a','#58864a','#8ab070'],b:['#3a6a34','#a8c890'],t:['#2a5a2a','#98b878']},
   shiro:{g:['#4a5a4a','#3a4a40','#5a6a58'],b:['#2a3a30','#6a7a60'],t:['#2a3228','#5a6a50']}};
  /* ---------- Szene bauen ---------- */
- function build(){sd=AREA.id.length*977+13;LIT=[];DYN=[];BIRDS=[];KOI=[];if(AREA.inside)return buildRoom();B=Buf();const WB=Buf();
+ function treeO(x,z,k,s){const b0=B;B=Buf();tree(x,z,k,s);const m=upload(B);B=b0;m.o={x:x-.7,y:z-.7,w:1.4,h:1.4,tree:1};treeM.push(m)}
+ function build(){sd=AREA.id.length*977+13;LIT=[];treeM=[];DYN=[];BIRDS=[];KOI=[];if(AREA.inside)return buildRoom();B=Buf();const WB=Buf();
   const PA=PAL3[AREA.id]||PAL3.dorf,PAL0={g:PA.g.map(hx)},BL=PA.b.map(hx),TL=PA.t.map(hx);
   const occ=new Set();OBJ.forEach(o=>{for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++)occ.add(x+','+y)});
   // Boden mit Rand (8 Felder außen)
@@ -4481,9 +4482,9 @@ const G3=(()=>{
   // Kacheln
   for(let y=-E;y<H+E;y++)for(let x=-E;x<W+E;x++){const t=tA(x,y),cx_=x+.5,cz=y+.5,h=hsh(x+40,y+40);
    if(t==='O'){if(AREA.id==='tokio'){if(h%4===0)bld({x:x-.5,y:y-.5,w:2,h:2,c:['#3a4a6a','#4a3a5a','#2a4a4a'][h%3],sc:['#ff4fa3','#4fe0ff','#ffd34d','#8aff6a'][h%4]});continue}
-    if(h%3===0){const k=h%7;tree(cx_+rr(-.3,.3),cz+rr(-.3,.3),AREA.id==='fuji'||AREA.id==='shiro'?'p':k<2?'p':k<4?'s':'t',rr(1.1,1.5))}else grassTuft(cx_,cz,14,.12,.3,BL[0],BL[1],.5);continue}
+    if(h%3===0){const k=h%7;treeO(cx_+rr(-.3,.3),cz+rr(-.3,.3),AREA.id==='fuji'||AREA.id==='shiro'?'p':k<2?'p':k<4?'s':'t',rr(1.1,1.5))}else grassTuft(cx_,cz,14,.12,.3,BL[0],BL[1],.5);continue}
    if(occ.has(x+','+y))continue;
-   if(t==='T'){const sak=SAKURA.has(x+','+y)||(PAL&&PAL.sak&&h%3===1),pine=!sak&&(PAL&&PAL.pine?h%4!==0:h%3===0);tree(cx_+rr(-.12,.12),cz+rr(-.12,.12),sak?'s':(pine||AREA.id==='fuji'||AREA.id==='shiro')?'p':'t',rr(1.0,1.2));if(tA(x,y+1)==='k'||tA(x,y)==='k')box({x:cx_,y:0,z:cz},.8,.2,.8,hx('#8a8a94'));else grassTuft(cx_,cz,8,.1,.25,BL[0],BL[1],.5);continue}
+   if(t==='T'){const sak=SAKURA.has(x+','+y)||(PAL&&PAL.sak&&h%3===1),pine=!sak&&(PAL&&PAL.pine?h%4!==0:h%3===0);treeO(cx_+rr(-.12,.12),cz+rr(-.12,.12),sak?'s':(pine||AREA.id==='fuji'||AREA.id==='shiro')?'p':'t',rr(1.0,1.2));if(tA(x,y+1)==='k'||tA(x,y)==='k')box({x:cx_,y:0,z:cz},.8,.2,.8,hx('#8a8a94'));else grassTuft(cx_,cz,8,.1,.25,BL[0],BL[1],.5);continue}
    if(t==='.')grassTuft(cx_,cz,26,.1,.3,BL[0],BL[1],.55);
    if(t===',')grassTuft(cx_,cz,70,.3,.62,TL[0],TL[1],.55);
    if(t==='V'){vending(cx_,cz,h);continue}
@@ -4500,7 +4501,7 @@ const G3=(()=>{
   // Ufersteine
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(isW(tA(x,y)))[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{if(!isW(tA(x+a,y+b))&&R()<.45){const px_=x+.5+a*.5+rr(-.3,.3)*(b?1:0),pz=y+.5+b*.5+rr(-.3,.3)*(a?1:0);rock(px_,pz,rr(.35,.6))}});
   // Gebäude
-  const B0=B;objM=OBJ.map(o=>{B=Buf();const f={house,temple,shrine,torii,pagoda,bld,tower,castle}[o.k];(f||generic)(o);const m=upload(B);m.o=o;return m});B=B0;
+  const B0=B;objM=treeM.concat(OBJ.map(o=>{B=Buf();const f={house,temple,shrine,torii,pagoda,bld,tower,castle}[o.k];(f||generic)(o);const m=upload(B);m.o=o;return m}));B=B0;
   if(AREA.id==='fuji'){B===WB;const fx=W/2,fz=-26;cyl({x:fx,y:-1,z:fz},26,5,15,24,hx('#4a5a7a'));cyl({x:fx,y:12.3,z:fz},6.2,1.2,2.6,24,hx('#f4f8ff'));cyl({x:fx,y:14.85,z:fz},1.25,1,.2,24,hx('#e8eef8'))}
   if(AREA.id==='kyoto'||AREA.id==='dorf'){for(let i=0;i<9;i++){const hx_=-14+i*7+rr(-2,2);cyl({x:hx_,y:-.5,z:-16-rr(0,6)},rr(5,8),0,rr(3,6),9,hx('#5a8a6a'))}}
   // Blütenblätter in der Luft (fallen im Shader)
@@ -4837,14 +4838,14 @@ const G3=(()=>{
   if(can.width!==cw||can.height!==ch){can.width=cw;can.height=ch}
   can.style.display='block';
   MODE3='walk';const ph=PH[ph3()]||PH.day,LD=sunDir(),t=tm/1000;FLASH=AREA.id==='tokio'?((tm%9300)<90||(tm%9300>220&&tm%9300<300)?.9:0):0;
-  const tx=rx+.5,tz=ry+.5,IN=AREA.inside,cxl=IN?Math.max(3.6,Math.min(W-3.6,tx)):tx,ZM=(AREA.id==='shiro'?1.45:AREA.id==='tokio'?1.15:1)*(window.G3ZOOM||1),cam=IN?[cxl,6.2,Math.min(tz,H-2.5)+5.4]:[tx,6.4*ZM,tz+7.4*ZM],VP=mul(persp(.68,cw/ch,.3,80),look(cam,IN?[cxl,.3,Math.min(tz,H-2.5)-1.1]:[tx,.4+Math.max(0,ZM-1)*2+(ZM<1?.4:0),tz-.6-Math.max(0,ZM-1)*4],[0,1,0]));
+  const tx=rx+.5,tz=ry+.5,IN=AREA.inside,cxl=IN?Math.max(3.6,Math.min(W-3.6,tx)):tx,ZM=(AREA.id==='shiro'?1.45:AREA.id==='tokio'?1.15:1)*(window.G3ZOOM||1),cam=IN?[cxl,7.4,Math.min(tz,H-2.5)+4.9]:[tx,8.8*ZM,tz+6.6*ZM],VP=mul(persp(.68,cw/ch,.3,80),look(cam,IN?[cxl,.2,Math.min(tz,H-2.5)-.9]:[tx,.4+Math.max(0,ZM-1)*2+(ZM<1?.4:0),tz-.6-Math.max(0,ZM-1)*4],[0,1,0]));
   gl.viewport(0,0,cw,ch);gl.clearColor(...ph.clear,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);
   gl.useProgram(pr);const U=n=>gl.getUniformLocation(pr,n);
   gl.uniformMatrix4fv(U('VP'),false,VP);gl.uniformMatrix4fv(U('L'),false,Lm);gl.uniformMatrix4fv(U('Mo'),false,I4);gl.uniform3fv(U('ld'),LD);gl.uniform3fv(U('cam'),cam);
   gl.uniform3fv(U('sun'),ph.sun);gl.uniform3fv(U('sky'),ph.sky);gl.uniform3fv(U('gnd'),ph.gnd);gl.uniform3fv(U('fogc'),ph.fog);gl.uniform1f(U('night'),ph.n);gl.uniform1f(U('tm'),t);gl.uniform1f(U('wat'),0);gl.uniform1f(U('blob'),0);gl.uniform1f(U('lit'),ph.l||0);setLights(U,tx,tz);
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shadowTex);gl.uniform1i(U('sm'),0);gl.uniform1f(U('nosh'),NOSH?1:0);gl.uniform1f(U('outl'),0);gl.uniform1f(U('toon'),0);gl.uniform1f(U('tex'),window.G3TEX===0?0:(MODE3==='walk'&&AREA&&AREA.inside)?2:1);setWind(U,WAREA());gl.uniform1f(U('fogn'),FOGN());gl.uniform1f(U('flash'),FLASH);
   gl.uniform1f(U('alpha'),1);gl.bindVertexArray(scene.v);gl.drawArrays(gl.TRIANGLES,0,scene.n);
-  const occ=m=>{const o=m.o;return!IN&&o.y+o.h*.5>tz+.2&&o.y-tz<6.5&&tx>o.x-1.5&&tx<o.x+o.w+1.5};objM.forEach(m=>{if(!occ(m)){gl.bindVertexArray(m.v);gl.drawArrays(gl.TRIANGLES,0,m.n)}});
+  const occ=m=>{const o=m.o;if(IN)return false;if(o.tree){const dz=o.y+.7-tz;return dz>.6&&dz<4.6&&Math.abs(o.x+.7-tx)<1.2+dz*.9}return o.y+o.h*.5>tz+.2&&o.y-tz<5.5&&tx>o.x-1.3&&tx<o.x+o.w+1.3};objM.forEach(m=>{if(!occ(m)){gl.bindVertexArray(m.v);gl.drawArrays(gl.TRIANGLES,0,m.n)}});
   // Figuren
   const ents=[],E=(m,x,z,ry,o)=>ents.push(Object.assign({m,x,z,ry,sc:1.3,y:IN?0:Math.max(0,gh(x,z))},o||{}));const lk=PL();
   E(getModel('pl:'+JSON.stringify(lk),()=>chibi(lk)),tx,tz,DIRY[dir]||0,{walk:!!moving});
