@@ -348,6 +348,7 @@ nav button{font-size:11px;padding:0 2px}
 #game .gmini{position:absolute;inset:0;z-index:13;background:rgba(10,8,24,.6);display:grid;place-items:center}#game .gmini[hidden]{display:none}
 #game .gm-box{background:linear-gradient(#fffef8,#f4efe0);border:3px solid #1a1a2a;box-shadow:inset 0 0 0 2px #fffdf4,inset 0 0 0 4px #c9a23c,0 8px 22px rgba(0,0,0,.5);border-radius:12px;padding:6px 12px;width:min(340px,92%);max-height:96%;overflow:auto;color:#1a1a2a;text-align:center}
 #game .gm-box b{font-size:13px}#game .gm-box p{font-size:11px;margin:4px 0;min-height:26px}
+#game .gw-box{width:min(470px,96%);display:flex;gap:10px;align-items:center;padding:8px}#game #gwc{width:min(150px,38vh);height:min(150px,38vh);flex:none;background:#fffdf6;border:2px solid #c9a23c;border-radius:8px;touch-action:none}#game .gw-r{flex:1;min-width:0}#game .gw-r .gm-bt{margin-top:5px}#game .gw-r .gm-bt button{padding:5px 10px;font-size:12px}#game #gwtpl[aria-pressed=false]{opacity:.55}#game .gw-w{font:700 22px 'Zen Kaku Gothic New',sans-serif;letter-spacing:3px;margin:4px 0}#game .gw-w span{color:#b8b0a0}#game .gw-w .ok{color:#1a8a4a}#game .gw-w .on{color:#c8321c;text-decoration:underline}
 #game .gm-bt{display:flex;gap:8px;justify-content:center}#game .gm-bt button{border:1.5px solid #c9a23c;background:linear-gradient(#fffef8,#efe6d0);border-radius:9px;padding:7px 16px;font:inherit;font-size:14px;font-weight:700;box-shadow:0 2px 0 #7a5a1a}#game .gm-bt button:disabled{opacity:.5}
 #game .gm-glass{position:relative;height:96px;margin:4px auto 0;width:300px;max-width:100%;border:3px solid #ff4f9a;border-radius:8px;background:linear-gradient(#e8f6ff,#bfe0f4);overflow:hidden}
 #game .gm-p{position:absolute;bottom:6px;font-size:26px;transition:transform .6s}#game .gm-p.up{transform:translateY(-70px)}
@@ -616,6 +617,18 @@ nav button{font-size:11px;padding:0 2px}
 .mhinfo{font-size:.7em;line-height:1.45;color:#c9d0f0;margin:.6em 0 0}
 .mhst{position:absolute;bottom:.8em;left:1em;right:1em;display:flex;justify-content:space-between;font-size:.72em;color:#ffd34d}
 .mhflip{cursor:pointer;animation:mhin .35s ease}@keyframes mhin{from{transform:rotateY(90deg)}to{transform:none}}
+.mhc.mku{background:#efe3c4;background-image:repeating-linear-gradient(0deg,#0000000a 0 0.056em,transparent 0.056em 0.223em),radial-gradient(#f6ecd2,#e4d3ac);border:0.557em solid #2b3a5a;outline:0.167em solid #d9381e;outline-offset:-0.891em;padding:0.891em 0.78em}
+.mhc.mku .kvt{position:absolute;right:7.143cqw;top:7.857cqw;writing-mode:vertical-rl;font:900 9.286cqw serif;color:#2b3a5a;letter-spacing:1.429cqw}.mhc.mku .kart{width:64.286cqw;height:64.286cqw;margin-top:2.143cqw;border-radius:50%;box-shadow:0 0 0 1.429cqw #2b3a5a,0 0 0 2.857cqw #efe3c4,0 0 0 3.571cqw #2b3a5a}
+.mhc.mku .knm{font:700 5.714cqw serif;color:#2b3a5a;margin-top:5.714cqw}.mhc.mku .knm small{display:block;font:4.286cqw sans-serif;color:#6a5a3a}.mhc.mku .khk{position:absolute;right:6.429cqw;bottom:16.429cqw;width:19.286cqw;height:19.286cqw;background:#d9381e;color:#fff;font:900 10.714cqw serif;display:grid;place-items:center;border-radius:2.857cqw;transform:rotate(-6deg);box-shadow:inset 0 0 0 1.071cqw #fff6}
+.mhc.mku .kinfo{font-size:3.75cqw;color:#4a3a2a;margin-top:2.143cqw;width:60.714cqw;line-height:1.35}.mhc.mku .kft{position:absolute;bottom:5cqw;left:6.429cqw;right:6.429cqw;display:flex;justify-content:space-between;font:4.286cqw serif;color:#2b3a5a}
+.mhc.mkg{background:linear-gradient(145deg,#b8862a,#ffe9a0,#a07020,#f8d878,#8a5a10);padding:0.334em}.mhc.mkg .kin{height:100%;background:radial-gradient(circle at 50% 30%,#2a2a3a,#0c0c14);border-radius:3.571cqw;padding:4.286cqw;box-sizing:border-box;color:#f6d878;text-align:center;border:0.357cqw solid #f6d87888}
+.mhc.mkg .khd{display:flex;justify-content:space-between;font:700 4.286cqw serif;letter-spacing:0.714cqw}.mhc.mkg .kart{width:60.714cqw;height:60.714cqw;margin:2.143cqw auto;border-radius:50%;padding:1.786cqw;background:conic-gradient(#f6d878,#8a5a10,#ffe9a0,#8a5a10,#f6d878)}
+.mhc.mkg .knm{font:700 6.071cqw serif;letter-spacing:0.357cqw;margin-top:1.429cqw}.mhc.mkg .kjp{font:900 10cqw serif;color:#fff}.mhc.mkg .kjp small{font:4.286cqw sans-serif;color:#c8b070;margin-left:2.143cqw}.mhc.mkg .kln{height:0.357cqw;background:linear-gradient(90deg,transparent,#f6d878,transparent);margin:2.143cqw 0}.mhc.mkg .kde{font-size:4.286cqw;color:#e8dcc0}.mhc.mkg .kft{position:absolute;bottom:5.714cqw;left:0;right:0;font:3.571cqw serif;letter-spacing:1.071cqw;color:#c8a050}
+.mhc.mku,.mhc.mkg{box-sizing:border-box;width:15.6em;height:21.9em;container-type:size}.mhc.mkg .kin{container-type:normal}.mhc.mku .kart svg,.mhc.mkg .kart svg{width:100%;height:100%;display:block}
+.mhc.mkg .kin{position:relative}.mhc .ktip{position:absolute;bottom:.2em;left:0;right:0;text-align:center;font-size:.5em;opacity:.55}
+.mhc.mkg{animation:mkglow 3s ease-in-out infinite}@keyframes mkglow{50%{box-shadow:0 .6em 1.4em rgba(246,216,120,.45)}}
+.mhback.mkub{background:#efe3c4;color:#2b3a5a;border:.56em solid #2b3a5a}.mhback.mkub h4{color:#d9381e}.mhback.mkub .mhrow,.mhback.mkub .mhinfo{color:#4a3a2a}.mhback.mkub .mhst{color:#2b3a5a}
+.mhback.mkgb{background:radial-gradient(circle at 50% 30%,#2a2a3a,#0c0c14);border:.33em solid #c9a23c;color:#f6d878}.mhback.mkgb .mhrow,.mhback.mkgb .mhinfo{color:#e8dcc0}
 .mhgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .mhg{border:2px solid var(--line,#ccc);border-radius:12px;background:var(--paper,#fff);padding:6px 4px;text-align:center;font-size:11px;line-height:1.25;color:inherit;font-family:inherit}
 .mhg svg{width:100%;height:auto;display:block}
@@ -1112,7 +1125,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 21.12.2026 · 12</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 21.12.2026 · 13</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -1257,7 +1270,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
           <div class="gbopts" id="gbopts"></div>
         </div>
         <div class="galbum" id="galbum" hidden></div>
-        <div class="gtitle" id="gtitle"><div class="tt"><b>Kana Quest</b><span>Die gestohlenen Zeichen</span><em>かなクエスト</em></div><div class="menu" id="gmenu"><button data-m="0" class="sel">Spiel starten<small id="gmsub"></small></button><button data-m="1">Album<small>Erfolge und Sammlung</small></button><button data-m="2">Einstellungen<small>Romaji · Hilfe vom Begleiter</small></button></div></div><div class="gmini" id="gmini" hidden><div class="gm-box"><b id="gmt"></b><div id="gmf"></div><p id="gmm"></p><div class="gm-bt"><button id="gmgo">Los!</button><button id="gmx">Zurück</button></div></div></div><div class="gset" id="gset" hidden><b>Einstellungen</b><button id="gsrom"></button><button id="gshelp"></button><small>Hilfe: Dein Begleiter streicht alle 10 Sekunden eine falsche Antwort, bis nur noch eine übrig ist.</small><button id="gs3d"></button><button id="gsfix">🔧 Spiel hängt? Hier reparieren</button><button class="gsx" id="gsx">Zurück</button></div>
+        <div class="gtitle" id="gtitle"><div class="tt"><b>Kana Quest</b><span>Die gestohlenen Zeichen</span><em>かなクエスト</em></div><div class="menu" id="gmenu"><button data-m="0" class="sel">Spiel starten<small id="gmsub"></small></button><button data-m="1">Album<small>Erfolge und Sammlung</small></button><button data-m="2">Einstellungen<small>Romaji · Hilfe vom Begleiter</small></button></div></div><div class="gmini" id="gwr" hidden><div class="gm-box gw-box"><canvas id="gwc" width="320" height="320"></canvas><div class="gw-r"><b id="gwt"></b><div class="gw-w" id="gww"></div><p id="gwm"></p><div class="gm-bt"><button id="gwtpl" aria-pressed="true">Vorlage</button><button id="gwclr">Löschen</button></div><div class="gm-bt"><button id="gwok">Prüfen</button><button id="gwx">Zurück</button></div></div></div></div><div class="gmini" id="gmini" hidden><div class="gm-box"><b id="gmt"></b><div id="gmf"></div><p id="gmm"></p><div class="gm-bt"><button id="gmgo">Los!</button><button id="gmx">Zurück</button></div></div></div><div class="gset" id="gset" hidden><b>Einstellungen</b><button id="gsrom"></button><button id="gshelp"></button><small>Hilfe: Dein Begleiter streicht alle 10 Sekunden eine falsche Antwort, bis nur noch eine übrig ist.</small><button id="gs3d"></button><button id="gsfix">🔧 Spiel hängt? Hier reparieren</button><button class="gsx" id="gsx">Zurück</button></div>
         <div class="gboot" id="gboot"><canvas id="gbootc" width="720" height="405"></canvas></div>
         <div class="gfade" id="gfade"></div>
         <div class="goff" id="goff">Schiebe den POWER-Schalter<br>auf AN</div>
@@ -1868,9 +1881,10 @@ const LID2=[
 const MHAREA={dorf:'Sakura-mura',kyoto:'Kyoto',tokio:'Tokio',fuji:'Fuji-san',shiro:'Schattenschloss'};
 let MHU=0;
 function mhSVG(c){const u='h'+(++MHU);return `<svg viewBox="0 0 200 200" aria-hidden="true">${mhRim(u,c.base)}<g clip-path="url(#mc${u})">${c.art}</g></svg>`}
-function mhCard(c,date,back){const i=MH.indexOf(c)+1,st='★'.repeat(c.rar)+'☆'.repeat(3-c.rar);
-  if(!back)return `<div class="mhc"><div class="mht"><span class="mhno">Nr. ${String(i).padStart(2,'0')} / ${MH.length}</span><span class="mhr">${st}</span>${mhSVG(c)}</div><div class="mhb"><b>${c.n}</b><span class="jp">${c.jp}</span><small>${c.ro} · ${c.de}</small><small class="mhtip">Tippen zum Umdrehen</small></div></div>`;
-  return `<div class="mhc mhback"><h4>マンホールカード · Gullideckel-Karte</h4><div class="mhrow">Ort: ${MHAREA[c.area]}<br>Fundort: ${c.hint}<br>Gefunden: ${date||'–'}</div><div class="mhk">${c.kj}</div><div class="mhrow" style="text-align:center">${c.kr} · ${c.km}</div><p class="mhinfo">${c.info}</p><div class="mhst"><span>${st}</span><span>Nr. ${String(i).padStart(2,'0')}</span></div></div>`}
+function mhCard(c,date,back){const i=MH.indexOf(c)+1,no=String(i).padStart(2,'0'),st='★'.repeat(c.rar)+'☆'.repeat(3-c.rar),G=c.rar>=3,AN=(MHAREA[c.area]||'').replace(/^\S+\s/,'');
+  if(!back)return G?`<div class="mhc mkg"><div class="kin"><div class="khd"><span>No.${no}</span><span class="kst">${st}</span></div><div class="kart">${mhSVG(c)}</div><div class="knm">${c.n}</div><div class="kjp">${c.jp}<small>${c.ro}</small></div><div class="kln"></div><div class="kde">${c.de} · ${c.kj} ${c.km}</div><div class="kft">PREMIUM · ${AN}</div><div class="ktip">Tippen zum Umdrehen</div></div></div>`
+   :`<div class="mhc mku"><div class="kvt">${c.jp}</div><div class="kart">${mhSVG(c)}</div><div class="knm">${c.n}<small>${c.ro} · ${c.de}</small></div><div class="khk">${c.kj}</div><div class="kinfo">${c.info.length>80?c.info.slice(0,c.info.lastIndexOf(' ',78))+' …':c.info}</div><div class="kft"><span>${AN}</span><span>第${no}号</span></div><div class="ktip">Tippen zum Umdrehen</div></div>`;
+  return `<div class="mhc mhback ${G?'mkgb':'mkub'}"><h4>マンホールカード · Gullideckel-Karte</h4><div class="mhrow">Ort: ${MHAREA[c.area]}<br>Fundort: ${c.hint}<br>Gefunden: ${date||'–'}</div><div class="mhk">${c.kj}</div><div class="mhrow" style="text-align:center">${c.kr} · ${c.km}</div><p class="mhinfo">${c.info}</p><div class="mhst"><span>${st}</span><span>Nr. ${no}</span></div></div>`}
 function confetti(el){
   try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
   const cols=['#d9381e','#ffd34d','#3b52b0','#62d6a0','#ff9bb3'];
@@ -3092,7 +3106,7 @@ const MONKS={
 const TREASURE={
  cave_dorf:['acc','kitsune','Fuchsohren'],cave_kyoto:['out','miko','Miko-Gewand'],cave_tokio:['acc','tengu','Tengu-Maske'],cave_fuji:['out','kitsune','Kitsune-Gewand'],
  oma:['acc','band','Stirnband'],kenji:['acc','catears','Katzenohren'],tera:['acc','sakura','Sakura-Spange'],gofuku:['out','yukata','Yukata'],chaya:['xp',40,'Beutel mit 40 XP'],
- arcade:['acc','phones','Kopfhörer'],ramen:['acc','onigiri','Onigiri-Helm'],konbini:['xp',40,'Beutel mit 40 XP'],hutte:['acc','kasa','Strohhut'],tenshu:['out','armor','Samurai-Rüstung']};
+ arcade:['acc','phones','Kopfhörer'],ramen:['acc','onigiri','Onigiri-Helm'],konbini:['xp',40,'Beutel mit 40 XP'],hutte:['acc','kasa','Strohhut'],oma2:['xp',60,'alten Beutel mit 60 XP'],chaya2:['xp',50,'Beutel mit 50 XP'],depa2:['xp',50,'Beutel mit 50 XP'],tenshu:['out','armor','Samurai-Rüstung']};
 const FOXSPOT={dorf:{fx:8,fy:12,cave:[10,14],back:[9,14],path:[[8,12],[9,12],[9,13],[9,14],[10,14]]},
  kyoto:{fx:11,fy:14,cave:[10,17],back:[11,17],path:[[11,14],[11,15],[11,16],[11,17],[10,17]]},
  tokio:{fx:7,fy:12,cave:[5,17],back:[5,16],path:[[7,12],[6,12],[6,13],[6,14],[6,15],[6,16],[5,16],[5,17]]},
@@ -3143,7 +3157,7 @@ const AREAS={
    [[11,7],[14,7],[4,8],[21,8]].forEach(([x,y])=>M[y][x]='V');
    SAKURA=new Set(['5,12','10,17']);
    OBJ=[{k:'bld',x:1,y:2,w:4,h:5,c:'#5a4a7a',sign:'ラーメン',sc:'#ff4fa3',door:[3,6],enter:'ramen'},{k:'bld',x:6,y:1,w:4,h:6,c:'#3a5a7a',sign:'カラオケ',sc:'#4fe0ff'},
-     {k:'bld',x:15,y:2,w:4,h:5,c:'#7a4a4a',sign:'ホテル',sc:'#ffd34d'},{k:'bld',x:20,y:1,w:5,h:6,c:'#4a6a5a',sign:'ゲーム',sc:'#8aff6a',door:[22,6],enter:'arcade'},
+     {k:'bld',x:15,y:2,w:4,h:5,c:'#7a4a4a',sign:'デパート',sc:'#ffd34d',door:[17,6],enter:'depa'},{k:'bld',x:20,y:1,w:5,h:6,c:'#4a6a5a',sign:'ゲーム',sc:'#8aff6a',door:[22,6],enter:'arcade'},
      {k:'bld',x:1,y:12,w:3,h:5,c:'#6a5a3a',sign:'カフェ',sc:'#ff9a4a'},{k:'bld',x:15,y:12,w:5,h:3,c:'#3a6a6a',sign:'コンビニ',sc:'#7affd8',door:[17,14],enter:'konbini'},
      {k:'tower',x:22,y:11,w:3,h:4},{k:'shrine',x:1,y:17,w:3,h:2}];
    NPC=[{x:5,y:8,dir:'down',n:'Herr Sato',look:'salary',lines:[['こんばんは。','Guten Abend! Seit Mojikui hier war, flackern alle Leuchtreklamen.'],['','Katakana benutzt man für Fremdwörter: ラーメン, ホテル, ゲーム…']]},
@@ -3178,42 +3192,59 @@ const AREAS={
    EXITS=[{x:25,y:10,to:'fuji',ax:1,ay:3}]}}};
 
 /* ---------- Innenräume (11×10) ---------- */
+function stairs(up,down){if(up){FURN.push({k:'stairs',x:9,y:3,w:1,h:3});EXITS.push({x:9,y:6,to:up,ax:1,ay:7,door:1})}if(down){FURN.push({k:'stairsdn',x:1,y:3,w:1,h:3});EXITS.push({x:1,y:6,to:down,ax:9,ay:7,door:1})}}
 function room(fl,wall){base(fl,11,10);for(let x=0;x<11;x++){M[0][x]='W';M[1][x]='W';M[9][x]=fl}for(let y=2;y<10;y++){M[y][0]=fl;M[y][10]=fl}M[9][5]='D';FURN=[];NPC=[];OBJ=[];SIGNS={};SAKURA=new Set();EXITS=[]}
 const ROOMS={
  oma:{name:'Omas Haus',wall:'wa',build(){room('m');
-   FURN=[{k:'tokonoma',x:1,y:0,w:2,h:2},{k:'shelf',x:8,y:1,w:2,h:1},{k:'kotatsu',x:4,y:4,w:2,h:2},{k:'futon',x:8,y:5,w:2,h:2,walk:1},{k:'plant',x:1,y:7,w:1,h:1},{k:'chest',x:1,y:3,w:1,h:1,id:'oma'},{k:'win',x:5,y:0,w:2,h:2,deco:1}];
-   NPC=[{x:6,y:3,dir:'down',n:'Oma Hanako',look:'oma',lines:[['お茶、どうぞ。','Trink einen Tee, {n}. Der Kami zählt auf dich.'],['','Wenn du müde bist, ruh dich am Schrein aus.']]}]}},
+   FURN=[{k:'tokonoma',x:1,y:0,w:2,h:2},{k:'kitchen',x:6,y:1,w:3,h:1},{k:'kotatsu',x:3,y:4,w:2,h:2},{k:'futon',x:6,y:6,w:2,h:2,walk:1},{k:'plant',x:1,y:7,w:1,h:1},{k:'chest',x:1,y:3,w:1,h:1,id:'oma'},{k:'win',x:4,y:0,w:2,h:2,deco:1},{k:'scroll',x:3,y:0,w:1,h:2,deco:1,id:'oma'}];stairs('oma2');
+   NPC=[{x:6,y:3,dir:'up',n:'Oma Hanako',look:'oma',lines:[['お茶、どうぞ。','Trink einen Tee, {n}. Der Kami zählt auf dich.'],['','Wenn du müde bist, ruh dich am Schrein aus.'],['','Oben auf dem Dachboden steht noch meine alte Truhe. Schau ruhig mal nach.']]}]}},
+ oma2:{name:'Dachboden',wall:'wood',upper:1,build(){room('w');M[9][5]='w';
+   FURN=[{k:'boxes',x:3,y:1,w:2,h:1},{k:'dolls',x:5,y:1,w:2,h:1},{k:'chest',x:9,y:2,w:1,h:1,id:'oma2'},{k:'boxes',x:7,y:7,w:3,h:1},{k:'futon',x:4,y:6,w:2,h:2,walk:1},{k:'candle',x:9,y:5,w:1,h:1},{k:'win',x:2,y:0,w:1,h:2,deco:1},{k:'scroll',x:8,y:0,w:1,h:2,deco:1,id:'oma2'}];stairs(null,'oma')}},
  kenji:{name:'Kenjis Zimmer',wall:'wa',build(){room('w');
-   FURN=[{k:'tv',x:2,y:2,w:2,h:1},{k:'console',x:2,y:3,w:2,h:1,walk:1},{k:'bed',x:8,y:2,w:2,h:3},{k:'desk',x:5,y:1,w:2,h:1},{k:'poster',x:2,y:0,w:2,h:2,deco:1},{k:'chest',x:9,y:7,w:1,h:1,id:'kenji'},{k:'plant',x:1,y:8,w:1,h:1}];
+   FURN=[{k:'tv',x:2,y:2,w:2,h:1},{k:'console',x:2,y:3,w:2,h:1,walk:1},{k:'bed',x:8,y:2,w:2,h:3},{k:'desk',x:5,y:1,w:2,h:1},{k:'poster',x:2,y:0,w:2,h:2,deco:1},{k:'scroll',x:4,y:0,w:1,h:2,deco:1,id:'kenji'},{k:'chest',x:9,y:7,w:1,h:1,id:'kenji'},{k:'plant',x:1,y:8,w:1,h:1}];
    NPC=[{x:4,y:5,dir:'up',n:'Kenjis Schwester Mai',look:'girl',lines:[['しーっ!','Kenji spielt draußen. Ich lese Manga… aber die Sprechblasen sind leer!'],['','Bitte hol die Zeichen zurück, ich will wissen, wie es weitergeht!']]}]}},
  tera:{name:'Tempelhalle',wall:'tera',build(){room('z');
-   FURN=[{k:'buddha',x:4,y:1,w:3,h:2},{k:'incense',x:5,y:3,w:1,h:1},{k:'candle',x:3,y:3,w:1,h:1},{k:'candle',x:7,y:3,w:1,h:1},{k:'drum',x:1,y:2,w:1,h:1},{k:'bell',x:9,y:2,w:1,h:1},{k:'chest',x:9,y:7,w:1,h:1,id:'tera'},{k:'cushion',x:3,y:6,w:1,h:1,walk:1},{k:'cushion',x:7,y:6,w:1,h:1,walk:1}];
+   FURN=[{k:'buddha',x:4,y:1,w:3,h:2},{k:'incense',x:5,y:3,w:1,h:1},{k:'candle',x:3,y:3,w:1,h:1},{k:'candle',x:7,y:3,w:1,h:1},{k:'drum',x:1,y:2,w:1,h:1},{k:'bell',x:9,y:2,w:1,h:1},{k:'chest',x:9,y:7,w:1,h:1,id:'tera'},{k:'cushion',x:3,y:6,w:1,h:1,walk:1},{k:'cushion',x:7,y:6,w:1,h:1,walk:1},{k:'scroll',x:8,y:0,w:1,h:2,deco:1,id:'tera'}];
    NPC=[{x:5,y:5,dir:'down',master:'dorf'}]}},
  chaya:{name:'Teehaus',wall:'wa',build(){room('m');
-   FURN=[{k:'table',x:2,y:3,w:2,h:1},{k:'table',x:7,y:3,w:2,h:1},{k:'table',x:2,y:6,w:2,h:1},{k:'teaset',x:7,y:6,w:2,h:1},{k:'tokonoma',x:8,y:0,w:2,h:2},{k:'win',x:2,y:0,w:2,h:2,deco:1},{k:'chest',x:1,y:8,w:1,h:1,id:'chaya'},{k:'plant',x:9,y:8,w:1,h:1}];
+   FURN=[{k:'kitchen',x:1,y:1,w:3,h:1},{k:'table',x:2,y:4,w:2,h:1},{k:'table',x:6,y:4,w:2,h:1},{k:'table',x:2,y:6,w:2,h:1},{k:'teaset',x:6,y:7,w:2,h:1},{k:'tokonoma',x:7,y:0,w:2,h:2},{k:'win',x:4,y:0,w:1,h:2,deco:1},{k:'scroll',x:5,y:0,w:1,h:2,deco:1,id:'chaya'},{k:'chest',x:1,y:8,w:1,h:1,id:'chaya'},{k:'plant',x:9,y:8,w:1,h:1}];stairs('chaya2');
    NPC=[{x:5,y:3,dir:'down',n:'Maiko Momo',look:'maiko',lines:[['おいでやす。','Willkommen im Teehaus!'],['','Mojikui hat sogar die Namen auf den Teedosen gefressen. Ohne ゛ kann ich だんご nicht von たんこ unterscheiden!'],['','Tipp: つ hat einen Bogen nach rechts, し hängt nach links.']]}]}},
+ chaya2:{name:'Ryokan-Zimmer',wall:'wa',upper:1,build(){room('m');M[9][5]='m';
+   FURN=[{k:'tokonoma',x:7,y:0,w:2,h:2},{k:'win',x:4,y:0,w:2,h:2,deco:1},{k:'scroll',x:3,y:0,w:1,h:2,deco:1,id:'chaya2'},{k:'table',x:4,y:4,w:2,h:1},{k:'futon',x:5,y:6,w:2,h:2,walk:1},{k:'futon',x:7,y:6,w:2,h:2,walk:1},{k:'candle',x:9,y:3,w:1,h:1},{k:'chest',x:9,y:8,w:1,h:1,id:'chaya2'}];stairs(null,'chaya');
+   NPC=[{x:7,y:4,dir:'left',n:'Gast Herr Tanaka',look:'salary',lines:[['いいゆだった!','Was für ein schönes Bad! In einem 旅館 (ryokan) gehört das おんせん (onsen) einfach dazu.'],['','Danach gibt es Abendessen auf dem Zimmer und man schläft auf dem Futon. Herrlich!']]}]}},
  gofuku:{name:'Kimono-Laden',wall:'wa',build(){room('w');
-   FURN=[{k:'rack',x:1,y:2,w:1,h:1},{k:'rack',x:3,y:2,w:1,h:1},{k:'rack',x:7,y:2,w:1,h:1},{k:'rack',x:9,y:2,w:1,h:1},{k:'counter',x:4,y:5,w:3,h:1},{k:'mirror',x:9,y:6,w:1,h:1},{k:'chest',x:1,y:7,w:1,h:1,id:'gofuku'},{k:'win',x:5,y:0,w:1,h:2,deco:1}];
+   FURN=[{k:'rack',x:1,y:2,w:1,h:1},{k:'rack',x:3,y:2,w:1,h:1},{k:'rack',x:7,y:2,w:1,h:1},{k:'rack',x:9,y:2,w:1,h:1},{k:'counter',x:4,y:5,w:3,h:1},{k:'mirror',x:9,y:6,w:1,h:1},{k:'chest',x:1,y:7,w:1,h:1,id:'gofuku'},{k:'win',x:5,y:0,w:1,h:2,deco:1},{k:'scroll',x:6,y:0,w:1,h:2,deco:1,id:'gofuku'}];
    NPC=[{x:5,y:4,dir:'down',n:'Frau Kimura',look:'kimono',over:1,lines:[['いらっしゃいませ。','Willkommen! Meine Kimonos haben keine Etiketten mehr.'],['','In der Truhe dort liegt ein Yukata. Nimm ihn ruhig, als Dank für deine Hilfe.']]}]}},
  ramen:{name:'Ramen-Laden',wall:'shop',build(){room('w');
-   FURN=[{k:'rcounter',x:1,y:3,w:8,h:1},{k:'stool',x:2,y:4,w:1,h:1,walk:1},{k:'stool',x:4,y:4,w:1,h:1,walk:1},{k:'stool',x:6,y:4,w:1,h:1,walk:1},{k:'pot',x:2,y:2,w:1,h:1},{k:'pot',x:4,y:2,w:1,h:1},{k:'menu',x:6,y:0,w:3,h:2,deco:1},{k:'chest',x:9,y:7,w:1,h:1,id:'ramen'},{k:'plant',x:1,y:8,w:1,h:1}];
+   FURN=[{k:'rcounter',x:1,y:3,w:8,h:1},{k:'stool',x:2,y:4,w:1,h:1,walk:1},{k:'stool',x:4,y:4,w:1,h:1,walk:1},{k:'stool',x:6,y:4,w:1,h:1,walk:1},{k:'pot',x:2,y:2,w:1,h:1},{k:'pot',x:4,y:2,w:1,h:1},{k:'menu',x:6,y:0,w:3,h:2,deco:1},{k:'scroll',x:9,y:0,w:1,h:2,deco:1,id:'ramen'},{k:'chest',x:9,y:7,w:1,h:1,id:'ramen'},{k:'plant',x:1,y:8,w:1,h:1}];
    NPC=[{x:5,y:2,dir:'down',n:'Meister Taishō',look:'chef',over:1,lines:[['へい、らっしゃい!','Willkommen! Meine Speisekarte ist leer, Mojikui hat sie gefressen.'],['','Kannst du wenigstens ラーメン lesen? Ra-a-me-n, genau!']]},
     {x:2,y:4,dir:'up',n:'Bauarbeiter Gorō',look:'merchant',act:'eat',stay:1,lines:[['ずるずる…','*schlürf* Mmmh! In Japan schlürft man laut. Das zeigt dem Koch, dass es schmeckt!'],['おいしい!','おいしい (oishii) heißt „lecker“. Merk dir das!']]},
     {x:6,y:4,dir:'up',n:'Studentin Mai',look:'girl2',act:'eat',stay:1,lines:[['あつい!','Heiß, heiß! あつい heißt heiß. Aber so gut…'],['','Ich esse hier jeden Tag. Die Miso-Ramen sind die besten der Stadt.']]}]}},
  arcade:{name:'Spielhalle',wall:'neon',build(){room('a');
-   FURN=[{k:'arcade',x:1,y:1,w:1,h:1},{k:'arcade',x:2,y:1,w:1,h:1},{k:'arcade',x:3,y:1,w:1,h:1},{k:'arcade',x:7,y:1,w:1,h:1},{k:'arcade',x:8,y:1,w:1,h:1},{k:'arcade',x:9,y:1,w:1,h:1},{k:'crane',x:1,y:5,w:2,h:1},{k:'crane',x:8,y:5,w:2,h:1},{k:'gacha',x:1,y:8,w:1,h:1},{k:'gacha',x:2,y:8,w:1,h:1},{k:'chest',x:9,y:8,w:1,h:1,id:'arcade'}];
+   FURN=[{k:'arcade',x:1,y:1,w:1,h:1},{k:'arcade',x:2,y:1,w:1,h:1},{k:'arcade',x:3,y:1,w:1,h:1},{k:'arcade',x:7,y:1,w:1,h:1},{k:'arcade',x:8,y:1,w:1,h:1},{k:'arcade',x:9,y:1,w:1,h:1},{k:'crane',x:1,y:5,w:2,h:1},{k:'crane',x:8,y:5,w:2,h:1},{k:'gacha',x:1,y:8,w:1,h:1},{k:'gacha',x:2,y:8,w:1,h:1},{k:'chest',x:9,y:8,w:1,h:1,id:'arcade'},{k:'scroll',x:4,y:0,w:1,h:2,deco:1,id:'arcade'}];
    NPC=[{x:5,y:2,dir:'down',master:'tokio'},{x:3,y:6,dir:'up',n:'Gamerin Nana',look:'girl2',lines:[['くやしい!','Die Highscore-Tabelle zeigt nur noch ？？？. Mojikui ist so gemein!']]},
     {x:1,y:6,dir:'up',n:'Herr Satō',look:'salary',act:'play',stay:1,lines:[['ああ、もう!','Oh nein! Ich habe schon 6000 Yen verloren, nur für dieses eine Kuscheltier!'],['','Der Greifarm ist viel zu schwach… ach, noch EIN Versuch.'],['ほしい…','ほしい (hoshii) heißt „haben wollen“. Und ich will diesen Tanuki!']]},
     {x:9,y:6,dir:'up',n:'Yuki',look:'girl',act:'play',stay:1,lines:[['やったー!','Schon zwölf Plüschtiere gewonnen! Mein Zimmer ist voll davon.'],['','Tipp: Drück genau dann, wenn der Greifer über dem Plüschtier ist. Und hab Geduld!'],['','Spielmarken bekommst du übrigens für jeden gewonnenen Kampf.']]},
     {x:3,y:8,dir:'left',n:'Taro',look:'kid',act:'play',stay:1,lines:[['ガチャガチャ!','Gachapon! Ich drehe und drehe… schon die zwanzigste Kapsel und immer noch kein Kapselhelm!'],['','ガチャ (gacha) ist das Geräusch der Kurbel. Lustig, oder?']]}]}},
  konbini:{name:'Konbini',wall:'shop',build(){room('q');
-   FURN=[{k:'fridge',x:1,y:1,w:3,h:1},{k:'fridge',x:7,y:1,w:3,h:1},{k:'kshelf',x:1,y:4,w:3,h:1},{k:'kshelf',x:1,y:6,w:3,h:1},{k:'register',x:7,y:5,w:3,h:1},{k:'gacha',x:8,y:8,w:1,h:1},{k:'chest',x:9,y:8,w:1,h:1,id:'konbini'}];
+   FURN=[{k:'fridge',x:1,y:1,w:3,h:1},{k:'fridge',x:7,y:1,w:3,h:1},{k:'kshelf',x:1,y:4,w:3,h:1},{k:'kshelf',x:1,y:6,w:3,h:1},{k:'register',x:7,y:5,w:3,h:1},{k:'gacha',x:8,y:8,w:1,h:1},{k:'chest',x:9,y:8,w:1,h:1,id:'konbini'},{k:'scroll',x:5,y:0,w:1,h:2,deco:1,id:'konbini'}];
    NPC=[{x:8,y:4,dir:'down',n:'Verkäufer Ken',look:'clerk',over:1,lines:[['いらっしゃいませー!','Willkommen! Alle Preisschilder sind leer, ich weiß nicht, was お茶 kostet…'],['','Tipp: Konbini heißt コンビニ, von „convenience store“.']]},
     {x:2,y:5,dir:'up',n:'Frau Itō',look:'kimono',act:'browse',stay:1,lines:[['どれにしよう…','Welches Onigiri nehme ich nur? ツナマヨ (Thunfisch-Mayo) oder うめ (Pflaume)?'],['','Ach, ich nehme beide. おにぎり sind einfach die besten.']]},
     {x:8,y:2,dir:'up',n:'Wanderer Jun',look:'hiker',act:'browse',stay:1,lines:[['のどがかわいた!','Ich habe so einen Durst! Wo ist hier お茶 (Tee)?'],['','Morgen steige ich auf den Fuji. Ganz nach oben!']]},
     {x:7,y:8,dir:'right',n:'Kenta',look:'kid',act:'play',stay:1,lines:[['でた!','Ich hab einen Kapsel-Frosch gezogen! かえる heißt Frosch.'],['','Willst du auch mal drehen? Rechts neben mir steht der Automat.']]}]}},
+ depa:{name:'Kaufhaus · EG',wall:'shop',build(){room('q');
+   FURN=[{k:'counter',x:3,y:3,w:3,h:1},{k:'rack',x:1,y:5,w:1,h:1},{k:'rack',x:3,y:6,w:1,h:1},{k:'rack',x:5,y:6,w:1,h:1},{k:'mirror',x:7,y:6,w:1,h:1},{k:'kshelf',x:6,y:1,w:2,h:1},{k:'plant',x:1,y:8,w:1,h:1},{k:'plant',x:9,y:8,w:1,h:1},{k:'scroll',x:2,y:0,w:1,h:2,deco:1,id:'depa'},{k:'poster',x:4,y:0,w:2,h:2,deco:1}];stairs('depa2');
+   NPC=[{x:4,y:2,dir:'down',n:'Verkäuferin Aya',look:'clerk',over:1,lines:[['いらっしゃいませ!','Willkommen im デパート (depāto), dem Kaufhaus!'],['','Oben im 1. Stock gibt es Spielzeug, ganz oben das Restaurant. Die Treppe ist hinten rechts.']]},
+    {x:6,y:7,dir:'left',n:'Frau Mori',look:'kimono',act:'browse',stay:1,lines:[['かわいい!','Wie süß! かわいい (kawaii) heißt „niedlich“.']]}]}},
+ depa2:{name:'Kaufhaus · 1. Stock',wall:'shop',upper:1,build(){room('q');M[9][5]='q';
+   FURN=[{k:'kshelf',x:3,y:4,w:3,h:1},{k:'kshelf',x:6,y:1,w:3,h:1},{k:'crane',x:3,y:7,w:2,h:1},{k:'gacha',x:7,y:8,w:1,h:1},{k:'boxes',x:8,y:4,w:1,h:1},{k:'scroll',x:4,y:0,w:1,h:2,deco:1,id:'depa2'},{k:'chest',x:9,y:8,w:1,h:1,id:'depa2'}];stairs('depa3','depa');
+   NPC=[{x:5,y:6,dir:'up',n:'Haruto',look:'kid',act:'browse',stay:1,lines:[['ほしい!','Ich will diesen Roboter! ほしい heißt „ich möchte haben“.'],['','Mama sagt, erst wenn ich alle Hiragana kann…']]}]}},
+ depa3:{name:'Kaufhaus · Restaurant',wall:'wa',upper:1,build(){room('w');M[9][5]='w';
+   FURN=[{k:'kitchen',x:5,y:1,w:4,h:1},{k:'table',x:3,y:5,w:2,h:1},{k:'table',x:6,y:5,w:2,h:1},{k:'table',x:4,y:7,w:2,h:1},{k:'win',x:2,y:0,w:2,h:2,deco:1},{k:'scroll',x:4,y:0,w:1,h:2,deco:1,id:'depa3'},{k:'plant',x:9,y:8,w:1,h:1},{k:'candle',x:9,y:3,w:1,h:1}];stairs(null,'depa2');
+   NPC=[{x:7,y:3,dir:'down',n:'Köchin Emi',look:'chef',lines:[['いただきます!','Vor dem Essen sagt man いただきます, danach ごちそうさま.'],['','Heute gibt es Tempura und Miso-Suppe!']]},
+    {x:3,y:6,dir:'up',n:'Familie Abe',look:'salary',act:'eat',stay:1,lines:[['おいしい!','Lecker! Das Restaurant oben im Kaufhaus ist unser Lieblingsort am Wochenende.']]}]}},
  hutte:{name:'Berghütte',wall:'wood',build(){room('w');
-   FURN=[{k:'irori',x:4,y:4,w:2,h:2},{k:'shelf',x:1,y:1,w:2,h:1},{k:'futon',x:8,y:2,w:2,h:2,walk:1},{k:'futon',x:8,y:5,w:2,h:2,walk:1},{k:'chest',x:1,y:7,w:1,h:1,id:'hutte'},{k:'win',x:5,y:0,w:1,h:2,deco:1}];
+   FURN=[{k:'irori',x:4,y:4,w:2,h:2},{k:'shelf',x:1,y:1,w:2,h:1},{k:'futon',x:8,y:2,w:2,h:2,walk:1},{k:'futon',x:8,y:5,w:2,h:2,walk:1},{k:'chest',x:1,y:7,w:1,h:1,id:'hutte'},{k:'win',x:5,y:0,w:1,h:2,deco:1},{k:'scroll',x:3,y:0,w:1,h:2,deco:1,id:'hutte'}];
    NPC=[{x:3,y:4,dir:'right',n:'Hüttenwirt Gorō',look:'merchant',lines:[['さむいね!','Kalt, was? Wärm dich am Herd auf.'],['','Die Kanji-Oni da draußen sind stark. Merk dir: 山 ist der Berg, 川 der Fluss.']],heal:1}]}},
  tenshu:{name:'Thronsaal',wall:'castle',build(){room('z');
    FURN=[{k:'throne',x:4,y:1,w:3,h:2},{k:'brazier',x:2,y:2,w:1,h:1},{k:'brazier',x:8,y:2,w:1,h:1},{k:'pillar',x:1,y:5,w:1,h:1},{k:'pillar',x:9,y:5,w:1,h:1},{k:'banner',x:1,y:0,w:1,h:2,deco:1},{k:'banner',x:9,y:0,w:1,h:2,deco:1}];
@@ -3227,7 +3258,7 @@ function cave(cc){room('c');AREA.cc=cc;
   [[1,2],[2,2],[8,2],[9,2],[1,3],[9,3],[1,8],[9,8],[2,8],[8,8]].forEach(([x,y])=>M[y][x]='K');
   FURN=[{k:'crystal',x:2,y:4,w:1,h:1},{k:'crystal',x:8,y:5,w:1,h:1},{k:'crystal',x:3,y:7,w:1,h:1},{k:'pond',x:7,y:7,w:1,h:1},{k:'chest',x:5,y:3,w:1,h:1,id:AREA.id,big:1},{k:'foxstatue',x:4,y:2,w:1,h:1},{k:'foxstatue',x:6,y:2,w:1,h:1}]}
 /* Rückwege aus Innenräumen */
-const RET={oma:['dorf',4,8],kenji:['dorf',17,7],tera:['dorf',12,5],chaya:['kyoto',8,15],gofuku:['kyoto',16,9],ramen:['tokio',3,7],arcade:['tokio',22,7],konbini:['tokio',17,15],hutte:['fuji',15,18],tenshu:['shiro',13,8],
+const RET={oma2:['dorf',4,8],chaya2:['kyoto',8,15],depa:['tokio',17,7],depa2:['tokio',17,7],depa3:['tokio',17,7],oma:['dorf',4,8],kenji:['dorf',17,7],tera:['dorf',12,5],chaya:['kyoto',8,15],gofuku:['kyoto',16,9],ramen:['tokio',3,7],arcade:['tokio',22,7],konbini:['tokio',17,15],hutte:['fuji',15,18],tenshu:['shiro',13,8],
   cave_dorf:['dorf',9,14],cave_kyoto:['kyoto',11,17],cave_tokio:['tokio',5,16],cave_fuji:['fuji',22,6]};
 const outdoor=id=>!!AREAS[id];
 const regionOf=id=>outdoor(id)?id:RET[id][0];
@@ -3241,7 +3272,7 @@ function loadArea(id,x,y){
     const fs=FOXSPOT[id];if(fs&&(S.fox[id]||0)>=2){M[fs.cave[1]][fs.cave[0]]='C';EXITS.push({x:fs.cave[0],y:fs.cave[1],to:'cave_'+id,ax:5,ay:8,door:1})}
     NPC.forEach(n=>{if(n.master){const m=MASTERS[n.master];n.n=m.n;n.look=m.look}if(n.monk){const m=MONKS[n.monk];n.n=m.n;n.look=m.look}});
   }else{
-    const [a,rx,ry]=RET[id];EXITS.push({x:5,y:9,to:a,ax:rx,ay:ry});
+    const [a,rx,ry]=RET[id];if(!def.upper)EXITS.push({x:5,y:9,to:a,ax:rx,ay:ry});
     NPC.forEach(n=>{if(n.master){const m=MASTERS[n.master];n.n=m.n;n.look=m.look}});
   }
   block=new Set();
@@ -3530,6 +3561,11 @@ function drawFurn(f,ox,oy,tm){
   if(k==='rack'){R('#3a2010',px+3,py-8,10,2);R('#3a2010',px+7,py-8,2,22);const c=['#e86a9a','#2f5fb8','#c8283a','#3aa860'][f.x%4];R(c,px+2,py-6,12,16);R('#fff',px+6,py-6,4,8);R('#f2c14e',px+2,py+3,12,2);return}
   if(k==='counter'||k==='register'){sh();R('#3a2010',px,py,w,h);R('#a8743e',px+1,py+1,w-2,5);R('#8a5a30',px+1,py+6,w-2,h-7);
     if(k==='register'){R('#3a3a48',px+w-14,py-4,10,8);R('#8fe0a8',px+w-12,py-3,6,3);R('#ffd34d',px+6,py-2,4,4)}return}
+  if(k==='kitchen'){R('#8a6a4a',px,py+2,w,h-2);R('#e8dcc4',px+1,py+3,w-2,h-6);R('#2a2a2a',px+3,py+3,10,5);R('#ff6a2a',px+5,py+4,2,2);R('#ff6a2a',px+9,py+4,2,2);R('#b8bcc8',px+18,py+3,9,5);R('#6a4224',px,py-8,w,2);for(let i=2;i<w-2;i+=5)R(['#fafafa','#3a5ab8'][i%2],px+i,py-11,3,3);return}
+  if(k==='stairs'||k==='stairsdn'){const n=6;for(let i=0;i<n;i++){const yy=py+i*h/n;R(k==='stairs'?(i%2?'#a8743e':'#9a6a38'):`rgba(20,12,8,${.4+i*.1})`,px+1,yy,w-2,h/n);R('#c08a58',px+1,yy,w-2,1)}R('#5a3a22',px,py,1,h);R('#5a3a22',px+w-1,py,1,h);return}
+  if(k==='boxes'){for(let i=0;i<f.w;i++){R('#a87a42',px+i*T+1,py+2,T-2,T-3);R('#c89a5a',px+i*T+1,py+2,T-2,3);R('#e8d8a8',px+i*T+6,py+2,4,T-3)}return}
+  if(k==='dolls'){for(let t=0;t<3;t++)R('#c8321c',px+t*3,py+2+t*4,w-t*6,4);[[8,0,'#2a3a7a'],[w-10,0,'#d9381e'],[5,5,'#e8a8c8'],[w-8,5,'#3a8a5a']].forEach(([x,y,c])=>{R(c,px+x,py+y,4,4);R('#fff4ea',px+x+1,py+y-2,2,2)});return}
+  if(k==='scroll'){const d=S.scr&&S.scr[f.id];R('#3a2414',px+3,py+3,10,1);R('#6a4a2a',px+4,py+4,8,h-8);R('#fbf4e2',px+5,py+5,6,h-10);R('#3a2414',px+3,py+h-4,10,2);if(d){cx.fillStyle='#141018';cx.font='5px sans-serif';cx.textAlign='center';(SCROLLS[f.id]||{t:[]}).t.slice(0,4).forEach((t,i)=>cx.fillText(t,px+8,py+10+i*5))}else R('rgba(0,0,0,.15)',px+7,py+12,2,6);return}
   if(k==='mirror'){R('#c9a23c',px+3,py-10,10,22);R('#cfe8f4',px+4,py-9,8,20);R('#fff',px+5,py-8,2,10);return}
   if(k==='rcounter'){R('#3a2010',px,py,w,h);R('#c89a5a',px+1,py+1,w-2,6);R('#7a4a22',px+1,py+7,w-2,h-8);for(let i=0;i<4;i++){const bx0=px+10+i*30;R('#fff',bx0,py-1,8,5);R('#c8321c',bx0+1,py,6,2)}return}
   if(k==='stool'){R('#3a2010',px+6,py+6,4,9);R('#d9381e',px+3,py+3,10,4);R('#f0604a',px+3,py+3,10,1);return}
@@ -4062,8 +4098,8 @@ function interact(){
       table:[['','Ein niedriger Tisch mit grünem Tee.']],teaset:[['おちゃ','Ein Teeservice für die Teezeremonie.']],rack:[['','Ein wunderschöner Kimono hängt hier.']],mirror:[['','Du siehst dich im Spiegel. Steht dir gut!']],
       pot:[['','Hier köchelt die Brühe. Es riecht nach Miso und Schweinerippe.']],arcade:[['ゲーム','Ein Arcade-Automat. Der Highscore lautet: ？？？']],crane:[['UFOキャッチャー','Ein Greifautomat voller Plüschtiere.']],
       fridge:[['','Ein Kühlregal mit お茶, ジュース und おにぎり.']],kshelf:[['','Snacks, Bento und Süßigkeiten.']],irori:[['いろり','Ein offener Herd. Die Wärme tut gut.']],throne:[['','Mojikuis Thron. Er ist kalt.']],
-      crystal:[['','Ein leuchtender Kristall.']],foxstatue:[['','Eine steinerne Fuchsstatue, ein Bote des Kami.']],pond:[['','Klares Quellwasser.']],futon:[['','Ein weicher Futon.']],bed:[['','Kenjis Bett. Ungemacht.']],desk:[['','Hausaufgaben… mit leeren Kanji-Kästchen.']]}[f.k];
-    if(f.k==='chest')return openChest(f);if(f.k==='crane'||f.k==='gacha')return playMachine(f.k);if(D){say('',D);return}}
+      crystal:[['','Ein leuchtender Kristall.']],foxstatue:[['','Eine steinerne Fuchsstatue, ein Bote des Kami.']],pond:[['','Klares Quellwasser.']],futon:[['','Ein weicher Futon.']],bed:[['','Kenjis Bett. Ungemacht.']],desk:[['','Hausaufgaben… mit leeren Kanji-Kästchen.']],kitchen:[['だいどころ','Eine Küche (だいどころ). Auf dem Herd köchelt Miso-Suppe.']],stairs:[['かいだん','Eine Treppe (かいだん) nach oben.']],stairsdn:[['かいだん','Die Treppe nach unten.']],boxes:[['','Alte Kisten voller Erinnerungen.']],dolls:[['ひなにんぎょう','Hina-Puppen für das Mädchenfest am 3. März.']]}[f.k];
+    if(f.k==='scroll')return scrollTalk(f);if(f.k==='chest')return openChest(f);if(f.k==='crane'||f.k==='gacha')return playMachine(f.k);if(D){say('',D);return}}
   const t=(M[ty]||[])[tx];
   if(t==='L'){say('Steinlaterne',[['とうろう','Eine alte Steinlaterne.']]);return}
   if(t==='V'){say('Automat',[['じどうはんばいき','Ein Getränkeautomat. お茶 (Tee), コーヒー (Kaffee), ジュース (Saft)…']]);return}
@@ -4342,7 +4378,7 @@ const G3=(()=>{
  const jit=(c,a=.05)=>{const k=1+rr(-a,a);return[Math.min(1,c[0]*k),Math.min(1,c[1]*k),Math.min(1,c[2]*k)]};
  /* Geometrie-Puffer: Position, Normale, Farbe(rgb+Leuchten), Wind-Gewicht */
  function Buf(){return{p:[],n:[],c:[],w:[]}}
- let B=null,LIT=[],objM=[],treeM=[],DYN=[],BIRDS=[],KOI=[];const addL=(x,y,z,i,c)=>LIT.push([x,y,z,i,...(Array.isArray(c)?c:hx(c))]);
+ let SCR=[],LNT=null,WINS=[],B=null,LIT=[],objM=[],treeM=[],DYN=[],BIRDS=[],KOI=[];const addL=(x,y,z,i,c,f)=>LIT.push([x,y,z,i,...(Array.isArray(c)?c:hx(c)),f||0]);
  function tri(a,b,c,col,n,cols,ws,em){const nn=n||nr(cr(sub(b,a),sub(c,a)));[a,b,c].forEach((q,i)=>{B.p.push(q[0],q[1],q[2]);B.n.push(nn[0],nn[1],nn[2]);const k=cols?cols[i]:col;B.c.push(k[0],k[1],k[2],em||0);B.w.push(ws?ws[i]:0)})}
  const quad=(a,b,c,d,col,n,em)=>{tri(a,b,c,col,n,0,0,em);tri(a,c,d,col,n,0,0,em)};
  const ptc=(x,y,z,q,a,c,wv,em)=>tri([x,y,z],[x+Math.cos(a)*q,y+.03,z+Math.sin(a)*q],[x+Math.cos(a+1.4)*q*.8,y-.01,z+Math.sin(a+1.4)*q*.8],c,[x,y,z],0,[wv,wv,wv],em);
@@ -4458,7 +4494,7 @@ const G3=(()=>{
   tokio:{g:['#5aa84a','#4a9040','#7ac060'],b:['#3a7a34','#90d060'],t:['#2a6a2a','#80c050']},fuji:{g:['#6a9a5a','#58864a','#8ab070'],b:['#3a6a34','#a8c890'],t:['#2a5a2a','#98b878']},
   shiro:{g:['#4a5a4a','#3a4a40','#5a6a58'],b:['#2a3a30','#6a7a60'],t:['#2a3228','#5a6a50']}};
  /* ---------- Szene bauen ---------- */
- function treeO(x,z,k,s){const b0=B;B=Buf();tree(x,z,k,s);const m=upload(B);B=b0;m.o={x:x-.7,y:z-.7,w:1.4,h:1.4,tree:1};treeM.push(m)}
+ function treeO(x,z,k,s){const b0=B;B=Buf();tree(x,z,k,s);const tp=topOf(B),m=upload(B);m.tp=tp;B=b0;m.o={x:x-.7,y:z-.7,w:1.4,h:1.4,tree:1};treeM.push(m)}
  function build(){sd=AREA.id.length*977+13;LIT=[];treeM=[];DYN=[];BIRDS=[];KOI=[];if(AREA.inside)return buildRoom();B=Buf();const WB=Buf();
   const PA=PAL3[AREA.id]||PAL3.dorf,PAL0={g:PA.g.map(hx)},BL=PA.b.map(hx),TL=PA.t.map(hx);
   const occ=new Set();OBJ.forEach(o=>{for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++)occ.add(x+','+y)});
@@ -4501,7 +4537,7 @@ const G3=(()=>{
   // Ufersteine
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(isW(tA(x,y)))[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{if(!isW(tA(x+a,y+b))&&R()<.45){const px_=x+.5+a*.5+rr(-.3,.3)*(b?1:0),pz=y+.5+b*.5+rr(-.3,.3)*(a?1:0);rock(px_,pz,rr(.35,.6))}});
   // Gebäude
-  const B0=B;objM=treeM.concat(OBJ.map(o=>{B=Buf();const f={house,temple,shrine,torii,pagoda,bld,tower,castle}[o.k];(f||generic)(o);const m=upload(B);m.o=o;return m}));B=B0;
+  const B0=B;objM=treeM.concat(OBJ.map(o=>{B=Buf();const f={house,temple,shrine,torii,pagoda,bld,tower,castle}[o.k];(f||generic)(o);const tp=topOf(B),m=upload(B);m.o=o;m.tp=tp;return m}));B=B0;
   if(AREA.id==='fuji'){B===WB;const fx=W/2,fz=-26;cyl({x:fx,y:-1,z:fz},26,5,15,24,hx('#4a5a7a'));cyl({x:fx,y:12.3,z:fz},6.2,1.2,2.6,24,hx('#f4f8ff'));cyl({x:fx,y:14.85,z:fz},1.25,1,.2,24,hx('#e8eef8'))}
   if(AREA.id==='kyoto'||AREA.id==='dorf'){for(let i=0;i<9;i++){const hx_=-14+i*7+rr(-2,2);cyl({x:hx_,y:-.5,z:-16-rr(0,6)},rr(5,8),0,rr(3,6),9,hx('#5a8a6a'))}}
   // Blütenblätter in der Luft (fallen im Shader)
@@ -4520,7 +4556,7 @@ const G3=(()=>{
   tokonoma:f=>{const x=f.x+f.w/2,w=f.w-.2;box({x,y:0,z:1.95},w+.2,2.3,.12,hx('#5a3a22'));box({x,y:.05,z:1.95},w,2.1,.13,hx('#e8dcc0'));box({x,y:0,z:2.15},w,.22,.45,hx('#4a2a18'));
    box({x,y:.75,z:2.03},.55,1.2,.02,hx('#f8f4ea'));[.9,1.15,1.4,1.62].forEach((y,i)=>box({x:x+(i%2?.04:-.04),y,z:2.05},.07+(i%3)*.03,.12,.01,hx('#1a1a1a')));box({x,y:1.92,z:2.04},.62,.05,.03,hx('#6a4a2a'));
    cyl({x:x+.4,y:.22,z:2.2},.09,.07,.28,8,hx('#4a6a8a'));[0,1,2].forEach(i=>cyl({x:x+.4+(i-1)*.08,y:.48,z:2.2},.012,.012,.45,4,hx('#5a3a22')));blob({x:x+.33,y:.92,z:2.2},.09,.09,.09,hx('#ff9ab8'),0,.1);blob({x:x+.5,y:.86,z:2.22},.08,.08,.08,hx('#ffc0d4'),0,.1)},
-  win:f=>{const x=f.x+f.w/2;box({x,y:.7,z:1.98},f.w-.3,1.2,.06,hx('#6a4a2a'));box({x,y:.76,z:2.02},f.w-.45,1.08,.02,hx('#fff8e6'),0,.6);for(let i=1;i<4;i++)box({x:x-(f.w-.45)/2+i*(f.w-.45)/4,y:.76,z:2.035},.03,1.08,.01,hx('#7a5a3a'));for(let i=1;i<4;i++)box({x,y:.76+i*.27,z:2.035},f.w-.45,.025,.01,hx('#7a5a3a'));addL(x,1.3,2.8,1.8,'#fff2d8')},
+  win:f=>{const x=f.x+f.w/2;WINS.push({x,w:f.w-.45});box({x,y:.7,z:1.98},f.w-.3,1.2,.06,hx('#6a4a2a'));box({x,y:.76,z:2.02},f.w-.45,1.08,.02,hx('#fff8e6'),0,.6);for(let i=1;i<4;i++)box({x:x-(f.w-.45)/2+i*(f.w-.45)/4,y:.76,z:2.035},.03,1.08,.01,hx('#7a5a3a'));for(let i=1;i<4;i++)box({x,y:.76+i*.27,z:2.035},f.w-.45,.025,.01,hx('#7a5a3a'));addL(x,1.3,2.8,1.8,'#fff2d8')},
   poster:f=>{const x=f.x+f.w/2;box({x,y:.9,z:2.0},.9,1.1,.03,hx('#ff7a9a'));box({x,y:1.1,z:2.02},.6,.5,.01,hx('#ffe24a'));box({x,y:.95,z:2.02},.7,.1,.01,hx('#2a2a8a'))},
   shelf:f=>{const x=f.x+f.w/2;box({x,y:0,z:f.y+.5},f.w-.2,1.1,.5,hx('#8a5a32'));for(let r=0;r<3;r++)for(let k=0;k<2;k++){box({x:x-(f.w-.2)/4+k*(f.w-.2)/2,y:.12+r*.33,z:f.y+.76},(f.w-.2)/2-.06,.27,.02,hx('#a06a3a'));box({x:x-(f.w-.2)/4+k*(f.w-.2)/2,y:.24+r*.33,z:f.y+.78},.12,.04,.02,hx('#2a2a2a'))}},
   kotatsu:f=>{const x=f.x+f.w/2,z=f.y+f.h/2;box({x,y:0,z},f.w-.1,.34,f.h-.1,hx('#c8462e'));for(let i=0;i<5;i++)box({x:x-(f.w-.1)/2+.2+i*.4,y:.05,z:z+(f.h-.1)/2+.005},.18,.18,.01,hx('#f4c84a'));
@@ -4536,14 +4572,14 @@ const G3=(()=>{
   buddha:f=>{const x=f.x+f.w/2,z=f.y+1.1,g=hx('#e0b84a');box({x,y:0,z},2.2,.4,1.2,hx('#5a2a1a'));cyl({x,y:.4,z},.9,.75,.25,12,hx('#c84a6a'));blob({x,y:.95,z},.62,.5,.5,g,hx('#fff0a0'),.02,.15,1);blob({x,y:1.62,z:z+.05},.32,.36,.3,g,hx('#fff0a0'),.02,.15,1);blob({x,y:1.95,z},.2,.14,.2,g,0,.02,.1,1);
    cyl({x,y:.6,z:z-.45},1.0,1.0,.05,18,mix(g,[1,1,1],.2),.4);addL(x,1.6,z+1,2.2,'#ffcf7a')},
   incense:f=>{const x=f.x+.5,z=f.y+.5;cyl({x,y:0,z},.28,.22,.3,10,hx('#7a6a50'));for(let i=0;i<3;i++){cyl({x:x-.06+i*.06,y:.3,z},.01,.01,.35,4,hx('#5a3a2a'));box({x:x-.06+i*.06,y:.64,z},.02,.02,.02,hx('#ff5a2a'),0,1)}},
-  candle:f=>{const x=f.x+.5,z=f.y+.5;cyl({x,y:0,z},.12,.12,.7,8,hx('#3a2a1a'));cyl({x,y:.7,z},.05,.05,.25,8,hx('#f4f0e0'));blob({x,y:1.0,z},.04,.07,.04,hx('#ffd060'),0,0,1);addL(x,1.05,z,1.3,'#ffb050')},
+  candle:f=>{const x=f.x+.5,z=f.y+.5;cyl({x,y:0,z},.12,.12,.7,8,hx('#3a2a1a'));cyl({x,y:.7,z},.05,.05,.25,8,hx('#f4f0e0'));blob({x,y:1.0,z},.04,.07,.04,hx('#ffd060'),0,0,1);addL(x,1.05,z,1.3,'#ffb050',1)},
   drum:f=>{const x=f.x+.5,z=f.y+.5;box({x,y:0,z},.5,.35,.5,hx('#5a3a22'));cyl({x,y:.35,z},.38,.38,.55,14,hx('#a8321e'));cyl({x,y:.9,z},.36,.36,.01,14,hx('#f0e4c8'))},
   bell:f=>{const x=f.x+.5,z=f.y+.5;[-.3,.3].forEach(a=>box({x:x+a,y:0,z},.07,1.5,.07,hx('#5a3a22')));box({x,y:1.45,z},.75,.08,.1,hx('#5a3a22'));cyl({x,y:.55,z},.26,.18,.8,12,hx('#7a6a3a'))},
   cushion:f=>{box({x:f.x+.5,y:0,z:f.y+.5},.6,.08,.6,hx('#8a3a5a'))},
   table:f=>{const x=f.x+f.w/2,z=f.y+.5;box({x,y:.32,z},f.w-.1,.06,.75,hx('#7a4a2a'));[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>box({x:x+a*(f.w/2-.2),y:0,z:z+b*.25},.06,.32,.06,hx('#5a3a22')))},
   teaset:f=>{FB.table(f);const x=f.x+f.w/2,z=f.y+.5;blob({x,y:.46,z},.12,.1,.12,hx('#3a4a3a'),0,.02,0,1);for(let i=0;i<3;i++)cyl({x:x-.4+i*.4,y:.38,z:z+.2},.05,.04,.08,8,hx('#e8e4d8'))},
   irori:f=>{const x=f.x+f.w/2,z=f.y+f.h/2;box({x,y:0,z},f.w-.1,.05,f.h-.1,hx('#5a3a22'));box({x,y:0,z},f.w-.5,.06,f.h-.5,hx('#8a8078'));for(let i=0;i<5;i++)blob({x:x+rr(-.2,.2),y:.08,z:z+rr(-.2,.2)},.06,.05,.06,hx('#ff6a2a'),hx('#ffd060'),.2,1);
-   cyl({x,y:.7,z},.01,.01,1.6,4,hx('#3a2a1a'));blob({x,y:.55,z},.2,.16,.2,hx('#2a2a2a'),0,.02,0,1);addL(x,.5,z,2,'#ff8a3a')},
+   cyl({x,y:.7,z},.01,.01,1.6,4,hx('#3a2a1a'));blob({x,y:.55,z},.2,.16,.2,hx('#2a2a2a'),0,.02,0,1);addL(x,.5,z,2,'#ff8a3a',1)},
   counter:f=>{const x=f.x+f.w/2,z=f.y+f.h/2;box({x,y:0,z},f.w,.9,f.h-.2,hx('#8a5a32'));box({x,y:.9,z},f.w+.1,.06,f.h,hx('#c89a5a'))},
   pillar:f=>{cyl({x:f.x+.5,y:0,z:f.y+.5},.18,.18,2.4,10,hx('#a8321e'))},
   fridge:f=>{const x=f.x+f.w/2,z=f.y+.5,fc=hx('#b8c0cc');box({x,y:0,z:z-.25},f.w-.1,1.5,.1,hx('#3a4458'));[-1,1].forEach(a=>box({x:x+a*(f.w-.15)/2,y:0,z},.06,1.5,.6,fc));box({x,y:0,z},f.w-.1,.18,.6,fc);box({x,y:1.4,z},f.w-.1,.12,.6,fc);box({x,y:1.36,z:z+.29},f.w-.3,.06,.02,hx('#eaf6ff'),0,1.2);
@@ -4555,7 +4591,29 @@ const G3=(()=>{
  Object.assign(FB,{
   banner:f=>{const x=f.x+.5;box({x,y:.2,z:2.0},.7,1.9,.04,hx('#5a1a6a'));box({x,y:.95,z:2.03},.36,.36,.01,hx('#e0b84a'),0,.4);box({x,y:2.1,z:2.04},.9,.06,.06,hx('#2a1a10'))},
   brazier:f=>{const x=f.x+.5,z=f.y+.5;[0,2.1,4.2].forEach(a=>cyl({x:x+Math.cos(a)*.2,y:0,z:z+Math.sin(a)*.2},.03,.03,.7,4,hx('#2a2a2a')));cyl({x,y:.62,z},.18,.32,.2,10,hx('#3a3a3a'));
-   for(let i=0;i<5;i++)blob({x:x+rr(-.12,.12),y:.85+i*.05,z:z+rr(-.12,.12)},.1-i*.012,.16,.1-i*.012,hx(i<2?'#ff5a1a':'#ffc040'),0,.2,1.4);addL(x,1.1,z,2.4,'#ff8a3a')},
+   for(let i=0;i<5;i++)blob({x:x+rr(-.12,.12),y:.85+i*.05,z:z+rr(-.12,.12)},.1-i*.012,.16,.1-i*.012,hx(i<2?'#ff5a1a':'#ffc040'),0,.2,1.4);addL(x,1.1,z,2.4,'#ff8a3a',1)},
+
+
+  stairsdn:f=>{const x0=f.x,w=f.w,z0=f.y,h=f.h;box({x:x0+w/2,y:-.02,z:z0+h/2},w-.05,.035,h-.05,hx('#0e0a08'));
+   for(let i=0;i<3;i++)box({x:x0+w/2,y:-.01,z:z0+h-.35-i*.45},w-.2,.03,.08,mix(hx('#9a6a38'),[0,0,0],.25+i*.22));
+   [x0+.04,x0+w-.04].forEach(x=>{box({x,y:0,z:z0+.1},.06,1,.06,hx('#5a3a22'));box({x,y:0,z:z0+h-.1},.06,1,.06,hx('#5a3a22'));box({x,y:.95,z:z0+h/2},.05,.05,h,hx('#6a4226'))});
+   box({x:x0+w/2,y:.95,z:z0+.1},w,.05,.05,hx('#6a4226'))},
+  boxes:f=>{for(let i=0;i<f.w;i++){const x=f.x+.5+i,z=f.y+.5,c=hsh(f.x+i,f.y)%3;box({x,y:0,z},.8,.5,.7,hx(['#c89a5a','#a87a42','#8a6a4a'][c]));box({x,y:.5,z},.81,.04,.1,hx('#e8d8a8'));
+   if(c!==2){box({x:x+.05,y:.54,z:z+.05,ry:.3},.6,.38,.5,hx(['#b88a4a','#d8b07a'][c]));}}},
+  dolls:f=>{const x0=f.x,z=f.y+.5;for(let t=0;t<3;t++)box({x:x0+f.w/2,y:t*.28,z:z-t*.12},f.w-.1-t*.25,.28,.6-t*.12,hx('#c8321c'));
+   const D=(x,y,c)=>{cyl({x,y,z:z-.05},.09,.06,.18,8,hx(c));blob({x,y:y+.24,z:z-.05},.06,.065,.06,hx('#fff4ea'),0,0,1);blob({x,y:y+.29,z:z-.07},.065,.05,.06,hx('#1a1a22'),0,0,1)};
+   D(x0+f.w/2-.18,.84,'#2a3a7a');D(x0+f.w/2+.18,.84,'#d9381e');[-.5,-.2,.2,.5].forEach((d,i)=>D(x0+f.w/2+d,.56,['#e8a8c8','#f4f0e0','#f4f0e0','#3a8a5a'][i]));D(x0+f.w/2-.6,.28,'#8a5ab8');D(x0+f.w/2+.6,.28,'#e8a040');
+   addL(x0+f.w/2,1.2,z+.6,.7,'#ffb060',1)},
+  scroll:f=>{const x=f.x+.5;box({x,y:.5,z:2.0},.56,1.36,.03,hx('#6a4a2a'));cyl({x:x-.34,y:1.86,z:2.02},.025,.025,.04,6,hx('#2a1a10'));box({x,y:1.85,z:2.02},.72,.05,.05,hx('#3a2414'));
+   box({x,y:.45,z:2.02},.66,.06,.06,hx('#3a2414'));[-1,1].forEach(s_=>blob({x:x+s_*.36,y:.48,z:2.02},.035,.035,.035,hx('#c9a23c')));box({x,y:1.88,z:2.0},.02,.2,.02,hx('#2a1a10'));SCR.push({id:f.id,x})},
+  kitchen:f=>{const x0=f.x,z=f.y+.5,w=f.w;box({x:x0+w/2,y:0,z},w,.85,.6,hx('#e8dcc4'));box({x:x0+w/2,y:.85,z},w+.05,.05,.65,hx('#8a6a4a'));for(let i=0;i<w;i++)box({x:x0+.5+i,y:.2,z:z+.31},.85,.5,.01,hx('#d4c4a4'));
+   box({x:x0+.6,y:.9,z},.5,.04,.4,hx('#2a2a2a'));[[-.12,-.08],[.12,.08]].forEach(([a,b])=>cyl({x:x0+.6+a,y:.94,z:z+b},.07,.07,.01,10,hx('#ff5a2a'),.8));cyl({x:x0+.6,y:.95,z},.13,.12,.16,12,hx('#8a8a94'));
+   box({x:x0+1.6,y:.86,z},.5,.04,.4,hx('#b8bcc8'));cyl({x:x0+1.6,y:.9,z:z-.22},.015,.015,.25,6,hx('#c8c8d0'));box({x:x0+w-.6,y:.9,z},.35,.03,.25,hx('#d8b07a'));
+   for(let i=0;i<3;i++)cyl({x:x0+w-.75+i*.15,y:.93,z:z+.02},.04,.03,.12,8,hx(['#e8e4d8','#6a8a7a','#c8321c'][i]));
+   box({x:x0+w/2,y:1.55,z:2.15},w-.2,.04,.28,hx('#6a4224'));for(let i=0;i<w*3;i++)cyl({x:x0+.25+i*.32,y:1.59,z:2.15},.06,.05,.1,8,hx(['#fafafa','#3a5ab8','#e8e4d8'][i%3]));
+   for(let i=0;i<4;i++)box({x:x0+.4+i*.35,y:1.2,z:2.08},.03,.25,.03,hx('#8a8a94'));addL(x0+.6,1.2,z+.3,1,'#ff9a5a',1)},
+  stairs:f=>{const x0=f.x,w=f.w,n=8;for(let i=0;i<n;i++){const y=i*.3,z=f.y+f.h-.25-i*(f.h-.2)/n;box({x:x0+w/2,y,z},w-.1,.3,(f.h)/n+.02,hx(i%2?'#a8743e':'#9a6a38'));box({x:x0+w/2,y:y+.28,z:z+.02},w-.1,.04,(f.h)/n,hx('#c08a58'))}
+   [x0+.05,x0+w-.05].forEach(x=>{box({x,y:0,z:f.y+f.h-.3},.06,1,.06,hx('#5a3a22'));box({x,y:1,z:f.y+f.h/2-.2,ry:0},.05,.05,f.h,hx('#5a3a22'))});box({x:x0+w/2,y:2.35,z:f.y+.3},w+.2,.05,.6,hx('#3a2a1a'))},
   crane:f=>{const x=f.x+f.w/2,z=f.y+.5,W2=f.w-.2;box({x,y:0,z},W2,.75,.85,hx('#ff5aa0'));box({x,y:.05,z:z+.43},W2-.2,.5,.02,hx('#ffd0e6'),0,.3);box({x:x-W2/2+.35,y:.38,z:z+.44},.3,.16,.03,hx('#2a2a3a'));cyl({x:x-W2/2+.35,y:.54,z:z+.42},.02,.02,.12,6,hx('#2a2a2a'));blob({x:x-W2/2+.35,y:.68,z:z+.42},.04,.04,.04,hx('#e8402a'),0,0,.6,1);
    box({x:x+.3,y:.4,z:z+.44},.12,.12,.03,hx('#ffd34a'),0,1);
    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>box({x:x+a*(W2/2-.03),y:.75,z:z+b*.4},.06,1.05,.06,hx('#ff4f9a')));box({x,y:1.8,z},W2+.05,.28,.9,hx('#ff4f9a'));box({x,y:1.86,z:z+.46},W2-.3,.16,.02,hx('#fff2a8'),0,1.2);
@@ -4595,7 +4653,7 @@ const G3=(()=>{
    if(id==='gofuku')for(let i=0;i<4;i++){box({x:2+i*2,y:2.2,z:2.15},1.6,.04,.04,hx('#6a4224'))}
    if(id==='kenji'){rug(3,5,4,2.5,'#3a5ab8','#5a7ad8');books(W-2.5,2.25,1.6);box({x:2,y:1.1,z:2.08},1,.7,.02,hx('#ff8a3a'));box({x:2,y:1.1,z:2.09},.7,.4,.01,hx('#2a2a5a'))}}
   if(wa==='tera'){for(let x=2;x<W-1;x+=3)chochin(x+.5,2.1,2.6,'#ffcf7a');steam(5.5,.9,3.2,16,[.85,.85,.9]);
-   [[2.5,6],[8.5,6]].forEach(([x,z])=>{cyl({x,y:0,z},.18,.22,.5,10,hx('#5a3a22'));flame(x,.62,z,1.2);addL(x,.7,z,1.4,'#ffa040')});rug(3,4,5,4,'#6a1a1a','#a8321e')}
+   [[2.5,6],[8.5,6]].forEach(([x,z])=>{cyl({x,y:0,z},.18,.22,.5,10,hx('#5a3a22'));flame(x,.62,z,1.2);addL(x,.7,z,1.4,'#ffa040',1)});rug(3,4,5,4,'#6a1a1a','#a8321e')}
   if(id==='ramen'){for(let x=1.5;x<9;x+=1.6)chochin(x,2.2,3.0);FURN.filter(f=>f.k==='pot').forEach(f=>steam(f.x+.5,1.05,f.y+.5,22));
    for(let i=0;i<5;i++)sm2(1.5+i*1.6,1.0,3.3)}
   if(id==='konbini'){addL(3,2.3,4,.8,'#e8f4ff');addL(8,2.3,6,.8,'#e8f4ff');
@@ -4607,12 +4665,12 @@ const G3=(()=>{
    for(let r=0;r<3;r++)for(let k=0;k<3-r;k++){const z=2.6+k*.2+r*.1;box({x:W-.6,y:.1+r*.17,z},.7,.16,.16,hx('#8a5a32'))}
    FURN.filter(f=>f.k==='irori').forEach(f=>{const x=f.x+f.w/2,z=f.y+f.h/2;for(let i=0;i<3;i++)flame(x+rr(-.12,.12),.18,z+rr(-.12,.12),1.6);steam(x,.75,z,14,[.7,.7,.72])});
    [[1.2,'#c8321c'],[1.8,'#3a5ab8']].forEach(([x,c])=>box({x,y:.9,z:2.08},.1,1.4,.04,hx(c)));andon(W-.6,H-1.5)}
-  if(wa==='castle'){FURN.filter(f=>f.k==='brazier').forEach(f=>steam(f.x+.5,1.2,f.y+.5,14,[.55,.45,.65]));for(let z=3;z<H-1;z+=2)[.6,W-.6].forEach(x=>{cyl({x,y:0,z},.06,.08,1.1,6,hx('#2a1a2a'));flame(x,1.2,z,1.3);addL(x,1.3,z,1,'#c070ff')});rug(3.5,3,4,6,'#3a1a4a','#5a2a6a')}
+  if(wa==='castle'){FURN.filter(f=>f.k==='brazier').forEach(f=>steam(f.x+.5,1.2,f.y+.5,14,[.55,.45,.65]));for(let z=3;z<H-1;z+=2)[.6,W-.6].forEach(x=>{cyl({x,y:0,z},.06,.08,1.1,6,hx('#2a1a2a'));flame(x,1.2,z,1.3);addL(x,1.3,z,1,'#c070ff',1)});rug(3.5,3,4,6,'#3a1a4a','#5a2a6a')}
   if(wa==='cave'){for(let i=0;i<14;i++){const x=rr(1,W-1),z=rr(3,H-1);if(!free(Math.floor(x),Math.floor(z)))continue;const c=hx(AREA.cc||'#9a7aff');cyl({x,y:0,z},.03,.05,.12,5,hx('#e8e0d0'));blob({x,y:.15,z},.08,.05,.08,c,0,.1,1.2)}
    for(let i=0;i<30;i++){const x=rr(.5,W-.5),z=rr(2,4);cyl({x,y:2.6-rr(.2,.7),z},0,.06,rr(.2,.7),5,hx('#5a5468'))}steam(5.5,.1,6,26,[.7,.72,.8])}
   function sm2(x,y,z){cyl({x,y,z},.13,.09,.1,10,hx('#fafafa'));cyl({x,y:y+.1,z},.12,.12,.01,10,hx('#e8a050'));steam(x,y+.12,z,6)}
  }
- function buildRoom(){objM=[];DYN=[];BIRDS=[];KOI=[];B=Buf();const WB=Buf();const wa=AREA.wall||'wa',dark=wa==='tera';
+ function buildRoom(){objM=[];WINS=[];SCR=[];DYN=[];BIRDS=[];KOI=[];B=Buf();const WB=Buf();const wa=AREA.wall||'wa',dark=wa==='tera';
   for(let x=0;x<W;x+=.25)for(let z=2;z<H;z+=.25){const mx=x+.125,mz=z+.125,t=tA(Math.floor(mx),Math.floor(mz));let c;
    if(t==='m'){c=jit(mix(hx('#b4b47e'),hx('#a8aa72'),(Math.floor(mz*4)%2)*.5),.015)}
    else if(t==='z'){c=jit(hx('#6a4026'),.04)}
@@ -4631,9 +4689,10 @@ const G3=(()=>{
   else{for(let x=0;x<=W;x+=2)box({x,y:0,z:2.02},.16,2.6,.06,post);box({x:W/2,y:1.95,z:2.04},W,.14,.06,post);box({x:W/2,y:0,z:2.03},W,.22,.04,mix(post,[0,0,0],.2))}
   if(dark||wa==='castle'){box({x:W/2,y:2.2,z:2.05},W,.12,.05,hx('#e0b84a'))}
   if(!cave_)[[0,5],[6,W]].forEach(([a,b])=>box({x:(a+b)/2,y:0,z:H-.05},b-a,.28,.12,wc));box({x:5.5,y:0,z:H-.05},1,.04,.3,hx('#8a6a4a'));
-  const WD=new Set(['tokonoma','win','poster','menu','banner']);FURN.map(f=>f.y<2&&!WD.has(f.k)?{...f,y:2}:f).forEach(f=>(FB[f.k]||(f=>{if(f.deco)return;box({x:f.x+f.w/2,y:0,z:f.y+f.h/2},f.w-.2,.6,f.h-.2,hx(['#8a5a32','#6a7a8a','#a8321e','#3a6a5a'][hsh(f.x,f.y)%4]))}))(f));
+  const WD=new Set(['tokonoma','win','poster','menu','banner','scroll']);FURN.map(f=>f.y<2&&!WD.has(f.k)?{...f,y:2}:f).forEach(f=>(FB[f.k]||(f=>{if(f.deco)return;box({x:f.x+f.w/2,y:0,z:f.y+f.h/2},f.w-.2,.6,f.h-.2,hx(['#8a5a32','#6a7a8a','#a8321e','#3a6a5a'][hsh(f.x,f.y)%4]))}))(f));
   if(!cave_){addL(W/2,2.3,5.5,2.2,dark||wa==='castle'?'#ffb860':wa==='neon'?'#c08aff':'#ffe2b0');addL(2,1.6,7,1,'#ffd8a0');addL(W-2,1.6,7,1,'#ffd8a0')}else addL(W/2,1.5,6,1.2,hx(AREA.cc||'#9a7aff'))
   dressRoom(wa);
+  if(ph3()==='roomN')for(let i=LIT.length-1;i>=0;i--){if(LIT[i][4]>.95&&LIT[i][5]>.9&&LIT[i][6]>.8)LIT.splice(i,1)}
   scene=upload(B);sceneMain=scene;water=upload(WB);B=null;
   const LD=sunDir(),ctr=[W/2,0,H/2+1],LP=[ctr[0]+LD[0]*30,LD[1]*30,ctr[2]+LD[2]*30],ext=10;Lm=mul(ortho(-ext,ext,-ext,ext,1,80),look(LP,ctr,[0,1,0]));shadowPass()}
  function shadowPass(){if(NOSH)return;gl.bindFramebuffer(gl.FRAMEBUFFER,shadowFB);gl.viewport(0,0,SMS,SMS);gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(sp);
@@ -4663,13 +4722,13 @@ const G3=(()=>{
    [-1,1].forEach(s_=>{sm({x:s_*.2,y:.11,z:.26},.05,.025,.012,hx('#ffa8b8'));box({x:s_*.13,y:.35,z:.29,ry:s_*.12},.09,.012,.01,HD,0)});
    sm({x:0,y:.14,z:.31},.015,.012,.01,SK2);box({x:0,y:.07,z:.3},.06,.014,.01,hx('#a8484a'),0);sm({x:0,y:.06,z:.3},.03,.012,.008,hx('#e87a7a'));
    [-1,1].forEach(s_=>sm({x:s_*.33,y:.18,z:0},.04,.06,.04,SK));
-   if(!L.bald){sm({x:0,y:.32,z:-.06},.37,.34,.34,HA,HL);sm({x:0,y:.44,z:.06},.33,.16,.27,HA,HL);
+   if(!L.bald){const C_=!!L.cap;sm({x:0,y:C_?.28:.32,z:-.06},.37,C_?.3:.34,.34,HA,HL);if(!C_)sm({x:0,y:.44,z:.06},.33,.16,.27,HA,HL);
     for(let k=0;k<6;k++){const x=-.24+k*.096,len=.14+(k%2)*.05;cyl({x,y:.42-len,z:.27-Math.abs(x)*.25},0,.075,len+.04,6,k%2?HA:HD)}
     [-1,1].forEach(s_=>{sm({x:s_*.3,y:.16,z:.08},.07,.2,.09,HA,HL);cyl({x:s_*.31,y:-.06,z:.1},0,.05,.14,6,HA)});
-    cyl({x:.04,y:.56,z:.02},.025,0,.16,5,HA);
+    if(!C_)cyl({x:.04,y:.56,z:.02},.025,0,.16,5,HA);
     if(L.long){sm({x:0,y:.06,z:-.2},.3,.42,.16,HA,HL);[-1,1].forEach(s_=>sm({x:s_*.26,y:-.12,z:-.08},.1,.3,.1,HA,HL))}
     if(L.bun){sm({x:0,y:.62,z:-.12},.15,.14,.15,HA,HL);box({x:0,y:.6,z:-.12,ry:.5},.4,.025,.025,hx('#c8a050'))}
-    if(L.cap){sm({x:0,y:.45,z:-.02},.36,.19,.34,hx(L.cap),mix(hx(L.cap),[1,1,1],.2));box({x:0,y:.42,z:.3},.38,.035,.2,hx(L.cap))}}
+    if(L.cap){const cc=hx(L.cap);sm({x:0,y:.44,z:-.04},.4,.25,.39,cc,mix(cc,[1,1,1],.2));cyl({x:0,y:.4,z:-.04},.39,.4,.06,20,mix(cc,[0,0,0],.15));box({x:0,y:.42,z:.36},.42,.03,.24,mix(cc,[0,0,0],.1));sm({x:0,y:.69,z:-.04},.04,.03,.04,mix(cc,[1,1,1],.4))}}
    else sm({x:0,y:.26,z:-.02},.35,.33,.33,SK,mix(SK,[1,1,1],.25));
    if(L.acc==='catears')[-1,1].forEach(s_=>cyl({x:s_*.2,y:.5,z:0},.09,0,.18,4,HA));
    if(L.acc==='sakura')[0,1,2].forEach(k=>sm({x:.24+k*.04,y:.46-k*.03,z:.12},.04,.04,.02,hx('#ffb0c8')));
@@ -4699,6 +4758,7 @@ const G3=(()=>{
  const ortho=(l,r,b,t,n,f)=>[2/(r-l),0,0,0,0,2/(t-b),0,0,0,0,-2/(f-n),0,-(r+l)/(r-l),-(t+b)/(t-b),-(f+n)/(f-n),1];
  const look=(e,c,u)=>{const z=nr(sub(e,c)),x=nr(cr(u,z)),y=cr(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]),-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]),-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]),1]};
  const modelM=(x,y,z,ry,s=1)=>{const c=Math.cos(ry)*s,n=Math.sin(ry)*s;return[c,0,-n,0,0,s,0,0,n,0,c,0,x,y,z,1]};
+ function topOf(b){let y=-9,k=0;for(let i=1;i<b.p.length;i+=3)if(b.p[i]>y){y=b.p[i];k=i}return[b.p[k-1],y,b.p[k+1]]}
  function upload(b){const v=gl.createVertexArray();gl.bindVertexArray(v);[[b.p,3],[b.n,3],[b.c,4],[b.w,1]].forEach(([a,k],i)=>{const bu=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bu);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,k,gl.FLOAT,false,0,0)});gl.bindVertexArray(null);return{v,n:b.p.length/3}}
  const VS=`#version 300 es
  layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in vec4 c;layout(location=3) in float w;
@@ -4752,10 +4812,11 @@ const G3=(()=>{
   shadow:{sun:[.42,.28,.6],sky:[.2,.12,.3],gnd:[.08,.05,.12],fog:[.16,.08,.24],clear:[.1,.05,.16],n:1,l:1},
   cave:{sun:[.18,.18,.28],sky:[.16,.15,.24],gnd:[.08,.07,.1],fog:[.04,.04,.07],clear:[.03,.03,.05],n:1,l:1.3},
   dark:{sun:[.3,.24,.3],sky:[.28,.2,.28],gnd:[.12,.08,.1],fog:[.06,.04,.06],clear:[.05,.03,.05],n:1,l:1.2},
+  roomN:{sun:[.05,.06,.1],sky:[.06,.06,.1],gnd:[.04,.04,.06],fog:[.03,.03,.05],clear:[.02,.02,.03],n:1,l:1.6},
   room:{sun:[.62,.56,.48],sky:[.55,.5,.45],gnd:[.32,.27,.22],fog:[.1,.08,.06],clear:[.08,.06,.05],n:.5,l:1}};
  PH.evening.l=.45;PH.morning.l=.1;PH.day.l=0;
- function ph3(){return!AREA?'day':AREA.inside?(AREA.wall==='cave'?'cave':AREA.wall==='castle'||AREA.wall==='neon'?'dark':'room'):AREA.night===2?'shadow':AREA.night?'night':dayPhase()}
- function sunDir(){const ph=ph3();return nr(ph==='room'||ph==='cave'||ph==='dark'?[-.35,1,.7]:ph==='night'||ph==='shadow'?[.45,1,.35]:ph==='evening'?[-.9,.55,.3]:ph==='morning'?[.9,.6,.35]:[-.5,1,.45])}
+ function ph3(){return!AREA?'day':AREA.inside?(AREA.wall==='cave'?'cave':AREA.wall==='castle'||AREA.wall==='neon'?'dark':dayPhase()==='night'?'roomN':'room'):AREA.night===2?'shadow':AREA.night?'night':dayPhase()}
+ function sunDir(){const ph=ph3();return nr(ph==='room'||ph==='roomN'||ph==='cave'||ph==='dark'?[-.35,1,.7]:ph==='night'||ph==='shadow'?[.45,1,.35]:ph==='evening'?[-.9,.55,.3]:ph==='morning'?[.9,.6,.35]:[-.5,1,.45])}
  const ALL=()=>!!window.G3ALL;let FLASH=0,battleArea='dorf';const WAREA=()=>MODE3==='battle'?battleArea:MODE3==='title'?'dorf':(AREA&&(AREAS[AREA.id]?AREA.id:(RET[AREA.id]||['dorf'])[0]))||'dorf';let MODE3='walk';
  const FOGN=()=>WAREA()==='fuji'&&MODE3!=='title'&&!(MODE3==='walk'&&AREA&&AREA.inside)?1:0;
  function active(){if(!(S.g3d!==false)||!AREA||GOD)return false;return init()}
@@ -4787,12 +4848,14 @@ const G3=(()=>{
   [-1,1].forEach(s_=>blob({x:s_*.04,y:.02,z:.15},.012,.012,.008,hx('#111'),0,0,0,1));const parts=[{k:'fin',piv:[0,0,-.18],m:part(()=>blob({x:0,y:0,z:-.08},.01,.06,.08,a,[1,1,1],0,0,1))}];const m=upload(B);B=null;m.parts=parts;return m}
  const BCOL={dorf:[['#8a6a4a','#c8a880','#e8a040'],['#9a9aa8','#c8c8d4','#e8a040']],kyoto:[['#8a6a4a','#c8a880','#e8a040'],['#3a3a48','#6a6a7a','#e8a040']],tokio:[['#2a2a34','#4a4a5a','#555555'],['#9a9aa8','#c8c8d4','#e8a040']],fuji:[['#5a5a6a','#e8e8f0','#e8a040']],shiro:[['#1a1a22','#3a3048','#555555']]};
  function spawnLife(){BIRDS=[];KOI=[];const id=AREA.id,cols=BCOL[id]||BCOL.dorf,ok=(x,y)=>'.=,f'.includes(tA(x,y))&&!OBJ.some(o=>x>=o.x&&x<o.x+o.w&&y>=o.y&&y<o.y+o.h)&&!NPC.some(n=>n.x===x&&n.y===y);
-  for(let f=0;f<(id==='shiro'?1:2);f++)for(let i=0;i<5;i++)BIRDS.push({fly:1,c:cols[f%cols.length],cx:W/2+rr(-4,4),cz:H/2+rr(-3,3),r:rr(5,8),h:rr(3.8,5.2)+f*.6,sp:(f?-1:1)*rr(.22,.3),ph:i*.22+f*2,off:[rr(-.6,.6),rr(-.3,.3)]});
-  const gc=id==='tokio'?3:id==='shiro'?2:5;for(let i=0;i<gc;i++){let x,y,k=0;do{x=Math.floor(rr(1,W-1));y=Math.floor(rr(1,H-1))}while(!ok(x,y)&&k++<60);if(k<60)BIRDS.push({fly:0,c:cols[0],x:x+rr(.2,.8),z:y+rr(.2,.8),ry:rr(0,6.28),hop:0,nx:0,st:'idle',ok})}
+  const NT=ph3()==='night';LNT=NT;if(!NT)for(let f=0;f<(id==='shiro'?1:2);f++)for(let i=0;i<4;i++)BIRDS.push({fly:1,c:cols[f%cols.length],cx:W/2+rr(-4,4),cz:H/2+rr(-3,3),r:rr(5,8),h:rr(3.8,5.2)+f*.6,sp:(f?-1:1)*rr(.22,.3),ph:i*.22+f*2,off:[rr(-.6,.6),rr(-.3,.3)]});
+  const gc=id==='tokio'?2:id==='shiro'?2:4;if(NT){const P=objM.filter(m=>m.tp&&m.tp[1]>1.2).sort((a,b)=>hsh(Math.round(a.tp[0]*7),Math.round(a.tp[2]*3))-hsh(Math.round(b.tp[0]*7),Math.round(b.tp[2]*3)));let n=0;for(const m of P){if(n>=gc+2)break;const k=m.o&&!m.o.tree?2:1;for(let j=0;j<k&&n<gc+2;j++,n++)BIRDS.push({sleep:1,c:cols[n%cols.length],x:m.tp[0]+(j-(k-1)/2)*.32,y:m.tp[1]-(m.o&&m.o.tree?.12:.02),z:m.tp[2],ry:rr(-.6,.6)+(j?3.14:0)})}}
+  else for(let i=0;i<gc;i++){let x,y,k=0;do{x=Math.floor(rr(1,W-1));y=Math.floor(rr(1,H-1))}while(!ok(x,y)&&k++<60);if(k<60)BIRDS.push({fly:0,c:cols[0],x:x+rr(.2,.8),z:y+rr(.2,.8),ry:rr(0,6.28),hop:0,nx:0,st:'idle',ok})}
   const wt=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(tA(x,y)==='~')wt.push([x,y]);const kc=Math.min(9,Math.floor(wt.length/3));
   for(let i=0;i<kc;i++){const t=wt[Math.floor(R()*wt.length)];KOI.push({x:t[0]+.5,z:t[1]+.5,tx:t[0]+.5,tz:t[1]+.5,fx:t[0]+.5,fz:t[1]+.5,t0:0,d:2000,ry:0,c:[['#ff6a2a','#ffffff'],['#e83a2a','#1a1a1a'],['#ffd34a','#ff8a2a'],['#ffffff','#e8402a']][i%4]})}}
- function drawLife(U,tm,tx,tz){const t=tm/1000;
+ function drawLife(U,tm,tx,tz){const t=tm/1000;if(!AREA.inside&&(ph3()==='night')!==LNT)spawnLife();
   BIRDS.forEach((b,i)=>{const m=getModel('bird:'+b.c.join(),()=>birdModel(b.c));let x,y,z,ry,flap=0,walk=0;
+   if(b.sleep){const br=1+Math.sin(t*1.6+i)*.04;const M=mul(modelM(b.x,b.y,b.z,b.ry,1.9),[1.12,0,0,0,0,.9*br,0,0,0,0,1.05,0,0,0,0,1]);gl.uniform1f(U('toon'),1);gl.uniformMatrix4fv(U('Mo'),false,mul(M,RX(.25)));gl.bindVertexArray(m.v);gl.drawArrays(gl.TRIANGLES,0,m.n);m.parts.forEach(p=>{gl.uniformMatrix4fv(U('Mo'),false,mul(M,T4(...p.piv)));gl.bindVertexArray(p.m.v);gl.drawArrays(gl.TRIANGLES,0,p.m.n)});return}
    if(b.fly){const a=t*b.sp+b.ph;x=b.cx+Math.cos(a)*b.r+b.off[0];z=b.cz+Math.sin(a)*b.r*.7+b.off[1];y=b.h+Math.sin(t*1.3+i)*.2;ry=Math.atan2(-Math.sin(a)*b.sp,Math.cos(a)*.7*b.sp);flap=Math.sin(t*14+i)}
    else{const d=Math.hypot(b.x-tx,b.z-tz);
     if(b.st!=='flee'&&d<1.8){b.st='flee';b.ft=tm;b.vx=(b.x-tx)/(d||1);b.vz=(b.z-tz)/(d||1);b.ry=Math.atan2(b.vx,b.vz)}
@@ -4817,6 +4880,12 @@ const G3=(()=>{
    else if(d.k==='knob'){const m=getModel('knob',()=>{B=Buf();cyl({x:0,y:-.09,z:0},.09,.09,.03,12,hx('#fafafa'));box({x:0,y:-.09,z:.03},.03,.16,.03,hx('#2a2a2a'));const r=upload(B);B=null;return r});
     const rot=Math.max(0,Math.sin(t*.6+d.s))*t*3;gl.uniformMatrix4fv(U('Mo'),false,mul(T4(d.x,d.y,d.z),mul(RX(Math.PI/2),RY(rot))));gl.bindVertexArray(m.v);gl.drawArrays(gl.TRIANGLES,0,m.n)}});
  }
+
+ function drawBeams(U,tm){if(!AREA.inside||ph3()!=='room'||!WINS.length)return;const m=getModel('beam',()=>{B=Buf();const q=(a,b,c,d,al)=>{quad(a,b,c,d,[1,.95,.8],[0,1,0],1)};
+   q([-.5,1.3,0],[.5,1.3,0],[.65,0,2.2],[-.35,0,2.2]);q([-.35,0,2.2],[.65,0,2.2],[.65,0,3.1],[-.35,0,3.1]);const r=upload(B);B=null;return r});
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gl.depthMask(false);gl.uniform1f(U('night'),1);gl.uniform1f(U('blob'),-1);gl.uniform3fv(U('tint'),[1,.93,.75]);
+  WINS.forEach((w,i)=>{gl.uniform1f(U('alpha'),.13+.03*Math.sin(tm/900+i));gl.uniformMatrix4fv(U('Mo'),false,[w.w,0,0,0,0,1,0,0,0,0,1,0,w.x,.02,2.05,1]);gl.bindVertexArray(m.v);gl.drawArrays(gl.TRIANGLES,0,m.n)});
+  gl.uniform1f(U('blob'),0);gl.uniform1f(U('alpha'),1);gl.depthMask(true);gl.disable(gl.BLEND)}
  function drawEnt(U,e,tm){if(e.m.toon&&!e.noOut){gl.uniform1f(U('outl'),.022*(e.sc||1));gl.uniform1f(U('toon'),0);e.noOut=1;drawEnt(U,e,tm);e.noOut=0;gl.uniform1f(U('outl'),0)}gl.uniform1f(U('toon'),e.m.toon?1:0);const t=tm/1000+(e.seed||0),W_=e.walk?1:0,ph=Math.sin(t*Math.PI*2*(e.pet?3.2:2.2)),idle=Math.sin(t*2.1);
   if(e.act==='eat'&&!e.noOut)e.y=.18;const hop=e.hop?Math.abs(Math.sin(t*7))*.35:0,look_=e.pet&&!W_&&!e.hop?Math.sin(t*.9+1)*.5*Math.max(0,Math.sin(t*.31)):0,bob=(W_?Math.abs(ph)*(e.pet?.07:.05):idle*.01)+hop,M=mul(modelM(e.x,e.y+bob,e.z,e.ry+look_,e.sc),W_?RX(e.pet?0:.07):I4);
   gl.uniformMatrix4fv(U('Mo'),false,M);gl.bindVertexArray(e.m.v);gl.drawArrays(gl.TRIANGLES,0,e.m.n);
@@ -4830,7 +4899,7 @@ const G3=(()=>{
    else if(k==='eyes'){if(e.noOut)return;const hr=W_?0:Math.sin(t*.7+(e.seed||0))*.12,bl=((t+(e.seed||0)*3)%3.7)<.12?.12:1;gl.uniformMatrix4fv(U('Mo'),false,mul(M,mul(T4(0,.8,0),mul(RY(hr),mul(T4(0,.18,.3),[1,0,0,0,0,bl,0,0,0,0,1,0,0,0,0,1])))));gl.bindVertexArray(p.m.v);gl.drawArrays(gl.TRIANGLES,0,p.m.n);return}
    gl.uniformMatrix4fv(U('Mo'),false,mul(M,mul(T4(...p.piv),R)));gl.bindVertexArray(p.m.v);gl.drawArrays(gl.TRIANGLES,0,p.m.n)});gl.uniform1f(U('toon'),0)}
  function setLights(U,tx,tz){const L=LIT.map(l=>[(l[0]-tx)**2+(l[2]-tz)**2,l]).sort((a,b)=>a[0]-b[0]).slice(0,16).map(a=>a[1]);const P=new Float32Array(64),C=new Float32Array(48);
-  L.forEach((l,i)=>{P.set([l[0],l[1],l[2],l[3]],i*4);C.set([l[4],l[5],l[6]],i*3)});gl.uniform4fv(U('lp'),P);gl.uniform3fv(U('lc'),C);gl.uniform1i(U('ln'),L.length)}
+  const T_=performance.now()/1000;L.forEach((l,i)=>{const fl=l[7]?(.78+.14*Math.sin(T_*13+i*3.1)+.08*Math.sin(T_*29+i)):1;P.set([l[0],l[1],l[2],l[3]*fl],i*4);C.set([l[4],l[5],l[6]],i*3)});gl.uniform4fv(U('lp'),P);gl.uniform3fv(U('lc'),C);gl.uniform1i(U('ln'),L.length)}
  function draw(...a){try{draw0(...a)}catch(e){fail(e)}}
  function draw0(tm,rx,ry,prx,pry,pdir,wob){
   if(built!==AREA.id+':'+ph3()){build();built=AREA.id+':'+ph3()}
@@ -4856,17 +4925,65 @@ const G3=(()=>{
   gl.uniform1f(U('blob'),1);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.bindVertexArray(disc.v);
   ents.forEach(e=>{gl.uniformMatrix4fv(U('Mo'),false,modelM(e.x,e.y+.01,e.z,0,e.sc/1.3));gl.drawArrays(gl.TRIANGLES,0,disc.n)});
   gl.depthMask(true);gl.disable(gl.BLEND);gl.uniform1f(U('blob'),0);
-  ents.forEach(e=>drawEnt(U,e,tm));drawFX(U,tm);drawLife(U,tm,tx,tz);
+  ents.forEach(e=>drawEnt(U,e,tm));drawFX(U,tm);drawLife(U,tm,tx,tz);drawBeams(U,tm);
   // Ausgänge und Gullideckel
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gl.depthMask(false);gl.bindVertexArray(glow.v);gl.uniform1f(U('night'),1);
   const pulse=.55+Math.sin(tm/250)*.25;
   EXITS.forEach(e=>{if(e.door)return;gl.uniformMatrix4fv(U('Mo'),false,modelM(e.x+.5,gh(e.x+.5,e.y+.5),e.y+.5,0,pulse));gl.drawArrays(gl.TRIANGLES,0,glow.n)});
   if(!IN)MHS().forEach((c,i)=>{const d=Math.abs(c.x-px)+Math.abs(c.y-py);if(mhHas(c.id)||d>4)return;const k=((tm+i*977)%2600)/2600;if(k>.2)return;gl.uniformMatrix4fv(U('Mo'),false,modelM(c.x+.5,gh(c.x+.5,c.y+.5)+.05,c.y+.5,tm/400,.5*Math.sin(k/.2*Math.PI)));gl.drawArrays(gl.TRIANGLES,0,glow.n)});
   gl.depthMask(true);gl.uniform1f(U('night'),ph.n);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-  if(!IN)MHS().forEach(c=>{if(!mhHas(c.id))return;gl.uniformMatrix4fv(U('Mo'),false,modelM(c.x+.5,gh(c.x+.5,c.y+.5)+.0,c.y+.5,0,1.2));gl.bindVertexArray(getModel('mh:'+c.base,()=>{B=Buf();cyl({x:0,y:0,z:0},.32,.32,.03,16,hx('#5a5e68'));cyl({x:0,y:.03,z:0},.25,.25,.01,16,hx(c.base||'#8a90a0'));const m=upload(B);B=null;return m}).v);gl.drawArrays(gl.TRIANGLES,0,getModel('mh:'+c.base).n)});
+  if(!IN)drawMH(U,VP,cam,ph,tm);else drawScr(U,VP,cam,ph,tm);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.uniform1f(U('night'),ph.n);
   gl.uniformMatrix4fv(U('Mo'),false,I4);gl.uniform1f(U('wat'),1);gl.bindVertexArray(water.v);gl.drawArrays(gl.TRIANGLES,0,water.n);gl.uniform1f(U('wat'),0);
   gl.uniform1f(U('alpha'),.28);gl.depthMask(false);objM.forEach(m=>{if(occ(m)){gl.bindVertexArray(m.v);gl.drawArrays(gl.TRIANGLES,0,m.n)}});gl.depthMask(true);gl.uniform1f(U('alpha'),1);gl.disable(gl.BLEND);
  }
+
+ /* ---------- Gullideckel mit Motiv ---------- */
+ let tpr=null,tdisc=null,trim=null;const MHTX={};
+ function mhTex(c){if(MHTX[c.id])return MHTX[c.id].ok?MHTX[c.id].t:null;const o=MHTX[c.id]={ok:0,t:gl.createTexture()};
+  try{let svg=APP.mhSVG(c);if(!/xmlns=/.test(svg))svg=svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');const im=new Image();
+   im.onload=()=>{const cv2=document.createElement('canvas');cv2.width=cv2.height=256;const x=cv2.getContext('2d');x.drawImage(im,0,0,256,256);gl.bindTexture(gl.TEXTURE_2D,o.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv2);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);o.ok=1};
+   im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}catch(e){}return null}
+ function mhInit(){if(tpr)return;tpr=prog(`#version 300 es
+ layout(location=0) in vec3 p;layout(location=1) in vec2 uv;uniform mat4 VP,Mo;out vec2 vu;out vec3 vw;void main(){vu=uv;vec4 q=Mo*vec4(p,1.);vw=q.xyz;gl_Position=VP*q;}`,`#version 300 es
+ precision highp float;in vec2 vu;in vec3 vw;uniform sampler2D tx;uniform vec3 sun,amb,cam,ld;uniform int sty;uniform float tm;out vec4 o;
+ void main(){vec3 c=texture(tx,vu).rgb;vec2 e=vec2(1./256.,0.);float l=dot(c,vec3(.33)),lx=dot(texture(tx,vu+e.xy).rgb,vec3(.33))-l,ly=dot(texture(tx,vu+e.yx).rgb,vec3(.33))-l;
+  vec3 N=normalize(vec3(-lx*6.,1.,-ly*6.));float d=max(dot(N,ld),0.);vec3 V=normalize(cam-vw),H=normalize(V+ld);float sp=pow(max(dot(N,H),0.),40.);
+  if(sty==4){o=vec4(c*max(amb*.95+sun*.55,vec3(.24)),1.);return;}
+  if(sty==2){float ed=clamp(length(vec2(lx,ly))*14.,0.,1.);vec3 iron=vec3(.36,.36,.4)*(.35+1.1*l)*(1.-.55*ed);c=iron;sp*=.9;}
+  vec3 col=c*(amb*.75+sun*(.45+.55*d))+sun*sp*(sty==2?.5:.35);
+  if(sty==3){float g=pow(max(sin(vu.x*9.+vu.y*7.-tm*2.),0.),20.);col+=vec3(1.,.9,.6)*g*.35;}
+  o=vec4(col,1.);}`);
+  B=Buf();const n=40;for(let i=0;i<n;i++){const a=i/n*6.283,b=(i+1)/n*6.283;B.p.push(0,0,0,Math.cos(b)*.5,0,Math.sin(b)*.5,Math.cos(a)*.5,0,Math.sin(a)*.5);B.n.push(.5,.5,.5+Math.sin(b)*.5*0+0,.5+Math.cos(b)*.5,.5+Math.sin(b)*.5,0,.5+Math.cos(a)*.5,.5+Math.sin(a)*.5,0)}
+  const v=gl.createVertexArray();gl.bindVertexArray(v);const pb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(B.p),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);
+  const uvs=[];for(let i=0;i<n;i++){const a=i/n*6.283,b=(i+1)/n*6.283;uvs.push(.5,.5,.5+Math.cos(b)*.5,.5+Math.sin(b)*.5,.5+Math.cos(a)*.5,.5+Math.sin(a)*.5)}
+  const ub=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,ub);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(uvs),gl.STATIC_DRAW);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,0,0);gl.bindVertexArray(null);tdisc={v,n:n*3};B=null}
+ function rimModel(sty){B=Buf();const iron=hx('#4a4c54'),br=hx('#c9a23c'),c=sty===3?br:iron;cyl({x:0,y:-.02,z:0},.37,.37,.05,32,mix(c,[0,0,0],.2));cyl({x:0,y:.03,z:0},.37,.34,.02,32,c);
+  for(let i=0;i<20;i++){const a=i/20*6.283;box({x:Math.cos(a)*.355,y:.035,z:Math.sin(a)*.355,ry:-a},.03,.012,.012,mix(c,[1,1,1],.2))}
+  const m=upload(B);B=null;return m}
+
+ let qv=null;const SCT={};
+ function scrTex(id){const done=!!(S.scr&&S.scr[id]),k=id+(done?1:0);if(SCT[k])return SCT[k];const c2=document.createElement('canvas');c2.width=128;c2.height=256;const x=c2.getContext('2d');
+  const g=x.createLinearGradient(0,0,128,0);g.addColorStop(0,'#e8dcc0');g.addColorStop(.5,'#fbf4e2');g.addColorStop(1,'#e8dcc0');x.fillStyle=g;x.fillRect(0,0,128,256);
+  x.strokeStyle='#c9a23c';x.lineWidth=3;x.strokeRect(8,8,112,240);x.textAlign='center';x.textBaseline='middle';
+  const sc=(typeof SCROLLS!=='undefined'&&SCROLLS[id])||null;
+  if(done&&sc){const T=sc.t,n=T.length,fs=Math.min(64,200/n);let y=24+fs/2;x.fillStyle='#141018';T.forEach(t=>{x.font=`700 ${Math.min(fs,fs*1.6/t.length)}px "Zen Kaku Gothic New","Zen Maru Gothic",serif`;x.fillText(t,64,y);y+=fs});
+   x.fillStyle='#c8321c';x.fillRect(84,206,26,26);x.fillStyle='#fff';x.font='700 18px serif';x.fillText('字',97,220)}
+  else{x.fillStyle='rgba(60,50,40,.22)';x.font='700 70px serif';x.fillText('？',64,128)}
+  const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c2);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);SCT[k]=t;return t}
+ function drawScr(U,VP,cam,ph,tm){if(!SCR.length)return;mhInit();if(!qv){qv=gl.createVertexArray();gl.bindVertexArray(qv);const pb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,pb);
+   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-.5,0,0,.5,0,0,.5,1,0,-.5,0,0,.5,1,0,-.5,1,0]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);
+   const ub=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,ub);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,1,1,1,1,0,0,1,1,0,0,0]),gl.STATIC_DRAW);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,0,0);gl.bindVertexArray(null)}
+  gl.useProgram(tpr);const u=n=>gl.getUniformLocation(tpr,n);gl.uniformMatrix4fv(u('VP'),false,VP);gl.uniform3fv(u('sun'),ph.sun);gl.uniform3fv(u('amb'),ph.sky);gl.uniform3fv(u('cam'),cam);gl.uniform3fv(u('ld'),sunDir());gl.uniform1i(u('sty'),4);gl.uniform1f(u('tm'),tm/1000);
+  gl.activeTexture(gl.TEXTURE3);gl.uniform1i(u('tx'),3);
+  SCR.forEach(s_=>{gl.bindTexture(gl.TEXTURE_2D,scrTex(s_.id));gl.uniformMatrix4fv(u('Mo'),false,[.46,0,0,0,0,1.28,0,0,0,0,1,0,s_.x,.53,2.04,1]);gl.bindVertexArray(qv);gl.drawArrays(gl.TRIANGLES,0,6)});
+  gl.activeTexture(gl.TEXTURE0);gl.useProgram(pr)}
+ function drawMH(U,VP,cam,ph,tm){const sty={paint:1,relief:2,brass:3}[window.G3MH||S.g3mh||'paint']||1;mhInit();
+  MHS().forEach(c=>{if(!mhHas(c.id)&&!window.G3MHALL)return;const x=c.x+.5,z=c.y+.5,y=gh(x,z)+.003,rm=getModel('rim'+sty,()=>rimModel(sty));
+   gl.useProgram(pr);gl.uniformMatrix4fv(U('Mo'),false,modelM(x,y,z,0,1));gl.bindVertexArray(rm.v);gl.drawArrays(gl.TRIANGLES,0,rm.n);
+   const t=mhTex(c);if(!t)return;gl.useProgram(tpr);const u=n=>gl.getUniformLocation(tpr,n);gl.uniformMatrix4fv(u('VP'),false,VP);gl.uniformMatrix4fv(u('Mo'),false,modelM(x,y+.052,z,0,.68));
+   gl.uniform3fv(u('sun'),ph.sun);gl.uniform3fv(u('amb'),ph.sky);gl.uniform3fv(u('cam'),cam);gl.uniform3fv(u('ld'),sunDir());gl.uniform1i(u('sty'),sty);gl.uniform1f(u('tm'),tm/1000);
+   gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(u('tx'),3);gl.activeTexture(gl.TEXTURE0);gl.bindVertexArray(tdisc.v);gl.drawArrays(gl.TRIANGLES,0,tdisc.n)});
+  gl.useProgram(pr)}
  /* ---------- Kampf in 3D ---------- */
  let bScene=null,bWater=null,bLm=null,bKey=null,bLIT=[],tScene=null,tWater=null,tLm=null,tLIT=[];
  function foeModel(k,shade){B=Buf();sd=5;foeParts(k);if(shade){for(let i=0;i<B.c.length;i+=4){const c=mix([B.c[i],B.c[i+1],B.c[i+2]],[.42,.25,.62],.55);B.c[i]=c[0];B.c[i+1]=c[1];B.c[i+2]=c[2]}}const m=upload(B);B=null;m.toon=1;return m}
@@ -5014,6 +5131,54 @@ function openMini(k,t){mode='cut';const el=$('#gmini');el.hidden=false;$('#gmt')
    $('#gmf').innerHTML=`<div class="gm-glass">${pr.map(p=>`<span class="gm-p" style="left:${p.x}px">${p.e}</span>`).join('')}<div class="gm-claw" id="gmc"><i></i><b></b><b></b></div></div>`;
    MGS={k,pr,x:10,v:2.2,drop:0};MGS.t=setInterval(()=>{if(MGS.drop)return;MGS.x+=MGS.v;if(MGS.x<6||MGS.x>270)MGS.v*=-1;$('#gmc').style.left=MGS.x+'px'},16)}
   else{$('#gmf').innerHTML=`<div class="gm-gacha"><div class="gm-dome">${Array.from({length:14},(_,i)=>`<span style="left:${10+(i*37)%120}px;top:${18+(i*23)%60}px;background:${['#ff6a8a','#ffd34a','#4ab0ff','#8aff9a','#c88af0'][i%5]}"></span>`).join('')}</div><div class="gm-base"><i id="gmk"></i></div><div class="gm-cap" id="gmcap"></div></div>`;MGS={k}}}
+
+/* ---------- Schriftrollen ---------- */
+const SCROLLS={
+ oma:{t:['あ','り','が','と','う'],ro:'arigatō',de:'Danke',info:'Omas Lieblingswort. Sie sagt: „Wer danke sagt, dem öffnen sich alle Türen.“'},
+ oma2:{t:['ゆ','め'],ro:'yume',de:'Traum',info:'Auf der Rückseite steht in Omas Handschrift: „Mein Traum war es, einmal den Fuji zu besteigen.“'},
+ kenji:{t:['と','も','だ','ち'],ro:'tomodachi',de:'Freund',info:'Kenji hat das selbst geschrieben. Darunter ein Bild von ihm, Mai und dir.'},
+ tera:{t:['こ','こ','ろ'],ro:'kokoro',de:'Herz, Geist',info:'Die Mönche sagen: Ein ruhiges こころ ist wie ein stiller Teich.'},
+ chaya:{t:['お','ちゃ'],ro:'ocha',de:'Tee',info:'In Japan sagt man お茶 mit dem höflichen お davor.'},
+ chaya2:{t:['お','ん','せ','ん'],ro:'onsen',de:'heiße Quelle',info:'Im 温泉 badet man ohne Badekleidung. Vorher wäscht man sich gründlich.'},
+ gofuku:{t:['き','も','の'],ro:'kimono',de:'Kimono',info:'着物 heißt wörtlich „Ding zum Anziehen“.'},
+ ramen:{t:['ラ','ー','メ','ン'],ro:'rāmen',de:'Ramen',info:'Der Strich ー macht den Vokal davor lang: ra-a-men.'},
+ arcade:{t:['ゲ','ー','ム'],ro:'gēmu',de:'Spiel',info:'Viele Wörter in Katakana kommen aus dem Englischen: game → ゲーム.'},
+ konbini:{t:['コ','ン','ビ','ニ'],ro:'konbini',de:'Supermarkt an der Ecke',info:'Es gibt über 50.000 Konbini in Japan, viele haben rund um die Uhr geöffnet.'},
+ depa:{t:['デ','パ','ー','ト'],ro:'depāto',de:'Kaufhaus',info:'Kurz für „department store“. Im Keller gibt es oft eine riesige Lebensmittelabteilung.'},
+ depa2:{t:['お','も','ちゃ'],ro:'omocha',de:'Spielzeug',info:'おもちゃ ist eines der ersten Wörter, die japanische Kinder lernen.'},
+ depa3:{t:['ご','は','ん'],ro:'gohan',de:'Reis, Mahlzeit',info:'ごはん heißt Reis, aber auch einfach „Essen“. あさごはん ist das Frühstück.'},
+ hutte:{t:['山'],ro:'yama',de:'Berg',info:'Das Kanji 山 sieht aus wie drei Berggipfel. Fuji-san heißt auf Japanisch 富士山.'}};
+const scrMiss=sc=>sc.t.filter(t=>{const its=ITEMS.filter(i=>i.jp===t&&!/wort|satz|gap/.test(i.cat));return its.length&&!its.some(i=>S.found[i.id])});
+function scrollTalk(f){const sc=SCROLLS[f.id];if(!sc)return;S.scr=S.scr||{};const nm='Schriftrolle',w=sc.t.join('');
+  if(S.scr[f.id])return say(nm,[[w,w+' ('+sc.ro+') heißt „'+sc.de+'“.'],['',sc.info],['','Schriftrollen: '+Object.keys(S.scr).length+'/'+Object.keys(SCROLLS).length]]);
+  if(!S.flags.god)return say(nm,[['？？？','Die Schriftrolle ist leer. Mojikui hat die Zeichen gefressen!']]);
+  const m=scrMiss(sc);
+  if(m.length)return say(nm,[['','Eine leere Schriftrolle. Hier fehlt ein Wort aus '+sc.t.length+' Zeichen.'],['','Dir fehlen noch: '+m.join(' ')+'. Befreie sie im hohen Gras, dann kannst du das Wort schreiben!']]);
+  say(nm,[['','Eine leere Schriftrolle. Du hast alle Zeichen gesammelt, um das Wort zu schreiben!'],['','Schreib '+sc.t.length+' Zeichen mit dem Finger nach.']],()=>wrOpen(f.id))}
+let WR=null;
+function wrOpen(id){mode='cut';WR={id,sc:SCROLLS[id],i:0,st:[],cur:null,tpl:true};$('#gwr').hidden=false;wrShow()}
+function wrShow(){const w=WR,sc=w.sc;$('#gwt').textContent=sc.ro+' · '+sc.de;$('#gww').innerHTML=sc.t.map((t,i)=>`<span class="${i<w.i?'ok':i===w.i?'on':''}">${t}</span>`).join('');
+  $('#gwm').textContent='Zeichen '+(w.i+1)+' von '+sc.t.length+': „'+sc.t[w.i]+'“ nachschreiben.';$('#gwtpl').setAttribute('aria-pressed',String(w.tpl));w.st=[];wrDraw()}
+function wrGlyph(x,S_,col){const t=WR.sc.t[WR.i];x.fillStyle=col;x.font=`500 ${Math.round(S_*.74/Math.max(1,t.length*.75))}px "Zen Kaku Gothic New","Zen Maru Gothic",sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(t,S_/2,S_*.53)}
+function wrInk(x,S_,col){x.strokeStyle=col;x.lineWidth=S_*.055;x.lineCap='round';x.lineJoin='round';for(const st of WR.st){x.beginPath();st.forEach(([a,b],i)=>i?x.lineTo(a*S_,b*S_):x.moveTo(a*S_,b*S_));if(st.length===1)x.lineTo(st[0][0]*S_+.5,st[0][1]*S_);x.stroke()}}
+function wrDraw(){const c=$('#gwc'),x=c.getContext('2d'),S_=c.width;x.clearRect(0,0,S_,S_);x.strokeStyle='rgba(200,50,30,.18)';x.lineWidth=2;x.setLineDash([6,6]);x.beginPath();x.moveTo(S_/2,0);x.lineTo(S_/2,S_);x.moveTo(0,S_/2);x.lineTo(S_,S_/2);x.stroke();x.setLineDash([]);
+  if(WR.tpl)wrGlyph(x,S_,'rgba(31,47,107,.17)');wrInk(x,S_,'#141a33')}
+function wrScore(){const G_=64,mk=fn=>{const c=document.createElement('canvas');c.width=c.height=G_;const x=c.getContext('2d');fn(x);const d=x.getImageData(0,0,G_,G_).data,m=new Uint8Array(G_*G_);for(let i=0;i<G_*G_;i++)m[i]=d[i*4+3]>60?1:0;return m},
+  dl=m=>{const o=new Uint8Array(G_*G_);for(let y=0;y<G_;y++)for(let x=0;x<G_;x++)if(m[y*G_+x])for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<G_&&Y<G_)o[Y*G_+X]=1}return o};
+  const gm=mk(x=>wrGlyph(x,G_,'#000')),dm=mk(x=>wrInk(x,G_,'#000')),gd=dl(gm),dd=dl(dm);let gN=0,dN=0,gH=0,dH=0;for(let i=0;i<G_*G_;i++){if(gm[i]){gN++;if(dd[i])gH++}if(dm[i]){dN++;if(gd[i])dH++}}
+  const R_=gN?gH/gN:0,P=dN?dH/dN:0;return P+R_?Math.round(200*P*R_/(P+R_)):0}
+function wrOk(){if(!WR)return;if(!WR.st.length){$('#gwm').textContent='Zeichne zuerst das Zeichen.';return}const pc=wrScore();
+  if(pc<58){sfx('bump');$('#gwm').textContent=pc+' % – noch nicht ganz. Versuch es nochmal'+(WR.tpl?'.':' oder schalte die Vorlage ein.');WR.st=[];setTimeout(wrDraw,350);return}
+  sfx('select');WR.i++;if(WR.i<WR.sc.t.length){$('#gwm').textContent=pc+' % – gut!';setTimeout(wrShow,450);return}
+  const id=WR.id,sc=WR.sc;S.scr=S.scr||{};S.scr[id]=1;save();wrClose();sfx('treasure');xp(30);
+  say('Schriftrolle',[['できた!','Du hast '+sc.t.join('')+' auf die Schriftrolle geschrieben!'+(xpNote?' '+xpNote.trim():'')],[sc.t.join(''),sc.t.join('')+' ('+sc.ro+') heißt „'+sc.de+'“.'],['',sc.info]]);xpNote=''}
+function wrClose(){WR=null;$('#gwr').hidden=true;mode='walk'}
+{const c=$('#gwc'),pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+ c.addEventListener('pointerdown',e=>{if(!WR)return;e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(_){}WR.cur=[pos(e)];WR.st.push(WR.cur);wrDraw()});
+ c.addEventListener('pointermove',e=>{if(!WR||!WR.cur)return;e.preventDefault();WR.cur.push(pos(e));wrDraw()});
+ const end=()=>{if(WR)WR.cur=null};c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+ $('#gwok').addEventListener('click',wrOk);$('#gwx').addEventListener('click',wrClose);$('#gwclr').addEventListener('click',()=>{if(WR){WR.st=[];wrDraw()}});
+ $('#gwtpl').addEventListener('click',()=>{if(WR){WR.tpl=!WR.tpl;$('#gwtpl').setAttribute('aria-pressed',String(WR.tpl));wrDraw()}})}
 function closeMini(){if(MGS&&MGS.t)clearInterval(MGS.t);MGS=null;$('#gmini').hidden=true;mode='walk'}
 function miniGo(){if(!MGS||$('#gmgo').disabled)return;$('#gmgo').disabled=true;sfx('select');
   if(MGS.k==='crane'){MGS.drop=1;const c=$('#gmc');c.classList.add('down');const hit=MGS.pr.find(p=>Math.abs(p.x+14-(MGS.x+16))<13);
@@ -5121,8 +5286,8 @@ function drawBossMap(ctx,x,y,tm){const b=Math.round(Math.sin(tm/400)*2),P=(c,a,b
   P('#120a1a',-4,-14,24,30);P('#2a1640',-1,-11,18,18);P('#120a1a',0,-18,3,5);P('#120a1a',13,-18,3,5);P('#ffd34d',2,-6,4,2);P('#ffd34d',10,-6,4,2);P('#0a0410',3,0,10,4);P('#f4ead6',4,0,2,2);P('#f4ead6',8,0,2,2);P('#f4ead6',11,2,2,2);
   for(let i=0;i<4;i++)P('#120a1a',-4+i*6,16+Math.round(Math.sin(tm/150+i)),4,3)}
 /* ---------- Eingabe ---------- */
-const A_=()=>{audioInit();if(typeof MGS!=='undefined'&&MGS)return miniGo();if(mode==='title')return menuGo();if(mode==='boot')return BOOT.skip();if(mode==='walk'){interact();if(mode==='talk')sfx('select')}else if(mode==='talk'){sfx('page');nextLine()}};
-const B_=()=>{audioInit();if(typeof MGS!=='undefined'&&MGS){$('#gmx').click();return}if(mode==='erf')return backTitle();if(mode==='talk')nextLine();else if(mode==='album'){$('#galbum').hidden=true;mode='walk'}};
+const A_=()=>{audioInit();if(WR)return wrOk();if(typeof MGS!=='undefined'&&MGS)return miniGo();if(mode==='title')return menuGo();if(mode==='boot')return BOOT.skip();if(mode==='walk'){interact();if(mode==='talk')sfx('select')}else if(mode==='talk'){sfx('page');nextLine()}};
+const B_=()=>{audioInit();if(WR)return wrClose();if(typeof MGS!=='undefined'&&MGS){$('#gmx').click();return}if(mode==='erf')return backTitle();if(mode==='talk')nextLine();else if(mode==='album'){$('#galbum').hidden=true;mode='walk'}};
 
 /* Steuerkreuz: ganze Fläche, Richtung nach Fingerposition, Finger bleibt gefangen */
 const PAD=$('#gdpad');let padId=null;
