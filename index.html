@@ -239,13 +239,13 @@ h2{font-size:20px;margin:28px 0 10px;line-height:1.2}
 #mg .bub{position:absolute;background:#fff;color:#111;border:2px solid #111;border-radius:50%/46%;padding:8px 12px;font-size:12px;line-height:1.3;text-align:center;z-index:4}
 #mg .bub::after{content:"";position:absolute;width:10px;height:10px;background:#fff;border-right:2px solid #111;border-bottom:2px solid #111;bottom:-6.5px;left:var(--tx,30%);transform:rotate(45deg)}
 #mg .bub .jp{font-weight:700}
-#mg .vbub{position:absolute;z-index:4;background:#fff;color:#111;border:2px solid #111;border-radius:46%/50%;padding:12px 7px;writing-mode:vertical-rl;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;line-height:1.2}
+#mg .vbub{position:absolute;z-index:4;background:#fff;color:#111;border:2px solid #111;border-radius:46%/50%;padding:12px 7px;writing-mode:vertical-rl;font-family:var(--jf),"Zen Maru Gothic",sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;line-height:1.2}
 #mg .cap{position:absolute;background:#fff;color:#111;border:2px solid #111;padding:4px 8px;font-size:11px;line-height:1.35;z-index:4}
 #mg .sfx{position:absolute;z-index:5;font-family:"Dela Gothic One",sans-serif;font-size:26px;line-height:1;color:#fff;-webkit-text-stroke:2.6px #111;paint-order:stroke fill;white-space:nowrap;text-shadow:3px 3px 0 #111}
 #mg .sfx.red{color:#d9381e}
-#mg .vt{font-family:"Yuji Syuku",serif;line-height:1}
+#mg .vt{font-family:var(--jf),"Zen Kaku Gothic New",sans-serif;font-weight:var(--jw);line-height:1}
 #mg .les{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;padding:6px;gap:2px;font:inherit;color:#111;width:100%;height:100%;min-height:0}
-#mg .les .k{font-family:"Yuji Syuku","Zen Maru Gothic",serif;font-size:clamp(18px,5.2vw,27px);line-height:1.1;white-space:nowrap}
+#mg .les .k{font-family:var(--jf),"Zen Kaku Gothic New",sans-serif;font-weight:var(--jw);font-size:clamp(18px,5.2vw,27px);line-height:1.1;white-space:nowrap}
 #mg .les .n{font-size:10.5px;letter-spacing:.04em;color:#555}
 #mg .les .t{font-weight:900;font-size:13px;line-height:1.2}
 #mg .les .st{font-size:13px;color:#d9381e;letter-spacing:2px}
@@ -257,7 +257,7 @@ h2{font-size:20px;margin:28px 0 10px;line-height:1.2}
 #mg .kokow{position:relative}
 #mg .koko{position:absolute;z-index:5;right:-4px;top:-14px;font-family:"Dela Gothic One",sans-serif;color:#d9381e;font-size:18px;-webkit-text-stroke:2px #fff;paint-order:stroke fill}
 #mg .chapbox{position:absolute;z-index:4;background:#111;color:#fff;writing-mode:vertical-rl;padding:10px 8px;right:0;top:0}
-#mg .chapbox b{font-family:"Yuji Syuku",serif;font-size:28px;line-height:1;font-weight:400}
+#mg .chapbox b{font-family:var(--jf),"Zen Kaku Gothic New",sans-serif;font-weight:var(--jw);font-size:28px;line-height:1}
 #mg .pgno{position:absolute;bottom:1.8%;font-size:10px;color:#777;z-index:6}
 #mg .pg.odd .pgno{right:5%}#mg .pg.even .pgno{left:5%}
 #mg .cover .pg-in{padding:0;background:linear-gradient(165deg,#1f2f6b 0%,#3b2a6a 42%,#c8321c 100%)}
@@ -276,7 +276,7 @@ h2{font-size:20px;margin:28px 0 10px;line-height:1.2}
 #mg .barcode i{display:block;width:96px;height:34px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 3px,#111 3px 4px,#fff 4px 7px,#111 7px 8px,#fff 8px 9px)}
 #mg .toc{list-style:none;margin:0;padding:0;display:grid;gap:7px}
 #mg .toc button{width:100%;display:flex;align-items:center;gap:10px;border:2px solid #111;background:#fff;color:#111;padding:6px 10px;text-align:left;box-shadow:3px 3px 0 #111;font:inherit}
-#mg .toc .no{font-family:"Yuji Syuku",serif;font-size:21px;line-height:1;width:44px;flex:none}
+#mg .toc .no{font-family:var(--jf),"Zen Kaku Gothic New",sans-serif;font-weight:var(--jw);font-size:21px;line-height:1;width:44px;flex:none}
 #mg .toc .tt{flex:1;font-size:12px;line-height:1.25}#mg .toc .tt b{display:block;font-size:14px}
 #mg .toc .pr{font-size:11px;color:#d9381e;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
 #mg .toc button.lock{color:#888;background:#f3f1ec}#mg .toc button.lock .pr{color:#888}
@@ -592,6 +592,16 @@ nav button{font-size:11px;padding:0 2px}
 #game .gbopts.long button small{display:block;margin:0;font-size:9.5px}
 #game .gbopts.end{grid-template-rows:1fr}
 #game .gbopts button.run{grid-column:1/-1;min-height:22px;font-size:12px}
+/* Kampf: Frage und Antworten doppelt so groß */
+#game .gbmsg{font-size:26px!important;line-height:1.25!important;padding:6px 12px!important}
+#game .gbmsg .jp,#game .gbmsg .big{font-size:32px}#game .gbmsg small{font-size:18px}
+#game .gbopts button{font-size:30px!important;line-height:1.1;padding:2px 4px}
+#game .gbopts button.k{font-size:calc(44px*var(--fz,1))!important}
+#game .gbopts button small{font-size:18px!important;line-height:1.1}
+#game .gbopts.long button{font-size:24px!important}
+#game .gbopts.long button small{font-size:17px!important}
+#game .gbopts button.run{font-size:20px!important;min-height:34px}
+#game .gbattle{grid-template-columns:52% 48%}
 /* Schriftrolle: doppelt hohe Zeilen */
 #game .agrid{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
 #game .ac{padding:8px 0 7px;font-size:11px}
@@ -1125,7 +1135,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 22.12.2026 · 1</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 23.12.2026 · 1</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -4176,7 +4186,7 @@ function ask(){
   bmsg(qText(B.q));
   const long=B.q.opts.some(o=>o.h.replace(/<[^>]+>/g,'').length>11);
   $('#gbopts').className='gbopts'+(long?' long':'');
-  const fz=h=>{const t=h.replace(/<small>.*?<\/small>/g,'').replace(/<[^>]+>/g,''),n=Math.max(...t.split(' ').map(w=>[...w].length));return n>=8?' style="font-size:.6em"':n>=6?' style="font-size:.72em"':n>=5?' style="font-size:.84em"':''};
+  const fz=h=>{const t=h.replace(/<small>.*?<\/small>/g,'').replace(/<[^>]+>/g,''),n=Math.max(...t.split(' ').map(w=>[...w].length));return n>=8?' style="--fz:.5"':n>=6?' style="--fz:.6"':n>=4?' style="--fz:.72"':n>=3?' style="--fz:.85"':''};
   $('#gbopts').innerHTML=B.q.opts.map((o,j)=>`<button class="${o.k?'k':''}" data-j="${j}"${o.k?fz(o.h):''}>${o.h}</button>`).join('')+(B.kind==='foe'?'<button class="run" data-run="1">Fliehen</button>':'');
   startHelp();
 }
