@@ -348,7 +348,7 @@ nav button{font-size:11px;padding:0 2px}
 #game .gmini{position:absolute;inset:0;z-index:13;background:rgba(10,8,24,.6);display:grid;place-items:center}#game .gmini[hidden]{display:none}
 #game .gm-box{background:linear-gradient(#fffef8,#f4efe0);border:3px solid #1a1a2a;box-shadow:inset 0 0 0 2px #fffdf4,inset 0 0 0 4px #c9a23c,0 8px 22px rgba(0,0,0,.5);border-radius:12px;padding:6px 12px;width:min(340px,92%);max-height:96%;overflow:auto;color:#1a1a2a;text-align:center}
 #game .gm-box b{font-size:13px}#game .gm-box p{font-size:11px;margin:4px 0;min-height:26px}
-#game .gw-box{width:min(470px,96%);display:flex;gap:10px;align-items:center;padding:8px}#game #gwc{width:min(150px,38vh);height:min(150px,38vh);flex:none;background:#fffdf6;border:2px solid #c9a23c;border-radius:8px;touch-action:none}#game .gw-r{flex:1;min-width:0}#game .gw-r .gm-bt{margin-top:5px}#game .gw-r .gm-bt button{padding:5px 10px;font-size:12px}#game #gwtpl[aria-pressed=false]{opacity:.55}#game .gw-w{font:700 22px 'Zen Kaku Gothic New',sans-serif;letter-spacing:3px;margin:4px 0}#game .gw-w span{color:#b8b0a0}#game .gw-w .ok{color:#1a8a4a}#game .gw-w .on{color:#c8321c;text-decoration:underline}
+#game .gw-box{width:min(705px,98%);max-height:98%;display:flex;gap:12px;align-items:center;padding:8px;overflow:hidden}#game #gwc{width:min(225px,57vh);height:min(225px,57vh);flex:none;background:#fffdf6;border:2px solid #c9a23c;border-radius:8px;touch-action:none}#game .gw-r{flex:1;min-width:0}#game .gw-r .gm-bt{margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:6px}#game .gw-r .gm-bt button{padding:6px 4px;font-size:17px;margin:0}#game .gw-r b{font-size:18px}#game .gw-r p{font-size:15px;margin:4px 0;line-height:1.25}#game #gwtpl[aria-pressed=false]{opacity:.55}#game .gw-w{font:700 33px 'Zen Kaku Gothic New',sans-serif;letter-spacing:2px;margin:4px 0;white-space:nowrap}#game .gw-w span{color:#b8b0a0}#game .gw-w .ok{color:#1a8a4a}#game .gw-w .on{color:#c8321c;text-decoration:underline}
 #game .gm-bt{display:flex;gap:8px;justify-content:center}#game .gm-bt button{border:1.5px solid #c9a23c;background:linear-gradient(#fffef8,#efe6d0);border-radius:9px;padding:7px 16px;font:inherit;font-size:14px;font-weight:700;box-shadow:0 2px 0 #7a5a1a}#game .gm-bt button:disabled{opacity:.5}
 #game .gm-glass{position:relative;height:96px;margin:4px auto 0;width:300px;max-width:100%;border:3px solid #ff4f9a;border-radius:8px;background:linear-gradient(#e8f6ff,#bfe0f4);overflow:hidden}
 #game .gm-p{position:absolute;bottom:6px;font-size:26px;transition:transform .6s}#game .gm-p.up{transform:translateY(-70px)}
@@ -593,8 +593,8 @@ nav button{font-size:11px;padding:0 2px}
 #game .gbopts.end{grid-template-rows:1fr}
 #game .gbopts button.run{grid-column:1/-1;min-height:22px;font-size:12px}
 /* Kampf: Frage und Antworten doppelt so groß */
-#game .gbmsg{font-size:26px!important;line-height:1.25!important;padding:6px 12px!important}
-#game .gbmsg .jp,#game .gbmsg .big{font-size:32px}#game .gbmsg small{font-size:18px}
+#game .gbmsg{font-size:17.5px!important;line-height:1.3!important;padding:6px 12px!important}
+#game .gbmsg .jp,#game .gbmsg .big{font-size:21.5px}#game .gbmsg small{font-size:12px}
 #game .gbopts button{font-size:30px!important;line-height:1.1;padding:2px 4px}
 #game .gbopts button.k{font-size:calc(44px*var(--fz,1))!important}
 #game .gbopts button small{font-size:18px!important;line-height:1.1}
@@ -1135,7 +1135,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 23.12.2026 · 3</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 23.12.2026 · 4</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -1280,7 +1280,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
           <div class="gbopts" id="gbopts"></div>
         </div>
         <div class="galbum" id="galbum" hidden></div>
-        <div class="gtitle" id="gtitle"><div class="tt"><b>Kana Quest</b><span>Die gestohlenen Zeichen</span><em>かなクエスト</em></div><div class="menu" id="gmenu"><button data-m="0" class="sel">Spiel starten<small id="gmsub"></small></button><button data-m="1">Album<small>Erfolge und Sammlung</small></button><button data-m="2">Einstellungen<small>Romaji · Hilfe vom Begleiter</small></button></div></div><div class="gmini" id="gwr" hidden><div class="gm-box gw-box"><canvas id="gwc" width="320" height="320"></canvas><div class="gw-r"><b id="gwt"></b><div class="gw-w" id="gww"></div><p id="gwm"></p><div class="gm-bt"><button id="gwtpl" aria-pressed="true">Vorlage</button><button id="gwclr">Löschen</button></div><div class="gm-bt"><button id="gwok">Prüfen</button><button id="gwx">Zurück</button></div></div></div></div><div class="gmini" id="gmini" hidden><div class="gm-box"><b id="gmt"></b><div id="gmf"></div><p id="gmm"></p><div class="gm-bt"><button id="gmgo">Los!</button><button id="gmx">Zurück</button></div></div></div><div class="gset" id="gset" hidden><b>Einstellungen</b><button id="gsrom"></button><button id="gshelp"></button><small>Hilfe: Dein Begleiter streicht alle 10 Sekunden eine falsche Antwort, bis nur noch eine übrig ist.</small><button id="gs3d"></button><button id="gsfix">🔧 Spiel hängt? Hier reparieren</button><button class="gsx" id="gsx">Zurück</button></div>
+        <div class="gtitle" id="gtitle"><div class="tt"><b>Kana Quest</b><span>Die gestohlenen Zeichen</span><em>かなクエスト</em></div><div class="menu" id="gmenu"><button data-m="0" class="sel">Spiel starten<small id="gmsub"></small></button><button data-m="1">Album<small>Erfolge und Sammlung</small></button><button data-m="2">Einstellungen<small>Romaji · Hilfe vom Begleiter</small></button></div></div><div class="gmini" id="gwr" hidden><div class="gm-box gw-box"><canvas id="gwc" width="420" height="420"></canvas><div class="gw-r"><b id="gwt"></b><div class="gw-w" id="gww"></div><p id="gwm"></p><div class="gm-bt"><button id="gwtpl" aria-pressed="true">Vorlage</button><button id="gwclr">Löschen</button></div><div class="gm-bt"><button id="gwok">Prüfen</button><button id="gwx">Zurück</button></div></div></div></div><div class="gmini" id="gmini" hidden><div class="gm-box"><b id="gmt"></b><div id="gmf"></div><p id="gmm"></p><div class="gm-bt"><button id="gmgo">Los!</button><button id="gmx">Zurück</button></div></div></div><div class="gset" id="gset" hidden><b>Einstellungen</b><button id="gsrom"></button><button id="gshelp"></button><small>Hilfe: Dein Begleiter streicht alle 10 Sekunden eine falsche Antwort, bis nur noch eine übrig ist.</small><button id="gs3d"></button><button id="gsfix">🔧 Spiel hängt? Hier reparieren</button><button class="gsx" id="gsx">Zurück</button></div>
         <div class="gboot" id="gboot"><canvas id="gbootc" width="720" height="405"></canvas></div>
         <div class="gfade" id="gfade"></div>
         <div class="goff" id="goff">Schiebe den POWER-Schalter<br>auf AN</div>
