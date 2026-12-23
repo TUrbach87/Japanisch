@@ -1135,7 +1135,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 23.12.2026 · 1</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 23.12.2026 · 2</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -4780,16 +4780,16 @@ const G3=(()=>{
  layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in vec4 c;layout(location=3) in float w;
  uniform mat4 VP,L,Mo;uniform float tm,outl;uniform vec2 wd;out vec3 vn,vw,vlp;out vec4 vc;out vec4 vl;
  void main(){vec4 q=Mo*vec4(p,1.);vec3 nn=n;
-  float gu=.65+.35*sin(tm*.37)+.15*sin(tm*1.3);
+  float gu=.8+.2*sin(tm*.15);
   if(w>6.5){vec3 A=n,off=p-n;float f=fract(tm*(w>7.5?0.:.35)+n.x*3.7+n.z*2.3);if(w>7.5){off*=1.+.35*sin(tm*21.+n.x*40.)+.2*sin(tm*13.);q=Mo*vec4(A+off,1.);}else{A.y+=f*1.1;A.xz+=wd*f*.25;off*=(1.-f)*1.6+.2;q=Mo*vec4(A+off,1.);}nn=vec3(0.,1.,0.);}
   else if(w>4.5&&w<5.5){q.y+=sin(tm*1.7+p.x*3.)*.25;q.x+=sin(tm*.9+p.z*2.)*.3;}
   else if(w>1.5){vec3 A=n,off=p-n;nn=vec3(0.,1.,0.);
    if(w>5.5){float m=mod(tm*.6+n.z*3.1,18.)-9.;A.y=mod(n.y-tm*9.,5.);A.x=n.x+wd.x*(m+(5.-A.y)*.25);A.z=n.z+wd.y*(m+(5.-A.y)*.25);}
    else if(w>3.5){A.y=mod(A.y+tm*.32,4.5);float m=mod(tm*.3+n.z*3.1+n.x*1.7,6.)-3.;A.x+=sin(tm*.7+n.z*2.)*.2+wd.x*m;A.z+=wd.y*m;}
-   else if(w>2.5){float m=mod(tm*(.35+gu*.3)+n.z*5.1+n.y*1.7+n.x*2.3,18.)-9.;A.y=mod(A.y-tm*.5,4.5);A.x=n.x+wd.x*m;A.z=n.z+wd.y*m;}
-   else{float m=mod(tm*(.9+gu*.9)+n.z*7.3+n.y*2.1+n.x*3.7,18.)-9.;A.x=n.x+wd.x*m;A.z=n.z+wd.y*m;A.y=mod(n.y-tm*.33,4.2)+sin(tm*2.1+n.x*5.)*.14;float r=tm*3.+n.x*9.;off=vec3(off.x*cos(r)-off.y*sin(r),off.x*sin(r)+off.y*cos(r),off.z);}
+   else if(w>2.5){float m=mod(tm*(.35+fract(n.x*2.7+n.z*.9)*.3)+n.z*5.1+n.y*1.7+n.x*2.3,18.)-9.;A.y=mod(A.y-tm*.5,4.5);A.x=n.x+wd.x*m;A.z=n.z+wd.y*m;}
+   else{float m=mod(tm*(.2+fract(n.x*3.1+n.z*1.3)*.1)+n.z*7.3+n.y*2.1+n.x*3.7,18.)-9.;A.x=n.x+wd.x*m;A.z=n.z+wd.y*m;A.y=mod(n.y-tm*.12,4.2)+sin(tm*.6+n.x*5.)*.05;float r=tm*.8+n.x*9.;off=vec3(off.x*cos(r)-off.y*sin(r),off.x*sin(r)+off.y*cos(r),off.z);}
    q=Mo*vec4(A+off,1.);}
-  else if(w>0.){float k=(.5+.5*sin(tm*1.7-dot(p.xz,wd)*.45))*gu;q.xz+=wd*(.04+.11*k)*w;q.y-=.03*k*w;}
+  else if(w>0.){float k=(.5+.5*sin(tm*.45-dot(p.xz,wd)*.3))*gu;q.xz+=wd*(.07+.035*k)*w;q.y-=.012*k*w;}
   vn=mat3(Mo)*nn;vlp=w>1.5?vec3(0.):p;vc=c;if(outl>0.){q.xyz+=normalize(vn)*outl;}vw=q.xyz;vl=L*q;gl_Position=VP*q;if(outl>0.)gl_Position.z+=.0035*gl_Position.w;}`;
  const FS=`#version 300 es
  precision highp float;in vec3 vn,vw,vlp;in vec4 vc;in vec4 vl;uniform float tex;uniform sampler2D sm;uniform vec3 ld,cam,sun,sky,gnd,fogc;uniform float wat,night,tm,blob,lit,alpha,fogn,flash,outl,toon;uniform vec3 tint;uniform vec4 lp[16];uniform vec3 lc[16];uniform int ln;out vec4 o;
