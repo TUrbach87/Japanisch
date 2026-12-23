@@ -1135,7 +1135,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 23.12.2026 · 2</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 23.12.2026 · 3</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -4510,7 +4510,7 @@ const G3=(()=>{
   shiro:{g:['#4a5a4a','#3a4a40','#5a6a58'],b:['#2a3a30','#6a7a60'],t:['#2a3228','#5a6a50']}};
  /* ---------- Szene bauen ---------- */
  function treeO(x,z,k,s){const b0=B;B=Buf();tree(x,z,k,s);const tp=topOf(B),m=upload(B);m.tp=tp;B=b0;m.o={x:x-.7,y:z-.7,w:1.4,h:1.4,tree:1};treeM.push(m)}
- function build(){sd=AREA.id.length*977+13;LIT=[];treeM=[];DYN=[];BIRDS=[];KOI=[];if(AREA.inside)return buildRoom();B=Buf();const WB=Buf();
+ function build(){freeArea();sd=AREA.id.length*977+13;LIT=[];treeM=[];DYN=[];BIRDS=[];KOI=[];if(AREA.inside)return buildRoom();B=Buf();const WB=Buf();
   const PA=PAL3[AREA.id]||PAL3.dorf,PAL0={g:PA.g.map(hx)},BL=PA.b.map(hx),TL=PA.t.map(hx);
   const occ=new Set();OBJ.forEach(o=>{for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++)occ.add(x+','+y)});
   // Boden mit Rand (8 Felder außen)
@@ -4685,7 +4685,7 @@ const G3=(()=>{
    for(let i=0;i<30;i++){const x=rr(.5,W-.5),z=rr(2,4);cyl({x,y:2.6-rr(.2,.7),z},0,.06,rr(.2,.7),5,hx('#5a5468'))}steam(5.5,.1,6,26,[.7,.72,.8])}
   function sm2(x,y,z){cyl({x,y,z},.13,.09,.1,10,hx('#fafafa'));cyl({x,y:y+.1,z},.12,.12,.01,10,hx('#e8a050'));steam(x,y+.12,z,6)}
  }
- function buildRoom(){objM=[];WINS=[];SCR=[];DYN=[];BIRDS=[];KOI=[];B=Buf();const WB=Buf();const wa=AREA.wall||'wa',dark=wa==='tera';
+ function buildRoom(){WINS=[];SCR=[];DYN=[];BIRDS=[];KOI=[];B=Buf();const WB=Buf();const wa=AREA.wall||'wa',dark=wa==='tera';
   for(let x=0;x<W;x+=.25)for(let z=2;z<H;z+=.25){const mx=x+.125,mz=z+.125,t=tA(Math.floor(mx),Math.floor(mz));let c;
    if(t==='m'){c=jit(mix(hx('#b4b47e'),hx('#a8aa72'),(Math.floor(mz*4)%2)*.5),.015)}
    else if(t==='z'){c=jit(hx('#6a4026'),.04)}
@@ -4775,7 +4775,9 @@ const G3=(()=>{
  const look=(e,c,u)=>{const z=nr(sub(e,c)),x=nr(cr(u,z)),y=cr(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]),-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]),-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]),1]};
  const modelM=(x,y,z,ry,s=1)=>{const c=Math.cos(ry)*s,n=Math.sin(ry)*s;return[c,0,-n,0,0,s,0,0,n,0,c,0,x,y,z,1]};
  function topOf(b){let y=-9,k=0;for(let i=1;i<b.p.length;i+=3)if(b.p[i]>y){y=b.p[i];k=i}return[b.p[k-1],y,b.p[k+1]]}
- function upload(b){const v=gl.createVertexArray();gl.bindVertexArray(v);[[b.p,3],[b.n,3],[b.c,4],[b.w,1]].forEach(([a,k],i)=>{const bu=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bu);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,k,gl.FLOAT,false,0,0)});gl.bindVertexArray(null);return{v,n:b.p.length/3}}
+ function upload(b){const bs=[];const v=gl.createVertexArray();gl.bindVertexArray(v);[[b.p,3],[b.n,3],[b.c,4],[b.w,1]].forEach(([a,k],i)=>{const bu=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bu);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,k,gl.FLOAT,false,0,0);bs.push(bu)});gl.bindVertexArray(null);return{v,n:b.p.length/3,bs}}
+ function free(m){if(!m||!gl||!m.bs)return;try{m.bs.forEach(b=>gl.deleteBuffer(b));gl.deleteVertexArray(m.v)}catch(e){}m.bs=null}
+ function freeArea(){free(scene);free(water);objM.forEach(free);scene=water=sceneMain=null;objM=[];treeM=[]}
  const VS=`#version 300 es
  layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in vec4 c;layout(location=3) in float w;
  uniform mat4 VP,L,Mo;uniform float tm,outl;uniform vec2 wd;out vec3 vn,vw,vlp;out vec4 vc;out vec4 vl;
@@ -4820,7 +4822,11 @@ const G3=(()=>{
   B=Buf();quad([-.42,.04,.42],[.42,.04,.42],[.42,.04,-.42],[-.42,.04,-.42],[.55,.42,.16],[0,1,0],1);glow=upload(B);B=null;
   can.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('Grafikspeicher voll')});
   return ok=true}catch(e){console.error('3D aus',e);ERR=String(e.message||e).slice(0,80);return ok=false}}
- function fail(e){ERR=String(e&&e.message||e).slice(0,80);console.error('3D aus',e);ok=false;if(can)can.style.display='none'}
+ let FAILN=0;
+ function reset3(){try{if(can)can.remove()}catch(e){}gl=null;can=null;ok=null;pr=sp=null;scene=water=sceneMain=shadowTex=shadowFB=null;built=null;models={};disc=glow=null;tpr=tdisc=trim=qv=null;
+  for(const k in MHTX)delete MHTX[k];for(const k in SCT)delete SCT[k];bScene=bWater=bKey=null;tScene=tWater=null;objM=[];treeM=[];DYN=[]}
+ function fail(e){ERR=String(e&&e.message||e).slice(0,80);console.error('3D aus',e);if(ok===false)return;ok=false;if(can)can.style.display='none';
+  if(++FAILN<=4)setTimeout(()=>{reset3();ERR='wiederhergestellt ('+FAILN+')'},FAILN===1?800:3000)}
  const PH={day:{sun:[1.05,1,.9],sky:[.62,.74,.95],gnd:[.42,.38,.3],fog:[.78,.86,.98],clear:[.62,.78,1],n:0},
   morning:{sun:[1.05,.9,.85],sky:[.7,.68,.88],gnd:[.45,.36,.34],fog:[.95,.85,.9],clear:[.95,.82,.88],n:.15},
   evening:{sun:[1.1,.72,.45],sky:[.55,.45,.62],gnd:[.4,.28,.22],fog:[.95,.7,.55],clear:[.98,.66,.5],n:.45},
@@ -5060,7 +5066,7 @@ const G3=(()=>{
   else for(let i=0;i<7;i++)cyl({x:-18+i*6+rr(-2,2),y:-.5,z:-20-rr(0,5)},rr(5,8),0,rr(3,6),9,area==='shiro'?hx('#3a2a4a'):hx('#5a8a6a'));
   if(area==='kyoto')pagoda({x:5,y:-16,w:3,h:5});
   for(let i=0;i<300;i++){const x=rr(-9,9),z=rr(-8,6),y=rr(0,4.2),a=rr(0,6.28),q=.07,wv=area==='fuji'?3:area==='shiro'?4:2;ptc(x,y,z,q,a,wv===3?[1,1,1]:wv===4?hx('#c8a0ff'):hx('#ffb4cc'),wv)}
-  bScene=upload(B);bWater=upload(WB);B=null;bLIT=LIT;LIT=L0;
+  free(bScene);free(bWater);bScene=upload(B);bWater=upload(WB);B=null;bLIT=LIT;LIT=L0;
   const LD=sunDir(),ctr=[0,0,-.5],LP=[LD[0]*30,LD[1]*30,LD[2]*30-.5];bLm=mul(ortho(-16,16,-16,16,1,80),look(LP,ctr,[0,1,0]));
   const keep=[scene,Lm];scene=bScene;Lm=bLm;shadowPass();scene=keep[0];Lm=keep[1]}
  function battle(...a){try{battle0(...a)}catch(e){fail(e)}}
