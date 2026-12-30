@@ -616,6 +616,7 @@ nav button{font-size:11px;padding:0 2px}
 /* Gullideckel-Karten */
 
 /* Lernmodus */
+.lc .lrd{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12.5px;line-height:1.25;color:var(--mute);text-align:center;width:100%}.lc .lrd i{font-style:normal;overflow-wrap:anywhere}.lc b{text-align:center;line-height:1.2}
 .lsteps{margin:0 0 14px;padding:10px 14px 10px 32px;background:var(--paper);border:1px solid var(--line);border-radius:14px;font-size:14px;line-height:1.7;color:var(--ink)}
 .lnprog{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:4px 0 6px}.lnprog span{display:block;height:100%;width:0;background:linear-gradient(90deg,#f4a07a,#d9381e);transition:width .4s}
 .lnbig{position:relative;margin:10px auto 6px;width:min(220px,60vw);aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(#fffdf8,#f7f0e2);border:2px solid #e8d8b8;border-radius:22px;box-shadow:0 4px 0 #e2cfa8}
@@ -1154,7 +1155,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 30.12.2026 · 3</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 30.12.2026 · 4</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -2262,7 +2263,7 @@ function ask(){
     const sub=!rev&&T==='voc'&&cfg.hint?`<span class="r">${it.r}</span>`:'';
     const chs=[...ptxt];
     if(pjp&&T!=='voc'&&chs.length>=2&&chs.length<=8){mode='multi';card=`<div class="mcells" style="--n:${chs.length}">${chs.map(ch=>`<span class="mcell"><span class="g ${T==='kanji'?'kl':'jp'}">${ch}</span></span>`).join('')}</div>${sub}`}
-    else{if(T==='voc')mode='wide';card=`<div class="cw"><span class="p ${pjp?(T==='kanji'?'kl':'jp'):''} ${sz(ptxt,pjp)}">${ptxt}</span>${sub}</div>`}
+    else{if(T==='voc'||(rev&&T==='kanji'))mode='wide';card=`<div class="cw"><span class="p ${pjp?(T==='kanji'?'kl':'jp'):''} ${sz(ptxt,pjp)}">${ptxt}</span>${sub}</div>`}
   }
   $('#card').innerHTML=(cur.retry?'<span class="tag">Nochmal</span>':'')+card;
   $('#card').className='card'+(cur.opts.length>6?' small':'')+(mode?' '+mode:'');centerAll();
@@ -2457,7 +2458,7 @@ function renderLesson(l){
   $('#lbub').innerHTML=(m?`<b class="who">${m.name}</b><span class="jp">さあ、はじめよう!</span> `:'')+`${pName()?pName()+', das':'Das'} sind die neuen ${t==='kana'?'Zeichen':t==='kanji'?'Kanji':t==='voc'&&l.items[0].set==='voc'?'Wörter':t==='len'?'Wörter':'Sätze'}. Tippe sie an, um sie zu hören. ${learnable(l)?'Dann lernen wir jedes Zeichen Schritt für Schritt – ich helfe dir am Anfang.':'Danach kommt ein kurzes Quiz.'}`;
   const wide=!['kana','kanji'].includes(t);
   $('#lcards').className='lcards'+(wide?' wide':'');
-  $('#lcards').innerHTML=l.items.map((it,i)=>{const f=info(it);return wide?`<button class="lc w" data-i="${i}"><b class="jp">${f.jp}</b><span>${f.rd}</span>${f.de?`<span>${f.de}</span>`:''}</button>`:`<button class="lc" data-i="${i}" style="animation-delay:${Math.min(i,12)*.04}s">${[...it.q].length>1?`<span class="sqs">${[...it.q].map(ch=>`<span class="sq ${t==='kanji'?'kl':'jp'}"><i class="g">${ch}</i></span>`).join('')}</span>`:`<span class="sq ${t==='kanji'?'kl':'jp'}"><i class="g">${it.q}</i></span>`}<b>${it.a}</b>${t==='kanji'?`<span>${it.r}</span>`:''}</button>`}).join('');centerAll();
+  $('#lcards').innerHTML=l.items.map((it,i)=>{const f=info(it);return wide?`<button class="lc w" data-i="${i}"><b class="jp">${f.jp}</b><span>${f.rd}</span>${f.de?`<span>${f.de}</span>`:''}</button>`:`<button class="lc" data-i="${i}" style="animation-delay:${Math.min(i,12)*.04}s">${[...it.q].length>1?`<span class="sqs">${[...it.q].map(ch=>`<span class="sq ${t==='kanji'?'kl':'jp'}"><i class="g">${ch}</i></span>`).join('')}</span>`:`<span class="sq ${t==='kanji'?'kl':'jp'}"><i class="g">${it.q}</i></span>`}<b>${it.a}</b>${t==='kanji'?`<span class="lrd">${String(it.r).split(' · ').map(x=>`<i class="jp">${x}</i>`).join('')}</span>`:''}</button>`}).join('');centerAll();
 }
 function runLesson(l){
   curL=l;
@@ -2473,7 +2474,7 @@ const KS={"あ":[["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,20-2.12,29.
 const learnable=l=>l&&!l.review&&l.items.length>0&&l.items.every(it=>it.t==='kana'&&[...it.q].length===1&&KS[it.q]);
 let LN=null;
 const lnPathEl=(()=>{let svg=null;return d=>{if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('width','0');svg.setAttribute('height','0');svg.style.cssText='position:absolute;left:-9999px';document.body.appendChild(svg)}
-  const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);svg.appendChild(p);const L=p.getTotalLength(),a=p.getPointAtLength(0),b=p.getPointAtLength(L);p.remove();return {L,a:[a.x,a.y],b:[b.x,b.y]}}})();
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);svg.appendChild(p);const L=p.getTotalLength(),a=p.getPointAtLength(0),b=p.getPointAtLength(L),pts=[];for(let i=0;i<16;i++){const q=p.getPointAtLength(L*i/15);pts.push([q.x,q.y])}p.remove();return {L,a:[a.x,a.y],b:[b.x,b.y],pts}}})();
 const lnInfo={};const lnGeo=c=>lnInfo[c]||(lnInfo[c]=KS[c][0].map(lnPathEl));
 function learnStart(l){
   const its=l.items.slice(),sh=a=>shuffle(a.slice());
@@ -2517,21 +2518,31 @@ function lnAnim(it,only){const [ds]=KS[it.q],g=$('#lnani');if(!g)return;g.innerH
   LN.at=setTimeout(()=>{const g2=$('#lnani');if(g2)g2.style.transition='opacity .6s',g2.style.opacity='.0';setTimeout(()=>{const g3=$('#lnani');if(g3){g3.innerHTML='';g3.style.opacity=1}},650)},t+900)}
 function lnInk(){const c=$('#lncv');if(!c)return;const x=c.getContext('2d'),S_=c.width;x.clearRect(0,0,S_,S_);x.strokeStyle='#141a33';x.lineWidth=S_*.055;x.lineCap='round';x.lineJoin='round';
   for(const st of LN.ink){x.beginPath();st.forEach(([a,b],i)=>i?x.lineTo(a*S_,b*S_):x.moveTo(a*S_,b*S_));if(st.length===1)x.lineTo(st[0][0]*S_+1,st[0][1]*S_);x.stroke()}}
-function lnScore(it){const G_=64,mk=fn=>{const c=document.createElement('canvas');c.width=c.height=G_;const x=c.getContext('2d');fn(x);const d=x.getImageData(0,0,G_,G_).data,m=new Uint8Array(G_*G_);for(let i=0;i<G_*G_;i++)m[i]=d[i*4+3]>60?1:0;return m},
+function lnScore(it,INK){INK=INK||LN.ink;const G_=64,mk=fn=>{const c=document.createElement('canvas');c.width=c.height=G_;const x=c.getContext('2d');fn(x);const d=x.getImageData(0,0,G_,G_).data,m=new Uint8Array(G_*G_);for(let i=0;i<G_*G_;i++)m[i]=d[i*4+3]>60?1:0;return m},
   dl=m=>{const o=new Uint8Array(G_*G_);for(let y=0;y<G_;y++)for(let x=0;x<G_;x++)if(m[y*G_+x])for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<G_&&Y<G_)o[Y*G_+X]=1}return o};
   const gm=mk(x=>{x.scale(G_/109,G_/109);x.lineWidth=7;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#000';KS[it.q][0].forEach(d=>x.stroke(new Path2D(d)))}),
-   dm=mk(x=>{x.strokeStyle='#000';x.lineWidth=G_*.055;x.lineCap='round';x.lineJoin='round';for(const st of LN.ink){x.beginPath();st.forEach(([a,b],i)=>i?x.lineTo(a*G_,b*G_):x.moveTo(a*G_,b*G_));if(st.length===1)x.lineTo(st[0][0]*G_+.5,st[0][1]*G_);x.stroke()}}),gd=dl(gm),dd=dl(dm);
+   dm=mk(x=>{x.strokeStyle='#000';x.lineWidth=G_*.055;x.lineCap='round';x.lineJoin='round';for(const st of INK){x.beginPath();st.forEach(([a,b],i)=>i?x.lineTo(a*G_,b*G_):x.moveTo(a*G_,b*G_));if(st.length===1)x.lineTo(st[0][0]*G_+.5,st[0][1]*G_);x.stroke()}}),gd=dl(gm),dd=dl(dm);
   let gN=0,dN=0,gH=0,dH=0;for(let i=0;i<G_*G_;i++){if(gm[i]){gN++;if(dd[i])gH++}if(dm[i]){dN++;if(gd[i])dH++}}const R_=gN?gH/gN:0,P=dN?dH/dN:0;return P+R_?Math.round(200*P*R_/(P+R_)):0}
+function lnRes(st){const d=[0];for(let i=1;i<st.length;i++)d.push(d[i-1]+Math.hypot(st[i][0]-st[i-1][0],st[i][1]-st[i-1][1]));const T=d[d.length-1]||1e-6,o=[];let k=0;
+  for(let i=0;i<16;i++){const t=T*i/15;while(k<d.length-2&&d[k+1]<t)k++;const seg=(d[k+1]-d[k])||1e-6,f=st.length>1?Math.min(1,Math.max(0,(t-d[k])/seg)):0,A=st[k],B2=st[Math.min(k+1,st.length-1)];o.push([A[0]+(B2[0]-A[0])*f,A[1]+(B2[1]-A[1])*f])}return o}
 function lnCheck(){const s=LN.steps[LN.i],it=s.it,G=lnGeo(it.q),n=G.length,ink=LN.ink.filter(st=>st.length);
   if(!ink.length)return lnMsg('Zeichne zuerst das Zeichen.','');
   const fail=(t,hi)=>{LN.tries++;sfx2('bad',[30,40,30]);lnMsg(t,'bad');if(s.k==='recall'&&LN.tries>=2){lnDrawSvg(it,'tpl',hi);lnAnim(it,hi)}else if(s.k==='trace'){lnDrawSvg(it,'tpl',hi);lnAnim(it,hi)}
-   setTimeout(()=>{if(LN&&LN.steps[LN.i]===s){LN.ink=[];lnInk();if(s.k==='recall'&&LN.tries<2)lnDrawSvg(it,'none')}},1600)};
+   setTimeout(()=>{if(LN&&LN.steps[LN.i]===s){LN.ink=[];lnInk();if(s.k==='recall'&&LN.tries<2)lnDrawSvg(it,'none')}},1800)};
   if(ink.length!==n)return fail(`<span class="jp">${it.q}</span> hat ${n} ${n===1?'Strich':'Striche'} – du hast ${ink.length} gezeichnet.${s.k==='recall'&&LN.tries>=1?' Schau dir die Reihenfolge an.':''}`);
-  for(let k=0;k<n;k++){const st=ink[k],a=[st[0][0]*109,st[0][1]*109],b=[st[st.length-1][0]*109,st[st.length-1][1]*109],da=Math.hypot(a[0]-G[k].a[0],a[1]-G[k].a[1]),db=Math.hypot(b[0]-G[k].b[0],b[1]-G[k].b[1]);
-    const rev=Math.hypot(a[0]-G[k].b[0],a[1]-G[k].b[1])<22&&Math.hypot(b[0]-G[k].a[0],b[1]-G[k].a[1])<22&&G[k].L>14;
-    if(rev)return fail(`Strich ${k+1} geht in die andere Richtung – beginne bei der ${k+1}.`,k);
-    if(da>27||db>32)return fail(`Strich ${k+1} stimmt noch nicht – achte auf die Reihenfolge und wo der Strich beginnt.`,k)}
-  const sc=lnScore(it);if(sc<(s.k==='trace'?52:45))return fail(`Die Form stimmt erst zu ${sc} %. Versuch es noch einmal etwas genauer.`);
+  // Nutzerstriche auf die Vorlage ausrichten (Größe und Lage ausgleichen, nur beim freien Schreiben)
+  let U=ink.map(st=>lnRes(st.map(([x,y])=>[x*109,y*109])));
+  if(s.k==='recall'){const bb=P=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;P.forEach(S2=>S2.forEach(([x,y])=>{a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)}));return[a,b,c,d]},
+    t=bb(G.map(g=>g.pts)),u=bb(U),tw=Math.max(t[2]-t[0],t[3]-t[1],20),uw=Math.max(u[2]-u[0],u[3]-u[1],10),sc=Math.min(1.8,Math.max(.55,tw/uw)),tc=[(t[0]+t[2])/2,(t[1]+t[3])/2],uc=[(u[0]+u[2])/2,(u[1]+u[3])/2];
+   U=U.map(S2=>S2.map(([x,y])=>[tc[0]+(x-uc[0])*sc,tc[1]+(y-uc[1])*sc]))}
+  const md=(A,B2,r)=>{let z=0;for(let i=0;i<16;i++){const q=B2[r?15-i:i];z+=Math.hypot(A[i][0]-q[0],A[i][1]-q[1])}return z/16};
+  const TOL=s.k==='trace'?20:24;
+  for(let k=0;k<n;k++){const fw=md(U[k],G[k].pts,0),rv=md(U[k],G[k].pts,1),span=Math.hypot(G[k].a[0]-G[k].b[0],G[k].a[1]-G[k].b[1]);
+    if(Math.min(fw,rv)>TOL){const j=G.findIndex((g,m)=>m!==k&&Math.min(md(U[k],g.pts,0),md(U[k],g.pts,1))<TOL*.8);
+      if(j>=0)return fail(`Die Reihenfolge stimmt nicht: Dein ${k+1}. Strich ist eigentlich Strich ${j+1}.`,k);
+      return fail(`Strich ${k+1} stimmt noch nicht – schau, wo er beginnt und wie er verläuft.`,k)}
+    if(span>22&&rv<fw-6&&rv<TOL)return fail(`Strich ${k+1} geht in die falsche Richtung – beginne bei der kleinen ${k+1}.`,k)}
+  const sc=lnScore(it,s.k==='recall'?U.map(st=>st.map(([x,y])=>[x/109,y/109])):null);if(sc<(s.k==='trace'?52:45))return fail(`Die Form stimmt erst zu ${sc} %. Versuch es noch einmal etwas genauer.`);
   sfx2('ok',15);lnMsg(`Sehr gut! ${sc} % – Reihenfolge richtig.`,'ok');lnDrawSvg(it,'tpl');lnRec(it,LN.tries===0);
   $('#lnok').disabled=true;setTimeout(()=>{LN.i++;lnShow()},900)}
 function lnMsg(t,c){const m=$('#lnmsg');if(m){m.innerHTML=t;m.className='lnmsg '+(c||'')}}
