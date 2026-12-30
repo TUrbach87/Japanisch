@@ -1135,7 +1135,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 23.12.2026 · 4</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 30.12.2026 · 1</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -2080,7 +2080,10 @@ function grant(t,k){cfg.found=cfg.found||{};cfg.found[t+':'+k]=1;save()}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dayShift=(ds,n)=>{const [y,m,d]=ds.split('-').map(Number),x=new Date(y,m-1,d+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 function dayXp(){const t=today();if(!cfg.day||cfg.day.d!==t)cfg.day={d:t,xp:0,hit:false};return cfg.day}
-function streakNow(){const S=cfg.str||{c:0,last:''},t=today();return S.last===t||S.last===dayShift(t,-1)?S.c:0}
+const PAUSE=3;
+function dayGap(last,t){if(!last)return 99;for(let k=0;k<=PAUSE+1;k++)if(dayShift(t,-k)===last)return k;return 99}
+function streakNow(){const S=cfg.str||{c:0,last:''};return dayGap(S.last,today())<=PAUSE+1?S.c:0}
+function pauseUsed(){const S=cfg.str||{c:0,last:''},g=dayGap(S.last,today());return S.c&&g>=2&&g<=PAUSE+1?g-1:0}
 /* zentrale Punktevergabe: gibt Level-up, erreichtes Tagesziel und neue Belohnungen zurück */
 function gain(n){
   const before=lvOf(cfg.xp||0),sBefore=stOf(cfg.xp||0),D=dayXp();
@@ -2089,7 +2092,7 @@ function gain(n){
   let goal=false;
   if(!D.hit&&D.xp>=(cfg.goal||100)){D.hit=true;goal=true;
     const S=cfg.str||(cfg.str={c:0,last:'',best:0}),t=today();
-    S.c=S.last===dayShift(t,-1)?S.c+1:S.last===t?S.c:1;S.last=t;S.best=Math.max(S.best||0,S.c);
+    {const g=dayGap(S.last,t);S.c=g===0?S.c:g<=PAUSE+1?S.c+1:1}S.last=t;S.best=Math.max(S.best||0,S.c);
     if(S.c>0&&S.c%7===0&&S.wkDay!==t&&(cfg.wk||0)<52){S.wkDay=t;cfg.wk=(cfg.wk||0)+1;goal='scroll'}
     cfg.xp+=30;D.xp+=30;cfg.hist[D.d]+=30}
   const keys=Object.keys(cfg.hist).sort();while(keys.length>14)delete cfg.hist[keys.shift()];
@@ -2099,7 +2102,7 @@ function gain(n){
 }
 function gainMsg(g){let t='';
   if(g.goal)t+=` Tagesziel geschafft! +30 XP Bonus, Lernserie: ${streakNow()} ${streakNow()===1?'Tag':'Tage'}.`;
-  if(g.goal==='scroll')t+=` 7 Tage in Folge! Eine neue Schriftrolle wartet auf dich – tippe oben im Startbildschirm auf deine Figur.`;
+  if(g.goal==='scroll')t+=` 7 Lerntage geschafft! Eine neue Schriftrolle wartet auf dich – tippe oben im Startbildschirm auf deine Figur.`;
   if(g.up){const S0=stName(g.st);t+=` Aufgestiegen! ${pName()?pName()+', du':'Du'} bist jetzt Stufe ${g.st+1}: ${S0[0]} (${S0[3]}).`}
   if(g.news.length)t+=' Neu freigeschaltet: '+g.news.map(r=>r.n).join(', ')+'! Schau unter „Figur“.';
   return t}
@@ -2793,7 +2796,7 @@ $('#stage').addEventListener('click',()=>{
   else{dlg.step=0;dlg.i++;$('#stage').innerHTML=duo('happy','idle','joy','tap')}
   heroTalk();clearTimeout(stT);stT=setTimeout(()=>{$('#stage').innerHTML=duo('happy','idle','happy','idle')},1500)});
 $('#plsel').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;PL().g=b.dataset.g;save();renderRew()});
-const lockedMsg=b=>{if(b.dataset.lv){toast(+b.dataset.lv>=99?'Das ist ein Schatz aus Kana Quest. Folge dem weißen Fuchs!':+b.dataset.lv===98?'Das ist eine Belohnung aus einer Wochen-Schriftrolle. Lerne 7 Tage in Folge, um sie zu bekommen!':`Wird ab ${lvMin(+b.dataset.lv-1).toLocaleString('de-DE')} XP freigeschaltet. Du hast gerade ${(cfg.xp||0).toLocaleString('de-DE')} XP.`);return true}return false};
+const lockedMsg=b=>{if(b.dataset.lv){toast(+b.dataset.lv>=99?'Das ist ein Schatz aus Kana Quest. Folge dem weißen Fuchs!':+b.dataset.lv===98?'Das ist eine Belohnung aus einer Wochen-Schriftrolle. Schaffe 7 Lerntage mit Tagesziel (bis zu 3 Tage Pause erlaubt), um sie zu bekommen!':`Wird ab ${lvMin(+b.dataset.lv-1).toLocaleString('de-DE')} XP freigeschaltet. Du hast gerade ${(cfg.xp||0).toLocaleString('de-DE')} XP.`);return true}return false};
 $('#mhgrid').addEventListener('click',e=>{const b=e.target.closest('[data-mh]');if(!b)return;mhShow(MH.find(c=>c.id===b.dataset.mh))});
 function mhShow(c){const m=$('#mhmodal'),d=(cfg.mh||{})[c.id];let back=false;const r=()=>{m.innerHTML=`<div class="mhflip">${mhCard(c,d,back)}</div><button class="x">Schließen</button>`};r();m.hidden=false;
   m.onclick=e=>{if(e.target.closest('.x')||e.target===m){m.hidden=true;return}if(e.target.closest('.mhflip')){back=!back;r()}}}
@@ -2916,7 +2919,7 @@ function rkDay(){const D=dayXp(),gl=cfg.goal||100,pc=Math.min(100,Math.round(D.x
 const FLAME='<svg viewBox="0 0 24 24"><path d="M12 2C9 7 5 9 5 14a7 7 0 0 0 14 0c0-3-2-5-3-7-1 2-2 3-3 3 1-3 0-6-1-8z" fill="#ff7a3a"/><path d="M12 12c-2 2-3 3-3 5a3 3 0 0 0 6 0c0-2-1-3-3-5z" fill="#ffd34a"/></svg>';
 const SCROLLIC=(st)=>`<svg viewBox="0 0 40 40"><rect x="7" y="10" width="26" height="20" rx="3" fill="${st==='lock'?'#ddd6c8':'#f6ecd4'}" stroke="${st==='lock'?'#b8b0a0':'#8a5a2a'}" stroke-width="2"/><rect x="4" y="8" width="5" height="24" rx="2.5" fill="${st==='lock'?'#c8c0b0':'#6b4226'}"/><rect x="31" y="8" width="5" height="24" rx="2.5" fill="${st==='lock'?'#c8c0b0':'#6b4226'}"/>${st==='lock'?'':`<path d="M18 10v20" stroke="#d9381e" stroke-width="3"/><circle cx="18" cy="20" r="3.4" fill="#d9381e"/>`}</svg>`;
 function rkWeek(){const sk=streakNow(),inW=sk%7===0&&sk>0?7:sk%7,wk=cfg.wk||0,op=cfg.wkOpen||{},un=Array.from({length:wk},(_,i)=>i+1).filter(n=>!op[n]).length;
-  let h=`<h3>Wochenstatus <small>${wk} von 52 Schriftrollen</small></h3><p class="rkwtx">Lerne 7 Tage in Folge dein Tagesziel – dann gibt es eine Schriftrolle mit einer Belohnung. ${un?`<b>${un} ${un===1?'Rolle wartet':'Rollen warten'} auf dich!</b>`:''}</p>
+  let h=`<h3>Wochenstatus <small>${wk} von 52 Schriftrollen</small></h3><p class="rkwtx">Schaffe an 7 Lerntagen dein Tagesziel – dann gibt es eine Schriftrolle mit einer Belohnung. Du darfst zwischendurch bis zu 3 Tage Pause machen, die Pausentage zählen nicht mit. Bei mehr als 3 Tagen Pause beginnen die 7 Tage von vorne. ${(()=>{const p=pauseUsed();return p?`<b>Gerade ${p} ${p===1?'Pausentag':'Pausentage'} – noch ${PAUSE-p} übrig.</b> `:''})()}${un?`<b>${un} ${un===1?'Rolle wartet':'Rollen warten'} auf dich!</b>`:''}</p>
    <div class="rkflames">${Array.from({length:7},(_,i)=>`<span class="${i<inW?'on':''}">${FLAME}<small>${i+1}</small></span>`).join('')}</div>
    <div class="rkscrolls">${Array.from({length:52},(_,i)=>{const n=i+1,stt=n>wk?'lock':op[n]?'open':'new';return `<button class="rksc ${stt}" data-sc="${n}" aria-label="Schriftrolle ${n}">${SCROLLIC(stt)}<small>${n}</small></button>`}).join('')}</div>`;
   $('#rkweek').innerHTML=h;const av=$('#stav');if(av)av.classList.toggle('hasscroll',un>0)}
@@ -2926,7 +2929,7 @@ function scrollText(n){const nm=pName()||'du',days=n*7;
    n<4?'Du hast einen großartigen Anfang gemacht. Genau diese Regelmäßigkeit macht den Unterschied!':n<13?'Deine Ausdauer ist beeindruckend. Viele hören nach ein paar Tagen auf – du bleibst dran!':n<26?'Ein Vierteljahr und mehr: Das ist eine herausragende Leistung, auf die du richtig stolz sein kannst.':n<52?'Du bist schon über ein halbes Jahr dabei. Das schaffen nur die wenigsten – Hut ab!':'Ein ganzes Jahr! Du bist eine wahre Legende des täglichen Lernens. おめでとうございます!',
    'Wir wünschen dir weiterhin viel Spaß, Freude und Erfolg auf deinem Weg zum Fuji-Gipfel. がんばってね!'];
   return a}
-function openScroll(n){const wk=cfg.wk||0;if(n>wk){sfx2('bad',[20]);toast(`Diese Schriftrolle gibt es nach ${n*7} Tagen in Folge mit Tagesziel. Du hast gerade ${streakNow()} ${streakNow()===1?'Tag':'Tage'}.`);return}
+function openScroll(n){const wk=cfg.wk||0;if(n>wk){sfx2('bad',[20]);toast(`Diese Schriftrolle gibt es nach ${n*7} Lerntagen mit Tagesziel. Du hast gerade ${streakNow()} ${streakNow()===1?'Tag':'Tage'}.`);return}
   const r=WKR[n-1],first=!(cfg.wkOpen||{})[n],sp=SPRUCH[(n-1)%SPRUCH.length],tx=scrollText(n),P=PL();
   if(first){cfg.wkOpen=cfg.wkOpen||{};cfg.wkOpen[n]=1;grant(r[0],r[1]);save()}
   const pv=r[0]==='cons'?`<span class="scsw" style="background:linear-gradient(160deg,#fff6,${CONSC[r[1]][1]} 45%,#0004)"></span>`:r[0]==='hair'?`<span class="scsw" style="background:${HAIR[r[1]][1]}"></span>`:r[0]==='cover'?`<span class="scsw cvdot cv-${r[1]}"></span>`:r[0]==='masc'?mascot(r[1],'joy'):player('joy','',r[0]==='out'?{...P,out:r[1]}:{...P,acc:r[1]});
