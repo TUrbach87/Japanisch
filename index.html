@@ -595,11 +595,12 @@ nav button{font-size:11px;padding:0 2px}
 /* Kampf: Frage und Antworten doppelt so groß */
 #game .gbmsg{font-size:17.5px!important;line-height:1.3!important;padding:6px 12px!important}
 #game .gbmsg .jp,#game .gbmsg .big{font-size:21.5px}#game .gbmsg small{font-size:12px}
-#game .gbopts button{font-size:30px!important;line-height:1.1;padding:2px 4px}
-#game .gbopts button.k{font-size:calc(44px*var(--fz,1))!important}
+#game .gbopts button{font-size:calc(30px*var(--fz,1))!important;line-height:1.1;padding:2px 4px;overflow:hidden}
+#game .gbopts button.k{font-size:calc(44px*var(--fz,1))!important}#game .gbopts button.k[data-w2]{word-break:break-all;line-break:anywhere;line-height:1.05}
 #game .gbopts button small{font-size:18px!important;line-height:1.1}
-#game .gbopts.long button{font-size:24px!important}
-#game .gbopts.long button small{font-size:17px!important}
+#game .gbopts.long button{font-size:calc(18px*var(--fz,1))!important;line-height:1.15!important;padding:1px 8px!important;white-space:nowrap;text-overflow:ellipsis}
+#game .gbopts.long button small{display:inline!important;font-size:calc(14px*var(--fz,1))!important;line-height:1!important;margin:0 0 0 .5em!important;color:#6a5a3a}
+#game .gbopts{overflow-x:hidden}
 #game .gbopts button.run{font-size:20px!important;min-height:34px}
 #game .gbattle{grid-template-columns:52% 48%}
 /* Schriftrolle: doppelt hohe Zeilen */
@@ -1153,7 +1154,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 30.12.2026 · 2</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 30.12.2026 · 3</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -4313,8 +4314,10 @@ function ask(){
   bmsg(qText(B.q));
   const long=B.q.opts.some(o=>o.h.replace(/<[^>]+>/g,'').length>11);
   $('#gbopts').className='gbopts'+(long?' long':'');
-  const fz=h=>{const t=h.replace(/<small>.*?<\/small>/g,'').replace(/<[^>]+>/g,''),n=Math.max(...t.split(' ').map(w=>[...w].length));return n>=8?' style="--fz:.5"':n>=6?' style="--fz:.6"':n>=4?' style="--fz:.72"':n>=3?' style="--fz:.85"':''};
-  $('#gbopts').innerHTML=B.q.opts.map((o,j)=>`<button class="${o.k?'k':''}" data-j="${j}"${o.k?fz(o.h):''}>${o.h}</button>`).join('')+(B.kind==='foe'?'<button class="run" data-run="1">Fliehen</button>':'');
+  const fz=h=>{const t=h.replace(/<small>.*?<\/small>/g,'').replace(/<[^>]+>/g,'').replace(/\s+/g,''),n=[...t].length;if(n<=2)return '';const f1=92/(44*n),f2=Math.min(.62,92/(44*Math.ceil(n/2)));return f2>f1+.04?` style="--fz:${f2.toFixed(2)}" data-w2="1"`:` style="--fz:${Math.min(1,f1).toFixed(2)}"`};
+  const fzT=h=>{const t=h.replace(/<small>.*?<\/small>/g,'').replace(/<[^>]+>/g,''),n=Math.max(...t.split(' ').map(w=>[...w].length));return n>=10?' style="--fz:.5"':n>=8?' style="--fz:.58"':n>=6?' style="--fz:.7"':n>=5?' style="--fz:.82"':''};
+  const lzM=Math.max(...B.q.opts.map(o=>o.h.replace(/<small>.*?<\/small>/g,'').replace(/<[^>]+>/g,'').length)),lzA=Math.max(...B.q.opts.map(o=>o.h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().length)),lz=lzM>34||lzA>30?' style="--fz:.72"':lzM>24||lzA>22?' style="--fz:.85"':'';
+  $('#gbopts').innerHTML=B.q.opts.map((o,j)=>`<button class="${o.k?'k':''}" data-j="${j}"${long?lz:o.k?fz(o.h):fzT(o.h)}>${o.h}</button>`).join('')+(B.kind==='foe'?'<button class="run" data-run="1">Fliehen</button>':'');
   startHelp();
 }
 function answer(j){
