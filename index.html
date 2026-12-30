@@ -1187,7 +1187,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 30.12.2026 · 6</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 30.12.2026 · 7</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -3388,7 +3388,7 @@ const AREAS={
      {k:'bld',x:12,y:11,w:4,h:4,c:'#5a4a7a',sign:'ラーメン',sc:'#ff4fa3',door:[14,14],enter:'ramen'},{k:'bld',x:17,y:11,w:5,h:5,c:'#7a4a4a',sign:'デパート',sc:'#ffd34d',door:[19,15],enter:'depa'},
      {k:'bld',x:12,y:16,w:4,h:3,c:'#3a6a6a',sign:'コンビニ',sc:'#7affd8',door:[14,18],enter:'konbini'},{k:'bld',x:17,y:17,w:5,h:3,c:'#4a5a3a',sign:'カレー',sc:'#ff9a4a'},
      {k:'temple',x:2,y:23,w:7,h:4,door:[5,26]},{k:'torii',x:4,y:28,w:3,h:2},{k:'shrine',x:1,y:30,w:3,h:2},
-     {k:'tower',x:26,y:24,w:3,h:4},{k:'tower',x:40,y:24,w:3,h:4},{k:'bld',x:39,y:12,w:5,h:4,c:'#3a3a50',sign:'マンション',sc:'#4fe0ff'},{k:'bld',x:39,y:17,w:5,h:3,c:'#5a4a3a',sign:'スーパー',sc:'#7affd8'}];
+     {k:'tower',x:26,y:24,w:3,h:4},{k:'skytree',x:40,y:24,w:3,h:4},{k:'bld',x:39,y:12,w:5,h:4,c:'#3a3a50',sign:'マンション',sc:'#4fe0ff'},{k:'bld',x:39,y:17,w:5,h:3,c:'#5a4a3a',sign:'スーパー',sc:'#7affd8'}];
    NPC=[{x:5,y:8,dir:'down',n:'Herr Sato',look:'salary',lines:[['こんばんは。','Guten Abend! Tokio ist riesig – nimm einfach die Yamanote-Bahn. An jedem Bahnhof steht ein Bahnbeamter.'],['','Katakana benutzt man für Fremdwörter: ラーメン, ホテル, ゲーム…']]},
      {x:27,y:7,dir:'down',n:'Gamer Yuta',look:'kid',lines:[['ヤバい!','Gleich unten liegt der Kana-Park. Im hohen Gras wimmelt es von Kana-Geistern!'],['','シ und ツ sehen fast gleich aus. Achte auf die Richtung der Striche.']]},
      {x:29,y:7,dir:'left',n:'Maid Yuki',look:'girl2',lines:[['おかえりなさいませ!','Willkommen zurück! In Akihabara gibt es Anime, Spiele und Elektronik – alles in Katakana: アニメ, ゲーム, パソコン.']]},
@@ -3641,6 +3641,7 @@ const XOBJ={
    bldWin(o,ox,oy);
    R('#1a1a24',px+w/2-7,py+h-13,14,13);R('#8fd0ff',px+w/2-6,py+h-12,12,12);R('#1a1a24',px+w/2,py+h-12,1,12);R('rgba(255,255,255,.4)',px+w/2-5,py+h-11,2,6);
    if(o.sign){const sx=px+3,sh=[...o.sign].length*8+4;R(o.sc,sx-1,py+1,11,sh+2);R('#15102e',sx,py+2,9,sh);cx.font='7px "DotGothic16",sans-serif';cx.textAlign='center';cx.textBaseline='top';cx.fillStyle='#fff';[...o.sign].forEach((ch,i)=>cx.fillText(ch,sx+4.5,py+4+i*8))}},
+ skytree:(o,ox,oy,l)=>XOBJ.tower(o,ox,oy,l),
  tower:(o,ox,oy,l)=>{if(l)return;const px=o.x*T-ox,py=o.y*T-oy,w=o.w*T,h=o.h*T,c=px+w/2;
    R('rgba(0,0,0,.3)',px,py+h-3,w,4);cx.lineWidth=3;cx.strokeStyle='#c8321c';cx.beginPath();cx.moveTo(px+3,py+h);cx.lineTo(c-2,py+16);cx.moveTo(px+w-3,py+h);cx.lineTo(c+2,py+16);cx.stroke();
    cx.lineWidth=1;cx.strokeStyle='#ff9a7a';for(let y=py+h-8;y>py+20;y-=8){const k=(y-py-16)/(h-16),hw=2+k*(w/2-5);cx.beginPath();cx.moveTo(c-hw,y);cx.lineTo(c+hw,y-8);cx.moveTo(c+hw,y);cx.lineTo(c-hw,y-8);cx.stroke()}
@@ -4345,7 +4346,8 @@ function interact(){
   if(o&&o.k==='house'){say('Haus',[['','Ein japanisches Holzhaus. Die Tür ist unten.']]);return}
   if(o&&o.k==='pagoda'){say('Pagode',[['ごじゅうのとう','Eine fünfstöckige Pagode, über 1000 Jahre alt.']]);return}
   if(o&&o.k==='bld'){say('Gebäude',[[S.flags.god?o.sign:'？？？',S.flags.god?'Auf dem Schild steht „'+o.sign+'“.':'Das Schild ist leer.']]);return}
-  if(o&&o.k==='tower'){say('Tokyo Tower',[['とうきょうタワー','333 Meter hoch, rot und weiß.']]);return}
+  if(o&&o.k==='tower'){say('Tokyo Tower',[['とうきょうタワー','333 Meter hoch, orange und weiß gestreift – seit 1958 das Wahrzeichen von Tokio.'],['','Auf 150 Metern liegt die große Aussichtsplattform, auf 250 Metern die obere.']]);return}
+  if(o&&o.k==='skytree'){say('Tokyo Skytree',[['スカイツリー','Mit 634 Metern der höchste Turm Japans. 634 kann man „mu-sa-shi“ lesen – der alte Name der Gegend um Tokio.']]);return}
 }
 function talkMaster(id){
   const m=MASTERS[id],c=cnt(id),n=needN(id);
@@ -4717,11 +4719,38 @@ const G3=(()=>{
   if(o.door)box({x:o.door[0]+.5,y:0,z:fz+.02},.8,.8,.03,hx('#cfe8ff'),0,.6);
   const sx=o.x+.25;box({x:sx,y:1.2,z:fz+.15},.32,Math.min(hh-1.4,2.6),.1,mix(sc,[0,0,0],.6));for(let i=0;i<4;i++)box({x:sx,y:1.3+i*.6,z:fz+.21},.24,.45,.02,sc,0,1);
   addL(sx,2,fz+.6,2.2,sc);addL(cx_,.6,fz+.8,1.4,sc)}
- function tower(o){const cx_=o.x+o.w/2,cz=o.y+o.h/2,R2=hx('#e8402a'),Wt=hx('#f4f4f4');
-  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{for(let i=0;i<6;i++){const y=i*1.2,s0=1.2-i*.18,s1=1.2-(i+1)*.18;quad([cx_+a*s0,y,cz+b*s0],[cx_+a*s0+.12*a,y,cz+b*s0],[cx_+a*s1+.1*a,y+1.2,cz+b*s1],[cx_+a*s1,y+1.2,cz+b*s1],i%2?Wt:R2)}});
-  for(let i=1;i<6;i++){const s=1.2-i*.18;box({x:cx_,y:i*1.2-.06,z:cz},s*2+.1,.08,.06,i%2?Wt:R2);box({x:cx_,y:i*1.2-.06,z:cz,ry:1.57},s*2+.1,.08,.06,i%2?Wt:R2)}
-  box({x:cx_,y:2.4,z:cz},1.3,.45,1.3,hx('#3a4a6a'));box({x:cx_,y:2.5,z:cz},1.32,.2,1.32,hx('#ffe6a8'),0,1);cyl({x:cx_,y:7.2,z:cz},.08,.02,2.2,5,R2);
-  addL(cx_,2.6,cz+1,2.5,'#ff9a4a');addL(cx_,6,cz,1.5,'#ff6a3a')}
+ function beam(p,q,t,col,em){const d=[q[0]-p[0],q[1]-p[1],q[2]-p[2]],L=Math.hypot(...d)||1e-6,dn=d.map(v=>v/L),up=Math.abs(dn[1])>.9?[1,0,0]:[0,1,0];
+  const cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nz=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)},u=nz(cr(dn,up)).map(x=>x*t),v=nz(cr(dn,u)).map(x=>x*t);
+  const P=(o,a,b)=>[o[0]+u[0]*a+v[0]*b,o[1]+u[1]*a+v[1]*b,o[2]+u[2]*a+v[2]*b],C=[[1,1],[-1,1],[-1,-1],[1,-1]];
+  for(let k=0;k<4;k++){const[a1,b1]=C[k],[a2,b2]=C[(k+1)%4];quad(P(p,a1,b1),P(p,a2,b2),P(q,a2,b2),P(q,a1,b1),col,undefined,em)}}
+ function tower(o){const cx_=o.x+o.w/2,cz=o.y+o.h/2,OR=hx('#f05a1e'),WT=hx('#f6f4ee'),Y1=5.4,TOP=7.4;
+  const hw=y=>y<=Y1?.2+1.32*Math.pow(1-y/Y1,1.75):.2-(y-Y1)/(TOP-Y1)*.08,col=y=>Math.floor(y/.62)%2?WT:OR;
+  const S=[0,.35,.75,1.2,1.7,2.25,2.85,3.3,3.9,4.5,5.0,5.4,5.9,6.4,6.9,7.4],C=[[-1,-1],[1,-1],[1,1],[-1,1]];
+  for(let i=0;i<S.length-1;i++){const y0=S[i],y1=S[i+1],w0=hw(y0),w1=hw(y1),c=col((y0+y1)/2),t=y0<1.2?.075:.05;
+   C.forEach(([a,b])=>beam([cx_+a*w0,y0,cz+b*w0],[cx_+a*w1,y1,cz+b*w1],t,c));
+   if(i>0)for(let k=0;k<4;k++){const[a1,b1]=C[k],[a2,b2]=C[(k+1)%4];beam([cx_+a1*w0,y0,cz+b1*w0],[cx_+a2*w0,y0,cz+b2*w0],.03,c);
+     if(y0>.6){beam([cx_+a1*w0,y0,cz+b1*w0],[cx_+a2*w1,y1,cz+b2*w1],.018,c);beam([cx_+a2*w0,y0,cz+b2*w0],[cx_+a1*w1,y1,cz+b1*w1],.018,c)}}}
+  // Bögen zwischen den Beinen
+  C.forEach(([a,b],k)=>{const[a2,b2]=C[(k+1)%4];for(let j=0;j<6;j++){const t0=j/6,t1=(j+1)/6,h0=.75*Math.sin(Math.PI*t0)+.05,h1=.75*Math.sin(Math.PI*t1)+.05,w0=hw(h0)*.98,w1=hw(h1)*.98;
+   beam([cx_+(a+(a2-a)*t0)*w0,h0,cz+(b+(b2-b)*t0)*w0],[cx_+(a+(a2-a)*t1)*w1,h1,cz+(b+(b2-b)*t1)*w1],.05,OR)}});
+  // Sockelgebäude
+  box({x:cx_,y:0,z:cz},1.4,.45,1.4,hx('#e8e4dc'));box({x:cx_,y:.45,z:cz},1.45,.06,1.45,hx('#9a9aa6'));
+  // Hauptaussichtsplattform (zwei Etagen)
+  const wd=hw(3.3)*2+.5;box({x:cx_,y:3.12,z:cz},wd,.5,wd,hx('#2a3a5a'));box({x:cx_,y:3.2,z:cz},wd+.03,.22,wd+.03,hx('#ffe6a8'),0,1);box({x:cx_,y:3.62,z:cz},wd-.12,.08,wd-.12,WT);box({x:cx_,y:3.05,z:cz},wd+.08,.07,wd+.08,WT);
+  // obere Plattform
+  box({x:cx_,y:5.42,z:cz},.62,.28,.62,hx('#2a3a5a'));box({x:cx_,y:5.48,z:cz},.64,.12,.64,hx('#cfe8ff'),0,1);box({x:cx_,y:5.7,z:cz},.58,.05,.58,WT);
+  // Antenne
+  for(let k=0;k<6;k++)cyl({x:cx_,y:TOP+k*.28,z:cz},.07-k*.009,.065-k*.009,.28,6,k%2?WT:OR);cyl({x:cx_,y:TOP+1.68,z:cz},.02,.01,.4,4,OR);
+  addL(cx_,3.3,cz+1.2,3,'#ffb060');addL(cx_,1.2,cz+1.5,2.4,'#ff8a3a');addL(cx_,5.6,cz,1.6,'#ff9a5a');addL(cx_,TOP+2,cz,.8,'#ff3a2a')}
+ function skytree(o){const cx_=o.x+o.w/2,cz=o.y+o.h/2,WH=hx('#eef2f8'),BL=hx('#cfdcf0'),TOP=10;
+  const r=y=>.95-.7*Math.pow(y/TOP,.8);const n=12;
+  for(let i=0;i<20;i++){const y0=i*TOP/20,y1=(i+1)*TOP/20,r0=r(y0),r1=r(y1);for(let k=0;k<n;k+=2){const a0=k/n*6.283,a1=(k+1)/n*6.283,a2=(k+2)/n*6.283;
+    beam([cx_+Math.cos(a0)*r0,y0,cz+Math.sin(a0)*r0],[cx_+Math.cos(a1)*r1,y1,cz+Math.sin(a1)*r1],.035,i%2?WH:BL);beam([cx_+Math.cos(a2)*r0,y0,cz+Math.sin(a2)*r0],[cx_+Math.cos(a1)*r1,y1,cz+Math.sin(a1)*r1],.035,i%2?WH:BL)}}
+  cyl({x:cx_,y:0,z:cz},.42,.2,TOP,10,hx('#dfe6f2'));
+  cyl({x:cx_,y:6.1,z:cz},.62,.62,.5,14,hx('#2a3a5a'));cyl({x:cx_,y:6.18,z:cz},.64,.64,.2,14,hx('#9ad4ff'),1);
+  cyl({x:cx_,y:8.1,z:cz},.42,.42,.32,12,hx('#2a3a5a'));cyl({x:cx_,y:8.16,z:cz},.44,.44,.12,12,hx('#9ad4ff'),1);
+  cyl({x:cx_,y:TOP,z:cz},.12,.04,2.2,6,WH);box({x:cx_,y:0,z:cz},2,.35,2,hx('#8a8a96'));
+  addL(cx_,6.3,cz+1,2.6,'#7ac8ff');addL(cx_,8.3,cz,1.6,'#9ad4ff');addL(cx_,2,cz+1.2,2,'#6aa8ff')}
  function castle(o){const cx_=o.x+o.w/2,cz=o.y+o.h/2-.4,st=hx('#7a7680'),wt=hx('#f2efe8'),rf=hx('#2a2a3a'),gd=hx('#e0b84a');
   const v=(w,d,h,y,ins)=>{const a=[[-w/2,y,-d/2],[w/2,y,-d/2],[w/2,y,d/2],[-w/2,y,d/2]],b=a.map(q=>[q[0]*ins,y+h,q[2]*ins]);const P=q=>[cx_+q[0],q[1],cz+q[2]];[[0,1],[1,2],[2,3],[3,0]].forEach(([i,j])=>quad(P(a[i]),P(a[j]),P(b[j]),P(b[i]),jit(st,.04)));quad(P(b[0]),P(b[1]),P(b[2]),P(b[3]),st)};
   v(o.w-.6,o.h-1.4,1.3,0,.86);for(let i=0;i<14;i++)box({x:o.x+.6+rr(0,o.w-1.2),y:rr(.1,1.1),z:cz+(o.h-1.4)/2*.93+.02},rr(.3,.6),.04,.02,mix(st,[0,0,0],.3));
@@ -4780,7 +4809,7 @@ const G3=(()=>{
   // Ufersteine
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(isW(tA(x,y)))[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{if(!isW(tA(x+a,y+b))&&R()<.45){const px_=x+.5+a*.5+rr(-.3,.3)*(b?1:0),pz=y+.5+b*.5+rr(-.3,.3)*(a?1:0);rock(px_,pz,rr(.35,.6))}});
   // Gebäude
-  const B0=B;objM=treeM.concat(OBJ.map(o=>{B=Buf();const f={house,temple,shrine,torii,pagoda,bld,tower,castle}[o.k];(f||generic)(o);const tp=topOf(B),m=upload(B);m.o=o;m.tp=tp;return m}));B=B0;
+  const B0=B;objM=treeM.concat(OBJ.map(o=>{B=Buf();const f={house,temple,shrine,torii,pagoda,bld,tower,castle,skytree}[o.k];(f||generic)(o);const tp=topOf(B),m=upload(B);m.o=o;m.tp=tp;return m}));B=B0;
   if(AREA.id==='fuji'){B===WB;const fx=W/2,fz=-26;cyl({x:fx,y:-1,z:fz},26,5,15,24,hx('#4a5a7a'));cyl({x:fx,y:12.3,z:fz},6.2,1.2,2.6,24,hx('#f4f8ff'));cyl({x:fx,y:14.85,z:fz},1.25,1,.2,24,hx('#e8eef8'))}
   if(AREA.id==='kyoto'||AREA.id==='dorf'){for(let i=0;i<9;i++){const hx_=-14+i*7+rr(-2,2);cyl({x:hx_,y:-.5,z:-16-rr(0,6)},rr(5,8),0,rr(3,6),9,hx('#5a8a6a'))}}
   // Blütenblätter in der Luft (fallen im Shader)
