@@ -1220,7 +1220,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 01.01.2027 · 2</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 01.01.2027 · 3</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -1737,6 +1737,7 @@ function mascot3(k,mood,anim){
   if(k==='oni')b=`<path d="M40 34L34 10L50 28Z M80 34L86 10L70 28Z" fill="#ffd34a" ${st}/><path d="M26 120C26 98 40 90 60 90S94 98 94 120Z" fill="#f4f0e0" ${st}/>${[[40,104],[60,110],[80,104],[50,96],[70,96]].map(([x,y])=>`<path d="M${x-6} ${y}L${x+6} ${y}M${x} ${y-6}L${x} ${y+6}" stroke="#2a2a32" stroke-width="3"/>`).join('')}<circle cx="60" cy="58" r="32" fill="#ff8a7a" ${st}/><path d="M30 46Q32 24 60 24Q88 24 90 46Q80 34 72 40Q66 30 60 36Q54 30 48 40Q40 34 30 46Z" fill="#2a2a32" ${st}/>${eyes(48,72,58)}${J?`<path d="M50 72Q60 82 70 72Z" fill="#8a2a36" ${st}/>`:`<path d="M50 72Q60 78 70 72" fill="none" stroke="${L}" stroke-width="2.2"/>`}<path d="M52 72l2 5 2-5M64 72l2 5 2-5" fill="#fff" stroke="${L}" stroke-width="1"/>${blush(38,82,68)}`;
   return `<svg class="masc m-${mood} ${anim||''}" viewBox="0 0 120 120" aria-hidden="true"><g class="m-all">${b}</g></svg>`}
 function mascot(k0,mood='happy',anim=''){
+  {const im=MASC[k0]&&window.G3P&&cfg.fig3d!==false&&G3P.pet(k0);if(im)return `<svg class="masc p3d m-${mood} ${anim}" viewBox="0 0 120 120" aria-hidden="true"><g class="m-all"><image href="${im}" x="0" y="0" width="120" height="120"/></g></svg>`}
   if(['kame','sumi','zou','koi','mori','cabin','sensei','robo','pon','maneki','fuku','tsuru','shika','saru','kappa','oni'].includes(k0))return mascot3(k0,mood,anim);
   if(k0==='usagi'||k0==='arai'||k0==='shima'||k0==='panda')return mascot2(k0,mood,anim);
   const SHB=k0==='shiba',k=SHB?'fox':k0;
@@ -2006,6 +2007,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const PL=()=>cfg.pl||(cfg.pl={g:'m',name:'',hair:'black'});
 const pName=()=>esc((PL().name||'').trim());
 function player(mood='happy',anim='',o){
+  {const im=window.G3P&&cfg.fig3d!==false&&G3P.pl(o||PL());if(im)return `<svg class="masc pl p3d m-${mood} ${anim}" viewBox="0 0 120 120" aria-hidden="true"><g class="m-all"><image href="${im}" x="0" y="0" width="120" height="120"/></g></svg>`}
   const P=o||PL(),g=P.g==='f'?'f':'m',A0=P.acc||'none';let [,HC,HS]=HAIR[P.hair]||HAIR.black;
   const U=++MUID,L='#3b2416',st=`stroke="${L}" stroke-width="2.2" stroke-linejoin="round"`,SK='#ffe6d4';if(A0==='hage'){HC=SK;HS=SK}
   let s=`<svg class="masc pl m-${mood} ${anim}" viewBox="0 0 120 120" aria-hidden="true"><g class="m-all">`;
@@ -2106,7 +2108,7 @@ function player(mood='happy',anim='',o){
 }
 
 const LOWB={school_m:['p','#232838','#1a1a1a'],school_f:['s','#1d2a5e','#5a3a2a'],sport:['p','#2f5fb8','#fff'],yukata_m:['r','#34507e','#8a5a2a'],yukata_f:['r','#f4a6bd','#8a5a2a'],happi:['p','#2a3050','#1a1a1a'],ninja:['p','#2b2b36','#1a1a1a'],kimono_m:['r','#1d1d24','#5a3a2a'],kimono_f:['r','#c8283a','#5a3a2a'],armor:['p','#2a2a35','#1a1a1a'],miko:['r','#d9381e','#fff'],kitsune:['r','#fff8ee','#d9381e'],shogun:['p','#2a2a35','#1a1a1a'],usagi:['p','#fffdf9','#ffb0c0'],zebra:['p','#fbfbfb','#1d1d24'],panda:['p','#1d1d24','#1d1d24'],chef:['p','#2a2a35','#1a1a1a'],kendo:['r','#1f2f6b','#c8a878'],hikeshi:['p','#1d2a5e','#1a1a1a'],idol:['s','#ff8ab8','#fff'],soryo:['r','#3a3a44','#8a6a3a'],heitai:['p','#5a6a3a','#3a2a1a'],pilot:['p','#1d2a5e','#1a1a1a'],kannushi:['r','#8ac8e8','#fff'],astro:['p','#eef0f4','#8a8e9a'],sokutai:['r','#2a2040','#1a1a1a']};
-function playerFull(mood,P0){const P=P0||PL(),g=P.g==='f'?'f':'m',o=P.out||'school',L='#3b2416',st=`stroke="${L}" stroke-width="2.2" stroke-linejoin="round"`,SK='#ffe6d4';
+function playerFull(mood,P0){{const im=window.G3P&&cfg.fig3d!==false&&G3P.pl(P0||PL());if(im)return `<svg class="masc pl p3d m-${mood}" viewBox="24 6 72 114" aria-hidden="true"><g class="m-all"><image href="${im}" x="0" y="0" width="120" height="120"/></g></svg>`}const P=P0||PL(),g=P.g==='f'?'f':'m',o=P.out||'school',L='#3b2416',st=`stroke="${L}" stroke-width="2.2" stroke-linejoin="round"`,SK='#ffe6d4';
   const [ty,c,sh]=LOWB[o+'_'+g]||LOWB[o]||LOWB['school_'+g];let lw='';
   const shoes=`<ellipse cx="45" cy="190" rx="11" ry="6" fill="${sh}" ${st}/><ellipse cx="75" cy="190" rx="11" ry="6" fill="${sh}" ${st}/>`;
   if(ty==='p')lw=`<path d="M32 116H88L86 186H64L60 140L56 186H34Z" fill="${c}" ${st}/><path d="M60 128V150" stroke="${L}" stroke-width="1.6" opacity=".5"/>${shoes}`;
@@ -4264,8 +4266,8 @@ function outfit(g,out){
     astro:{body:'#eef0f4',sleeve:'#eef0f4',col:'#c8ccd6',leg:'#eef0f4',shoe:'#8a8e9a'},sokutai:{body:'#2a2040',sleeve:'#2a2040',col:'#c9a23c',leg:'#2a2040',shoe:'#1a1a1a',robe:1,obi:'#c9a23c'}}[out]||null;
   return L||outfit(g,'school');
 }
-function PL(){
-  const c=(window.APP&&APP.cfg)||{},P=c.pl||{},g=P.g==='f'?'f':'m',HAIR=(window.APP&&APP.HAIR)||{};
+function PL(P0){
+  const c=(window.APP&&APP.cfg)||{},P=P0||c.pl||{},g=P.g==='f'?'f':'m',HAIR=(window.APP&&APP.HAIR)||{};
   const EY=(window.APP&&APP.EYES)||{};
   const o={...outfit(g,P.out||'school'),hair:(HAIR[P.hair]||HAIR.black||[0,'#26232f'])[1],acc:P.acc||'none',iris:(EY[P.eye]||EY.brown||[0,'#5a3420'])[1]};if(g==='f')o.long=1;else delete o.long;
   return o}
@@ -5507,10 +5509,25 @@ const G3=(()=>{
     drawEnt(U,{m:pm,x:0,z:0,y:0,ry:DIRY[d],sc:1.3,walk:f>0},tm);if(pet&&!(d==='up'||d==='right'))drawEnt(U,{m:pet,x:po[0],z:po[1],y:0,ry:DIRY[d],sc:1,walk:f>0,pet:1},tm*1.4);
     x2.drawImage(can,0,0,S2,S2,f*S2,r*S2,S2,S2)}});
   can.width=ow;can.height=oh;SPR={key,res:c2.toDataURL()};return SPR.res}
- return{status,active,can3,draw,hide,battle,title,sprites,reset(){built=null;bKey=null}};
+ const POR=new Map();
+ function portrait(P,k,S){S=S||256;const key=(P?JSON.stringify(P):'')+'|'+(k||'')+'|'+S;if(POR.has(key))return POR.get(key);if(OPEN||!init())return null;
+  const lk=P?PL(P):null;if(!lk&&!(k&&PETC[k]))return null;
+  const ow=can.width,oh=can.height;can.width=S;can.height=S;gl.viewport(0,0,S,S);gl.disable(gl.SCISSOR_TEST);
+  const cam=lk?[0,1.4,3.4]:[0,.8,2.3],tg=lk?[0,.76,0]:[0,.36,0],VP=mul(persp(lk?.5:.5,1,.1,30),look(cam,tg,[0,1,0]));
+  gl.useProgram(pr);const U=n=>gl.getUniformLocation(pr,n);gl.uniformMatrix4fv(U('VP'),false,VP);gl.uniformMatrix4fv(U('L'),false,I4);gl.uniform3fv(U('ld'),nr([-.45,1,.9]));gl.uniform3fv(U('cam'),cam);
+  gl.uniform3fv(U('sun'),[1.08,1.03,.95]);gl.uniform3fv(U('sky'),[.66,.7,.82]);gl.uniform3fv(U('gnd'),[.45,.4,.34]);gl.uniform3fv(U('fogc'),[1,1,1]);gl.uniform1f(U('night'),0);gl.uniform1f(U('blob'),0);gl.uniform1f(U('lit'),0);gl.uniform1f(U('alpha'),1);
+  const keep=LIT;LIT=[];setLights(U,0,0);LIT=keep;gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shadowTex);gl.uniform1i(U('sm'),0);gl.uniform1f(U('nosh'),1);gl.uniform1f(U('outl'),0);gl.uniform1f(U('toon'),0);gl.uniform1f(U('tex'),0);setWind(U,'dorf');gl.uniform1f(U('fogn'),0);gl.uniform1f(U('flash'),0);gl.uniform1f(U('wat'),0);
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);const T0=.4;gl.uniform1f(U('tm'),T0);
+  if(lk)drawEnt(U,{m:getModel('pl:'+JSON.stringify(lk),()=>chibi(lk)),x:0,z:0,y:0,ry:.32,sc:1,walk:false},T0*1000);
+  else drawEnt(U,{m:getModel('pet:'+k,()=>animal(PETC[k],k)),x:0,z:0,y:0,ry:-.38,sc:1,walk:false,pet:1},T0*1000);
+  const c2=document.createElement('canvas');c2.width=S;c2.height=S;c2.getContext('2d').drawImage(can,0,0);can.width=ow;can.height=oh;
+  const url=c2.toDataURL();if(POR.size>160)POR.clear();POR.set(key,url);return url}
+ return{status,active,can3,draw,hide,battle,title,sprites,portrait,reset(){built=null;bKey=null}};
 })();
 
 window.G3S=()=>{try{return G3.sprites()}catch(e){console.error(e);return null}};
+window.G3P={pl:P=>{try{return G3.portrait(P,null)}catch(e){console.error(e);return null}},pet:k=>{try{return G3.portrait(null,k)}catch(e){console.error(e);return null}}};
+setTimeout(()=>{try{const st=document.querySelector('#start');if(st&&!st.hidden)APP.show('start')}catch(e){}},0);
 /* ---------- Greifautomat & Gachapon ---------- */
 const PRIZE=['🧸','🐱','🐼','🦊','🐰','🐸'];var MGS=null;
 function playMachine(k){const tok=S.tok??3;S.tok=tok;
