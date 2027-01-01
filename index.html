@@ -1221,7 +1221,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 01.01.2027 · 4</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 01.01.2027 · 5</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -2397,7 +2397,7 @@ function result(){
   const rn=$('#rnext');rn.hidden=true;$('#rerr').className='go';$('#rhome').textContent='Zur Übersicht';$('#ragain').textContent='Neue Runde';$('#rlesson').innerHTML='';
   if(Q.lesson){
     const st=p>=95?3:p>=85?2:p>=70?1:0,P=cfg.path||(cfg.path={}),was=P[Q.lesson]||0;
-    let lb=0;if(st>was){P[Q.lesson]=st;lb=(was?0:20)+10*(st-was);save();const G=gain(lb);Q.lmsg=gainMsg(G)}
+    let lb=0;if(st>was)P[Q.lesson]=st;if(st){lb=20+10*st;save();const G=gain(lb);Q.lmsg=gainMsg(G)}
     const Ls=lessonList(),i=Ls.findIndex(x=>x.id===Q.lesson),nx=Ls[i+1];
     const bs=Math.max(st,was);$('#rlesson').innerHTML=`<div class="starsbig">${'★'.repeat(bs)}${'☆'.repeat(3-bs)}</div>${st<was?`<p class="keepst">Diesmal ${'★'.repeat(st)}${'☆'.repeat(3-st)} – deine ${was} ${was===1?'Stern bleibt':'Sterne bleiben'} erhalten.</p>`:''}<p>${st?(lb?`Lektion bestanden! +${lb} XP Bonus`:'Lektion bestanden!'):'Noch nicht bestanden. Ab 70 % geht es weiter, du schaffst das!'}${Q.lmsg||''}</p>`;Q.lmsg='';
     if(st&&nx){rn.hidden=false;rn.textContent='Nächste Lektion: '+nx.title;rn.onclick=()=>startLesson(nx.id);$('#rerr').className='ghost'}
@@ -2482,10 +2482,10 @@ const LESSONS=[];
   let sec='',acc=[];
   const hdr=n=>{sec=n;acc=[];LESSONS.push({hdr:n})};
   const add=(id,title,icon,items,review)=>{if(!review)acc.push(...items.filter(x=>!acc.includes(x)));LESSONS.push({id,title,icon,items,review:!!review,sec,pool:review?items:[...acc]})};
-  const RN=['Vokale','K-Reihe','S-Reihe','T-Reihe','N-Reihe','H-Reihe','M-Reihe','Y-Reihe','R-Reihe','W-Reihe','Das ん'];
+  const RN=['Vokale','K-Reihe','S-Reihe','T-Reihe','N-Reihe','H-Reihe','M-Reihe','Y-Reihe','R-Reihe','Wa, Wo und N'],GOJL=[...GOJ.slice(0,9),'わをん'];
   for(const [kt,key,nm] of [[0,'hira','Hiragana'],[1,'kata','Katakana']]){
     const T=kt?toK:(x=>x);hdr(nm);const done=[];
-    GOJ.forEach((r,i)=>{const its=byQ(key,[...r].filter(c=>c!=='・').map(T));done.push(...its);add(key+(i+1),RN[i],T(r[0]),its);
+    GOJL.forEach((r,i)=>{const its=byQ(key,[...r].filter(c=>c!=='・').map(T));done.push(...its);add(key+(i+1),RN[i],T(r[0]),its);
       if(i===3||i===7)add(key+'w'+i,'Wiederholung','復',[...done],true)});
     add(key+'wall','Alle '+nm,'復',[...done],true);
     const D1=byQ('daku',[...'がぎぐげござじずぜぞ'].map(T)),D2=byQ('daku',[...'だでどばびぶべぼぱぴぷぺぽ'].map(T));
@@ -2619,7 +2619,7 @@ function lnPick(j){const s=LN.steps[LN.i],o=s.opts[j],it=s.it,bs=$('#lnstage').q
     if(s.k==='quiz'){if(!s.again){LN.qFirst++;s.again=1;lnRec(it,false);LN.steps.push({k:'quiz',it,again:1})}bs.forEach((b,k)=>{if(s.opts[k]===it)b.classList.add('lnhint')});lnBub(`Das war <b>„${o.a}“</b>. <span class="jp">${it.q}</span> ist <b>„${it.a}“</b> – tippe auf die richtige Lesung. Es kommt später noch einmal.`)}
     else{bs.forEach((b,k)=>{if(s.opts[k]===it)b.classList.add('lnhint')});lnBub(`Nicht ganz. <span class="jp">${it.q}</span> klingt wie <b>„${it.a}“</b> – tippe darauf.`)}}}
 function lnFinish(){const l=LN.l,tot=LN.its.length,p=Math.round(LN.qOk/Math.max(1,tot)*100),st=p>=95?3:p>=80?2:1,P=cfg.path||(cfg.path={}),was=P[l.id]||0;
-  let msg='';if(st>was){P[l.id]=st;const lb=(was?0:20)+10*(st-was);save();msg=` +${lb} XP Bonus`+gainMsg(gain(lb))}else save();
+  let msg='';if(st>was)P[l.id]=st;{const lb=20+10*st;save();msg=` +${lb} XP Bonus`+gainMsg(gain(lb))}
   const Ls=lessonList(),i=Ls.findIndex(x=>x.id===l.id),nx=Ls[i+1];$('#lnbar').style.width='100%';$('#lnstep').textContent='Geschafft!';
   $('#lnmasc').innerHTML=duo('joy','party','joy','party');lnBub(`${pName()?pName()+', du':'Du'} kannst jetzt ${tot===1?'dieses Zeichen':'alle '+tot+' Zeichen'} lesen <i>und</i> schreiben. おめでとう!`);
   const bs=Math.max(st,was);$('#lnstage').innerHTML=`<div class="lnend"><div class="starsbig">${'★'.repeat(bs)}${'☆'.repeat(3-bs)}</div>${st<was?`<p class="keepst">Diesmal ${'★'.repeat(st)}${'☆'.repeat(3-st)} – deine ${was} ${was===1?'Stern bleibt':'Sterne bleiben'} erhalten.</p>`:''}<div class="lnrow jp">${LN.its.map(x=>x.q).join(' ')}</div><p>Lektion „${l.title}“ bestanden!${msg}</p><p class="lnsub">Im Quiz ${LN.qOk} von ${tot} beim ersten Versuch richtig.</p>
