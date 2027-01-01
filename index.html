@@ -1226,7 +1226,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 01.01.2027 · 6</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 1</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -5079,6 +5079,28 @@ const G3=(()=>{
   gl.uniformMatrix4fv(gl.getUniformLocation(sp,'L'),false,Lm);gl.uniformMatrix4fv(gl.getUniformLocation(sp,'Mo'),false,I4);gl.bindVertexArray(scene.v);gl.drawArrays(gl.TRIANGLES,0,scene.n);if(scene===sceneMain)objM.forEach(m=>{gl.bindVertexArray(m.v);gl.drawArrays(gl.TRIANGLES,0,m.n)});gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
  /* ---------- Figuren ---------- */
  const part=fn=>{const b0=B;B=Buf();fn();const m=upload(B);B=b0;return m};
+ /* Haarsträhnen der Blender-Figuren (Kana-Chibi): Kurve B->C->E, weiches Profil, glatte Normalen */
+ function hairLock(Bb,Cb,Eb,br,dicke,mode,col,hl){const K=.68,T=p=>[p[0]*K,(p[2]-1.36)*K+.22,-p[1]*K],H0=[0,.02,1.39];
+  {const d=Math.hypot(Bb[0]-H0[0],Bb[1]-H0[1],Bb[2]-H0[2]);if(d>.38){const f=.38/d;Bb=Bb.map((x,i)=>H0[i]+(x-H0[i])*f)}}
+  const P0=T(Bb),P1=T(Cb),P2=T(Eb),Hc=T(H0),b=br*K,bz=(u)=>[0,1,2].map(i=>(1-u)*(1-u)*P0[i]+2*(1-u)*u*P1[i]+u*u*P2[i]),bt=(u)=>nr([0,1,2].map(i=>2*(1-u)*(P1[i]-P0[i])+2*u*(P2[i]-P1[i])));
+  let l=0,pp=bz(0);for(let k=1;k<=16;k++){const q=bz(k/16);l+=Math.hypot(q[0]-pp[0],q[1]-pp[1],q[2]-pp[2]);pp=q}
+  const R=[];for(let k=4;k>0;k--){const a=k/4*Math.PI/2;R.push([-l/2-b*.6*Math.sin(a),b*Math.cos(a)])}
+  let rmin=mode===1?.3:mode==='glatt'?.62:.14,ex=mode===1?.7:.8;
+  for(let k=0;k<=12;k++){const t=k/12;R.push([-l/2+t*l,mode==='glatt'?b*(1-.38*t)*(1+.06*Math.sin(Math.PI*t)):b*Math.max(rmin,Math.pow(1-t,ex))*(1+.18*Math.sin(Math.PI*t))])}
+  const re=b*rmin;for(let k=1;k<=4;k++){const a=k/4*Math.PI/2;R.push([l/2+re*.8*Math.sin(a),re*Math.cos(a)])}
+  const seg=10,rings=R.map(([z,r])=>{let u=(z+l/2)/l,e=0;if(u<0){e=u*l;u=0}if(u>1){e=(u-1)*l;u=1}const tg=bt(u),c0=bz(u),P=c0.map((x,i)=>x+tg[i]*e);
+   let no=nr(sub(P,Hc));const d=no[0]*tg[0]+no[1]*tg[1]+no[2]*tg[2];no=nr(no.map((x,i)=>x-tg[i]*d));const si=cr(tg,no),cc=mix(hl,col,Math.min(1,Math.max(0,u*1.6)));
+   const vs=[];for(let i=0;i<=seg;i++){const a=i/seg*6.2832,ca=Math.cos(a),sa=Math.sin(a);vs.push({p:[0,1,2].map(j=>P[j]+r*(ca*si[j]+sa*dicke*no[j])),n:nr([0,1,2].map(j=>ca*si[j]+sa/dicke*no[j])),c:cc})}return vs});
+  const V=v=>{B.p.push(...v.p);B.n.push(...v.n);B.c.push(v.c[0],v.c[1],v.c[2],0);B.w.push(0)};
+  for(let k=0;k<rings.length-1;k++)for(let i=0;i<seg;i++){const a=rings[k][i],b2=rings[k][i+1],c=rings[k+1][i],d=rings[k+1][i+1];V(a);V(c);V(b2);V(b2);V(c);V(d)}}
+ function kanaHair(L,HA,HL){const f=!!L.long,rad=d=>d*Math.PI/180;
+  if(f){[[[-.16,-.36,1.78],[.08,-.52,1.72],[.33,-.4,1.5],.17],[[-.04,-.4,1.76],[.26,-.5,1.68],[.45,-.24,1.44],.15],[[-.24,-.38,1.76],[-.02,-.53,1.66],[.12,-.46,1.5],.15],[[-.26,-.37,1.76],[-.38,-.45,1.68],[-.42,-.3,1.5],.13]].forEach(([B_,C_,E_,br])=>hairLock(B_,C_,E_,br,.42,1,HA,HL));
+   [-1,1].forEach(s=>hairLock([s*.3,-.35,1.74],[s*.53,-.4,1.5],[s*.47,-.22,1.12],.14,.45,'glatt',HA,HL));
+   if(!L.bun){for(let i=0;i<9;i++){const g=rad(95+i*170/8),sx=Math.sin(g),sy=-Math.cos(g),en=.58+.04*Math.sin(i*1.7),B_=[sx*.46,sy*.43+.02,1.62],E_=[sx*.5,sy*.47+.02,en];hairLock(B_,[sx*.58,sy*.55+.02,(B_[2]+E_[2])/2+.16],E_,.17,.45,'glatt',HA,HL)}
+    [-1,1].forEach(s=>[[58,1.02],[72,.86],[84,.74]].forEach(([g,en],k)=>{const a=rad(g),B_=[s*Math.sin(a)*.46,-Math.cos(a)*.43,1.64],E_=[s*Math.sin(a)*.5,-Math.cos(a)*.47-.02,en];hairLock(B_,[s*Math.sin(a)*.58,-Math.cos(a)*.53,(B_[2]+E_[2])/2+.16],E_,[.1,.11,.12][k],.45,'glatt',HA,HL)}))}}
+  else{for(let i=0;i<9;i++){const t=i/8*2-1,w=t*rad(62),bx=Math.sin(w)*.44,by=-Math.cos(w)*.44,B_=[bx,by+.06,1.72],E_=[bx*1.08+t*.03,by-.07,1.62-.15*(1-.3*Math.abs(t))];hairLock(B_,B_.map((x,j)=>(x+E_[j])/2),E_,.12,.6,0,HA,HL)}
+   [[-40,.92,.2],[-10,1,.24],[25,.95,.22],[60,.85,.18],[-75,.8,.16],[150,.7,.2],[190,.72,.22],[215,.6,.18]].forEach(([g,hh,l])=>{const a=rad(g),bx=Math.sin(a)*.3,by=-Math.cos(a)*.3,B_=[bx*.9,by*.9,1.47+.42*hh],E_=[bx*1.6,by*1.6,1.44+.5*hh+l*.3];hairLock(B_,B_.map((x,j)=>(x+E_[j])/2),E_,.14,.75,0,HA,HL)});
+   [-1,1].forEach(s=>{const B_=[s*.44,-.04,1.45],E_=[s*.47,-.12,1.17];hairLock(B_,B_.map((x,j)=>(x+E_[j])/2),E_,.09,.6,0,HA,HL)})}}
  function chibi(L){B=Buf();sd=7;const SK=hx('#ffdcc8'),SK2=hx('#f0b8a0'),HA=hx(L.hair||'#3a2a1a'),HL=mix(HA,[1,1,1],.18),HD=mix(HA,[0,0,0],.25),body=hx(L.body||'#3a6ad8'),BD=mix(body,[0,0,0],.18),sl=hx(L.sleeve||L.body||'#3a6ad8'),leg=hx(L.leg||'#2a3050'),sh=hx(L.shoe||'#3a2a1a'),col=hx(L.col||'#ffffff');
   const parts=[],sm=(o,rx,ry,rz,c,t)=>blob(o,rx,ry,rz,c,t||0,0,0,1);
   // Beine mit Socken und runden Schuhen
@@ -5101,12 +5123,11 @@ const G3=(()=>{
    sm({x:0,y:.22,z:0},.34,.32,.31,SK,mix(SK,[1,1,1],.25));sm({x:0,y:.09,z:.13},.24,.14,.2,SK);
    [-1,1].forEach(s_=>{sm({x:s_*.2,y:.11,z:.26},.05,.025,.012,hx('#ffa8b8'));box({x:s_*.13,y:.35,z:.29,ry:s_*.12},.09,.012,.01,HD,0)});
    sm({x:0,y:.14,z:.31},.015,.012,.01,SK2);box({x:0,y:.07,z:.3},.06,.014,.01,hx('#a8484a'),0);sm({x:0,y:.06,z:.3},.03,.012,.008,hx('#e87a7a'));
-   [-1,1].forEach(s_=>sm({x:s_*.33,y:.18,z:0},.04,.06,.04,SK));
+   if(!L.long||L.cap||L.bald)[-1,1].forEach(s_=>sm({x:s_*.33,y:.18,z:0},.04,.06,.04,SK));
    if(!L.bald){const C_=!!L.cap;sm({x:0,y:C_?.28:.32,z:-.06},.37,C_?.3:.34,.34,HA,HL);if(!C_)sm({x:0,y:.44,z:.06},.33,.16,.27,HA,HL);
-    for(let k=0;k<6;k++){const x=-.24+k*.096,len=.14+(k%2)*.05;cyl({x,y:.42-len,z:.27-Math.abs(x)*.25},0,.075,len+.04,6,k%2?HA:HD)}
-    [-1,1].forEach(s_=>{sm({x:s_*.3,y:.16,z:.08},.07,.2,.09,HA,HL);cyl({x:s_*.31,y:-.06,z:.1},0,.05,.14,6,HA)});
-    if(!C_)cyl({x:.04,y:.56,z:.02},.025,0,.16,5,HA);
-    if(L.long){sm({x:0,y:.06,z:-.2},.3,.42,.16,HA,HL);[-1,1].forEach(s_=>sm({x:s_*.26,y:-.12,z:-.08},.1,.3,.1,HA,HL))}
+    if(C_){for(let k=0;k<6;k++){const x=-.24+k*.096,len=.14+(k%2)*.05;cyl({x,y:.42-len,z:.27-Math.abs(x)*.25},0,.075,len+.04,6,k%2?HA:HD)}
+     [-1,1].forEach(s_=>{sm({x:s_*.3,y:.16,z:.08},.07,.2,.09,HA,HL);cyl({x:s_*.31,y:-.06,z:.1},0,.05,.14,6,HA)});if(L.long){sm({x:0,y:.06,z:-.2},.3,.42,.16,HA,HL)}}
+    else{kanaHair(L,HA,HL);cyl({x:.04,y:.56,z:.02},.025,0,.16,5,HA)}
     if(L.bun){sm({x:0,y:.62,z:-.12},.15,.14,.15,HA,HL);box({x:0,y:.6,z:-.12,ry:.5},.4,.025,.025,hx('#c8a050'))}
     if(L.cap){const cc=hx(L.cap);sm({x:0,y:.44,z:-.04},.4,.25,.39,cc,mix(cc,[1,1,1],.2));cyl({x:0,y:.4,z:-.04},.39,.4,.06,20,mix(cc,[0,0,0],.15));box({x:0,y:.42,z:.36},.42,.03,.24,mix(cc,[0,0,0],.1));sm({x:0,y:.69,z:-.04},.04,.03,.04,mix(cc,[1,1,1],.4))}}
    else sm({x:0,y:.26,z:-.02},.35,.33,.33,SK,mix(SK,[1,1,1],.25));
@@ -5118,7 +5139,7 @@ const G3=(()=>{
    if(L.mask)box({x:0,y:.06,z:.25},.5,.16,.14,hx('#2b2b36'))});
   parts.push({k:'head',piv:[0,.8,0],m:head});
   parts.push({k:'eyes',piv:[0,.98,.3],m:part(()=>[-1,1].forEach(s_=>{const x=s_*.125,ir=hx(L.iris||'#4a2a20');sm({x,y:0,z:-.005},.078,.098,.03,[1,1,1]);sm({x,y:-.01,z:.012},.06,.08,.022,ir,mix(ir,[1,1,1],.35));sm({x,y:-.015,z:.024},.033,.048,.012,hx('#120a0a'));
-   sm({x:x+.022,y:.025,z:.033},.02,.024,.006,[1,1,1]);sm({x:x-.02,y:-.04,z:.032},.01,.012,.005,[1,1,1]);box({x,y:.085,z:.012,ry:0},.17,.022,.03,hx('#1a1010'));box({x:x+s_*.08,y:.075,z:.008},.04,.016,.02,hx('#1a1010'))}))});
+   sm({x:x+.022,y:.025,z:.033},.02,.024,.006,[1,1,1]);sm({x:x-.02,y:-.04,z:.032},.01,.012,.005,[1,1,1]);for(let k=0;k<=8;k++){const a=(22+k*17)*Math.PI/180;sm({x:x+Math.cos(a)*.082,y:-.012+Math.sin(a)*(L.long?.1:.092),z:.014},.016,.014,.012,hx('#1a1010'))}if(L.long)box({x:x+s_*.085,y:.05,z:.008,ry:0},.03,.014,.016,hx('#1a1010'))}))});
   const m=upload(B);B=null;m.parts=parts;m.toon=1;return m}
  function animal(cols,k){B=Buf();sd=11;const[a,b,c,d]=cols.map(hx);
   if(k==='tsuru'){blob({x:0,y:.45,z:0},.24,.2,.3,a,0,0,0,1);cyl({x:0,y:.55,z:.15},.05,.04,.4,6,a);blob({x:0,y:.95,z:.2},.1,.1,.1,a,0,0,0,1);blob({x:0,y:1.04,z:.2},.06,.03,.06,d,0,0,0,1);cyl({x:0,y:.95,z:.28},.03,0,.12,4,hx('#e8c050'));[-.06,.06].forEach(x=>cyl({x,y:0,z:0},.02,.02,.3,4,hx('#2a2a2a')));const m=upload(B);B=null;return m}
