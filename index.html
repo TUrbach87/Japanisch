@@ -1275,7 +1275,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <div class="cats" id="cats"></div>
 
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 15</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 16</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
@@ -3466,7 +3466,12 @@ function extrasCard(){return `<div class="rkcard xtr"><h3>Extras</h3><div class=
   <button data-x="news"><span class="jp">新</span><b>Was ist neu?</b><small>Alle Änderungen im Programm</small></button></div></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b||!b.closest('.xtr'))return;({diary:openDiary,duel:openDuel,speak:openSpeak,stats:openStats,zen:openZen,news:()=>appNews(true)})[b.dataset.x]()});
 
-const APP_NEWS={id:'2027-01-03b',items:[
+const APP_NEWS={id:'2027-01-02c',items:[
+ ['📂','Quiz übersichtlicher','„Eigene Mischung“ und „Einstellungen“ sind jetzt aufklappbare Menüs, die Einstellungen stehen direkt unter der Mischung. Die Schalter für Romaji-Hilfe und Vorlesen werden wieder richtig angezeigt.'],
+ ['🐾','Größere Figuren im Quiz','Deine Figur ist oben im Quiz größer. Tier-Begleiter sind kleiner als du, menschliche Begleiter gleich groß.'],
+ ['🔠','Kana Quest: Größere Lehrer-Fragen','Beim Lernen mit den Lehrern sind die Antworten doppelt und die Fragen anderthalbmal so groß.'],
+ ['🗿','Kana Quest: Hachikō-Statue','In Tokio steht Hachikō jetzt als Bronze-Statue auf einem Podest.'],
+ ['✨','„Was ist neu?“','Diese Hinweistafel findest du jederzeit im Status auf dem Startbildschirm.'],
  ['日','Tagebuch','Deine Figur schreibt jeden Tag einen kurzen Eintrag auf Japanisch. Tippe auf einen Satz für die Übersetzung – im Startbildschirm über deine Figur unter „Extras“.'],
  ['対','Duell zu zweit','Zwei Spieler, ein Handy: Wer beantwortet dieselbe Frage richtig und schneller?'],
  ['話','Sprechen üben','Sprich Wörter laut – die App prüft, ob sie dich verstanden hat.'],
