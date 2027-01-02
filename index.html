@@ -1207,12 +1207,17 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
 .duturn{text-align:center;font-size:16px}.duq{text-align:center;font-size:56px;line-height:1.2;padding:8px 0}.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.duo .opt{min-height:54px;border:2px solid #e0c896;background:#fff;border-radius:12px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;color:#2a1a12}.duo .opt.ok{background:#3ab06a;color:#fff;border-color:#2a8a4a}.duo .opt.bad{background:#e8553a;color:#fff;border-color:#c8321c}
 .duans{text-align:center;margin:0;font-size:16px}.dur{border-radius:10px;padding:7px 10px;font-size:14px}.dur.ok{background:#e3f5e8;color:#1a6a3a}.dur.bad{background:#fbe4dc;color:#a8321c}.duwin{text-align:center;font-size:17px;margin:0}.duwinbig{text-align:center;font-size:56px}
 .sp{display:grid;gap:10px;text-align:center}.spw b{display:block;font-size:44px;line-height:1.2}.spw small{font-size:14px;color:#7a5a3a}.spbt{display:flex;gap:8px;justify-content:center}.spbt .go{width:auto;padding:12px 22px}.sprec.on{animation:sppulse 1s infinite}@keyframes sppulse{50%{transform:scale(1.06)}}.spstk{font-size:13px;color:#c8321c;font-weight:700}
+
+#start .sthd{display:grid!important;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:12px;row-gap:6px;align-items:center}
+#start .sthd>.stav{grid-column:1;grid-row:1/3}#start .sthd>.stt{grid-column:2;grid-row:1/3;align-self:center}#start .sthd>.stsnd{grid-column:3;grid-row:1;justify-self:center}#start .sthd>.stfire{grid-column:3;grid-row:2;justify-self:center}
+#start .sthd>.stlv{grid-column:1/-1;margin-top:4px}#start .sthd>#stsub{grid-column:1/-1;font-size:13px;font-weight:700}#start .sthd>.stinfo{grid-column:1/-1;margin-top:0}
+#start .stt b{font-size:22px}#start .strew{font-weight:600}
 </style>
 </head>
 <body>
 <section id="start" hidden>
   <div class="stbg"><div class="ststars"></div><svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><path class="m1" d="M0 260V170L90 120L150 150L230 60Q250 50 270 60L350 130L400 110V260Z"/><path class="m2" d="M230 60Q250 50 270 60L292 82L280 78L270 88L258 78L246 90L236 80L218 84Z"/><path class="m3" d="M0 260V210Q100 180 200 205T400 195V260Z"/></svg></div>
-  <div class="sthd"><button class="stav" id="stav" aria-label="Meine Punkte und Ränge"></button><div class="stt"><small class="stgr" id="stgr">こんにちは</small><b id="sthi">Willkommen!</b><small id="stsub">Bereit für dein Abenteuer?</small><div class="stlv"><i id="stlvn">Lv 1</i><div class="stbar"><span id="stbar"></span></div></div><div class="stinfo" id="stinfo"></div></div><div class="stfire" id="stfire"></div><button class="stsnd" id="stsnd" aria-label="Ton an oder aus"></button></div>
+  <div class="sthd"><button class="stav" id="stav" aria-label="Meine Punkte und Ränge"></button><div class="stt"><small class="stgr" id="stgr">こんにちは</small><b id="sthi">Willkommen!</b></div><button class="stsnd" id="stsnd" aria-label="Ton an oder aus"></button><div class="stfire" id="stfire"></div><div class="stlv"><i id="stlvn">Lv 1</i><div class="stbar"><span id="stbar"></span></div></div><small id="stsub">Bereit für dein Abenteuer?</small><div class="stinfo" id="stinfo"></div></div>
   <div class="stgrid" id="stgrid"></div>
 </section>
 <div class="tm" id="tmpl" hidden><div class="sky"></div><div class="ground"></div><div class="stairs"></div>
@@ -1258,7 +1263,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
       <button class="sw" id="auto"><span>Nach jeder Antwort automatisch vorlesen</span><i></i></button>
     </div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 13</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 14</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="ghost" id="newsbtn" style="margin:10px 0 4px">✨ Was ist neu?</button>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
@@ -3209,8 +3214,8 @@ function renderStart(){if(!window.__newsTried){window.__newsTried=1;setTimeout((
   $('#stlvn').textContent='Stufe '+(li+1);$('#stbar').style.width='0%';setTimeout(()=>{$('#stbar').style.width=(li<MX-1?Math.min(100,Math.round((xp-lo)/Math.max(1,hi-lo)*100)):100)+'%'},250);
   {const D=dayXp(),gl=cfg.goal||100,ol=lvOf(xp),nxt=REWARDS.find(r=>r.lv>ol+1),days=[6,5,4,3,2,1,0].map(n=>{const ds=dayShift(today(),-n),v=(cfg.hist||{})[ds]||0;return `<i class="${v>=gl?'full':v>0?'part':''}" title="${ds}"></i>`}).join('');
    $('#stinfo').innerHTML=(li<MX-1?`<small>Noch ${Math.max(0,hi-xp).toLocaleString('de-DE')} XP bis Stufe ${li+2}: <span class="jp">${stName(li+1)[0]}</span>${STC[li+1]&&xp>=hi?' – Bedingung: '+STC[li+1].t:''}</small>`:'<small>Höchste Stufe erreicht: Legende!</small>')
-    +`<div class="stday"><span>Heute ${Math.min(D.xp,9999)}/${gl} XP</span><span class="week">${days}</span></div><div class="stbar day"><span style="width:${Math.min(100,Math.round(D.xp/gl*100))}%"></span></div>`
-    +(nxt?`<small>Nächste Belohnung ab ${lvMin(nxt.lv-1).toLocaleString('de-DE')} XP: ${nxt.n}</small>`:'<small>Alle Belohnungen freigeschaltet!</small>')}
+    +(nxt?`<small class="strew">🎁 Nächste Belohnung ab ${lvMin(nxt.lv-1).toLocaleString('de-DE')} XP: <b>${nxt.n}</b></small>`:'<small class="strew">🎁 Alle Belohnungen freigeschaltet!</small>')
+    +`<div class="stday"><span>Heute ${Math.min(D.xp,9999)}/${gl} XP</span><span class="week">${days}</span></div><div class="stbar day"><span style="width:${Math.min(100,Math.round(D.xp/gl*100))}%"></span></div>`}
   $('#stav').innerHTML=player('happy','');
   $('#stfire').className='stfire'+(sk?'':' off');$('#stfire').innerHTML=`<svg viewBox="0 0 24 24"><path d="M12 2C9 7 5 9 5 14a7 7 0 0 0 14 0c0-3-2-5-3-7-1 2-2 3-3 3 1-3 0-6-1-8z" fill="#ff7a3a"/><path d="M12 12c-2 2-3 3-3 5a3 3 0 0 0 6 0c0-2-1-3-3-5z" fill="#ffd34a"/></svg>${sk}`;$('#stfire').title=sk?`${sk} Tage in Folge gelernt`:'Heute noch nicht gelernt';
   $('#stsnd').innerHTML=SNDIC(cfg.uisnd!==false);{const op=cfg.wkOpen||{},un=Array.from({length:cfg.wk||0},(_,i)=>i+1).some(n=>!op[n]);$('#stav').classList.toggle('hasscroll',un)}
