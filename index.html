@@ -1225,6 +1225,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
 .bugc{display:flex;flex-wrap:wrap;gap:6px}.bugc .chip{border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:6px 12px;font-size:13.5px;color:inherit}.bugc .chip.on{background:var(--btn);color:#fff;border-color:var(--btn)}
 #bugtx{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:15px;resize:vertical;background:#fff;color:inherit}.bugi{font-size:12px;color:var(--mute);margin:0}.bugf .go{margin-top:4px}
 .bugok{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;background:#e4f6ea;border:1.5px solid #6ac48a;color:#1e5a34;border-radius:12px;padding:10px 12px;font-size:14px}.bugok[hidden]{display:none}.bugok small{grid-column:2;font-size:12.5px}
+#home .qhero,#home .rewhero.qhero{display:none!important}
 </style>
 </head>
 <body>
@@ -1279,7 +1280,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <div class="cats" id="cats"></div>
 
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 18</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 19</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
@@ -3487,10 +3488,10 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-bug]');if(
 document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b||!b.closest('.xtr'))return;({diary:openDiary,duel:openDuel,speak:openSpeak,stats:openStats,zen:openZen,news:()=>appNews(true)})[b.dataset.x]()});
 
 const APP_NEWS={id:'2027-01-02d',items:[
+ ['📝','Quiz aufgeräumt','Die Figuren-Kachel oben im Quiz ist weg – du kommst direkt zu Mischung, Einstellungen und Lektionen. Deine Figur findest du weiter im Startbildschirm und unter „Figur“.'],
  ['報','Fehler melden','Etwas funktioniert nicht? Im Startbildschirm unter Status → Extras → „Fehlermeldung“ kannst du es direkt per E-Mail melden. Nach dem Senden bekommst du eine Bestätigung.'],
  ['📂','Quiz übersichtlicher','„Eigene Mischung“ und „Einstellungen“ sind jetzt aufklappbare Menüs, die Einstellungen stehen direkt unter der Mischung. Die Schalter für Romaji-Hilfe und Vorlesen werden wieder richtig angezeigt.'],
- ['🐾','Größere Figuren im Quiz','Deine Figur ist oben im Quiz größer. Tier-Begleiter sind kleiner als du, menschliche Begleiter gleich groß.'],
- ['🔠','Kana Quest: Größere Lehrer-Fragen','Beim Lernen mit den Lehrern sind die Antworten doppelt und die Fragen anderthalbmal so groß.'],
+  ['🔠','Kana Quest: Größere Lehrer-Fragen','Beim Lernen mit den Lehrern sind die Antworten doppelt und die Fragen anderthalbmal so groß.'],
  ['🗿','Kana Quest: Hachikō-Statue','In Tokio steht Hachikō jetzt als Bronze-Statue auf einem Podest.'],
  ['✨','„Was ist neu?“','Diese Hinweistafel findest du jederzeit im Status auf dem Startbildschirm.'],
  ['日','Tagebuch','Deine Figur schreibt jeden Tag einen kurzen Eintrag auf Japanisch. Tippe auf einen Satz für die Übersetzung – im Startbildschirm über deine Figur unter „Extras“.'],
