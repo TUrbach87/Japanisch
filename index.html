@@ -3473,7 +3473,7 @@ function extrasCard(){return `<div class="rkcard xtr"><h3>Extras</h3><div class=
   <p class="bugi">Version, Gerät und Bildschirmgröße werden automatisch mitgeschickt. Dein Mailprogramm öffnet sich mit der fertigen Nachricht – du musst nur noch auf Senden tippen.</p>
   <button type="button" class="go" id="bugsend">✉️ Per E-Mail senden</button><button type="button" class="ghost" id="bugcopy">📋 Text kopieren</button></div></details></div>`}
 /* Empfänger-Adresse für Fehlermeldungen hier eintragen: */
-const BUG_MAIL='',BUGLOG=[];
+const BUG_MAIL='turbach@gmx.de',BUGLOG=[];
 window.addEventListener('error',e=>{BUGLOG.push((e.message||'Fehler')+(e.lineno?' (Z.'+e.lineno+')':''));if(BUGLOG.length>3)BUGLOG.shift()});
 window.addEventListener('unhandledrejection',e=>{BUGLOG.push('Promise: '+String(e.reason&&e.reason.message||e.reason).slice(0,120));if(BUGLOG.length>3)BUGLOG.shift()});
 function bugText(){const w=document.querySelector('.bugc .on'),t=($('#bugtx').value||'').trim();let g='';try{const q=JSON.parse(localStorage.getItem('kanaquest.v3')||'{}');if(q.area)g=q.area+' ('+q.x+','+q.y+')'}catch(e){}
