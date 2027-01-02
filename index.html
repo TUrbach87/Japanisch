@@ -1224,6 +1224,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
 .xtr .bugdd{margin-top:12px}.bugf{padding:4px 14px 14px;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line)}.bugf label{font-weight:700;font-size:13.5px;margin-top:8px}
 .bugc{display:flex;flex-wrap:wrap;gap:6px}.bugc .chip{border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:6px 12px;font-size:13.5px;color:inherit}.bugc .chip.on{background:var(--btn);color:#fff;border-color:var(--btn)}
 #bugtx{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:15px;resize:vertical;background:#fff;color:inherit}.bugi{font-size:12px;color:var(--mute);margin:0}.bugf .go{margin-top:4px}
+.bugok{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;background:#e4f6ea;border:1.5px solid #6ac48a;color:#1e5a34;border-radius:12px;padding:10px 12px;font-size:14px}.bugok[hidden]{display:none}.bugok small{grid-column:2;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -1278,7 +1279,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <div class="cats" id="cats"></div>
 
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 17</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 18</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
@@ -3468,7 +3469,7 @@ function extrasCard(){return `<div class="rkcard xtr"><h3>Extras</h3><div class=
   <button data-x="zen"><span class="jp">禅</span><b>Zen-Garten</b><small>Schreiben ohne Zeitdruck</small></button>
   <button data-x="news"><span class="jp">新</span><b>Was ist neu?</b><small>Alle Änderungen im Programm</small></button></div>
   <details class="qdd bugdd"><summary><span class="jp">報</span><b>Fehlermeldung</b><small>Etwas funktioniert nicht? Sag es uns!</small></summary>
-  <div class="bugf"><label>Wo ist es passiert?</label><div class="bugc">${['Quiz','Spiel','Schreiben','Figur','Lernpfad','Sonstiges'].map((t,i)=>`<button type="button" class="chip${i?'':' on'}" data-bug="${t}">${t}</button>`).join('')}</div>
+  <div class="bugf"><div id="bugok" class="bugok" hidden>✅ <b>Nachricht erfolgreich gesendet</b><small>Danke für deine Hilfe! Der Fehler wird so schnell wie möglich behoben.</small></div><label>Wo ist es passiert?</label><div class="bugc">${['Quiz','Spiel','Schreiben','Figur','Lernpfad','Sonstiges'].map((t,i)=>`<button type="button" class="chip${i?'':' on'}" data-bug="${t}">${t}</button>`).join('')}</div>
   <label for="bugtx">Was ist passiert?</label><textarea id="bugtx" rows="4" placeholder="z. B. Im Spiel bei der Lehrerin in Kyoto bleibt das Bild hängen, wenn ich …"></textarea>
   <p class="bugi">Version, Gerät und Bildschirmgröße werden automatisch mitgeschickt. Dein Mailprogramm öffnet sich mit der fertigen Nachricht – du musst nur noch auf Senden tippen.</p>
   <button type="button" class="go" id="bugsend">✉️ Per E-Mail senden</button><button type="button" class="ghost" id="bugcopy">📋 Text kopieren</button></div></details></div>`}
@@ -3481,12 +3482,12 @@ function bugText(){const w=document.querySelector('.bugc .on'),t=($('#bugtx').va
   return {sub:'Kana Quest Fehlermeldung: '+(w?w.dataset.bug:'')+' – '+(t.slice(0,40)||'ohne Text'),body:'Bereich: '+(w?w.dataset.bug:'-')+'\n\nBeschreibung:\n'+(t||'-')+'\n\n--- Technische Infos ---\n'+ver+'\nGerät: '+navigator.userAgent.slice(0,180)+'\nBildschirm: '+innerWidth+'x'+innerHeight+' @'+(devicePixelRatio||1)+'x\nSpiel-Ort: '+(g||'-')+'\nXP: '+(cfg.xp||0)+'\nLetzte Fehler: '+(BUGLOG.join(' | ')||'keine')+'\nZeit: '+new Date().toLocaleString('de-DE')}}
 function bugToast(m){if(typeof toast==='function')toast(m);else alert(m)}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-bug]');if(c){document.querySelectorAll('.bugc .chip').forEach(x=>x.classList.toggle('on',x===c));return}
-  if(e.target.closest('#bugsend')){if(!($('#bugtx').value||'').trim()){$('#bugtx').focus();bugToast('Bitte kurz beschreiben, was passiert ist.');return}const b=bugText();const a=document.createElement('a');a.href='mailto:'+BUG_MAIL+'?subject='+encodeURIComponent(b.sub)+'&body='+encodeURIComponent(b.body);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();bugToast('Danke! Bitte die E-Mail noch absenden.');return}
+  if(e.target.closest('#bugsend')){if(!($('#bugtx').value||'').trim()){$('#bugtx').focus();bugToast('Bitte kurz beschreiben, was passiert ist.');return}const b=bugText();const a=document.createElement('a');a.href='mailto:'+BUG_MAIL+'?subject='+encodeURIComponent(b.sub)+'&body='+encodeURIComponent(b.body);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>{$('#bugtx').value='';document.querySelectorAll('.bugc .chip').forEach((x,i)=>x.classList.toggle('on',!i));const ok=$('#bugok');ok.hidden=false;ok.scrollIntoView({block:'center',behavior:'smooth'});clearTimeout(window.__bugT);window.__bugT=setTimeout(()=>{ok.hidden=true},6000)},400);bugToast('✅ Nachricht erfolgreich gesendet');return}
   if(e.target.closest('#bugcopy')){const b=bugText(),tx=(BUG_MAIL?'An: '+BUG_MAIL+'\n':'')+'Betreff: '+b.sub+'\n\n'+b.body;(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>bugToast('Kopiert – füge den Text in eine E-Mail ein.'),()=>{$('#bugtx').value=tx;$('#bugtx').select();bugToast('Text markiert – bitte kopieren.')})}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b||!b.closest('.xtr'))return;({diary:openDiary,duel:openDuel,speak:openSpeak,stats:openStats,zen:openZen,news:()=>appNews(true)})[b.dataset.x]()});
 
 const APP_NEWS={id:'2027-01-02d',items:[
- ['報','Fehler melden','Etwas funktioniert nicht? Im Startbildschirm unter Status → Extras → „Fehlermeldung“ kannst du es direkt per E-Mail melden.'],
+ ['報','Fehler melden','Etwas funktioniert nicht? Im Startbildschirm unter Status → Extras → „Fehlermeldung“ kannst du es direkt per E-Mail melden. Nach dem Senden bekommst du eine Bestätigung.'],
  ['📂','Quiz übersichtlicher','„Eigene Mischung“ und „Einstellungen“ sind jetzt aufklappbare Menüs, die Einstellungen stehen direkt unter der Mischung. Die Schalter für Romaji-Hilfe und Vorlesen werden wieder richtig angezeigt.'],
  ['🐾','Größere Figuren im Quiz','Deine Figur ist oben im Quiz größer. Tier-Begleiter sind kleiner als du, menschliche Begleiter gleich groß.'],
  ['🔠','Kana Quest: Größere Lehrer-Fragen','Beim Lernen mit den Lehrern sind die Antworten doppelt und die Fragen anderthalbmal so groß.'],
