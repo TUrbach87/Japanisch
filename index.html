@@ -1226,12 +1226,14 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
 #bugtx{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:15px;resize:vertical;background:#fff;color:inherit}.bugi{font-size:12px;color:var(--mute);margin:0}.bugf .go{margin-top:4px}
 .bugok{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;background:#e4f6ea;border:1.5px solid #6ac48a;color:#1e5a34;border-radius:12px;padding:10px 12px;font-size:14px}.bugok[hidden]{display:none}.bugok small{grid-column:2;font-size:12.5px}
 #home .qhero,#home .rewhero.qhero{display:none!important}
+.sthd>#stnext{grid-column:1/-1;font-size:12.5px;opacity:.9;margin-top:-2px}#stnext:empty{display:none}
+.stav{width:68px!important;height:68px!important}.stav svg{width:95px!important;height:95px!important;margin:-47.5px 0 0 -47.5px!important;clip-path:circle(30px at 50% 46%)!important}
 </style>
 </head>
 <body>
 <section id="start" hidden>
   <div class="stbg"><div class="ststars"></div><svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><path class="m1" d="M0 260V170L90 120L150 150L230 60Q250 50 270 60L350 130L400 110V260Z"/><path class="m2" d="M230 60Q250 50 270 60L292 82L280 78L270 88L258 78L246 90L236 80L218 84Z"/><path class="m3" d="M0 260V210Q100 180 200 205T400 195V260Z"/></svg></div>
-  <div class="sthd"><button class="stav" id="stav" aria-label="Meine Punkte und Ränge"></button><div class="stt"><small class="stgr" id="stgr">こんにちは</small><b id="sthi">Willkommen!</b></div><button class="stsnd" id="stsnd" aria-label="Ton an oder aus"></button><div class="stfire" id="stfire"></div><div class="stlv"><i id="stlvn">Lv 1</i><div class="stbar"><span id="stbar"></span></div></div><small id="stsub">Bereit für dein Abenteuer?</small><div class="stinfo" id="stinfo"></div></div>
+  <div class="sthd"><button class="stav" id="stav" aria-label="Meine Punkte und Ränge"></button><div class="stt"><small class="stgr" id="stgr">こんにちは</small><b id="sthi">Willkommen!</b></div><button class="stsnd" id="stsnd" aria-label="Ton an oder aus"></button><div class="stfire" id="stfire"></div><div class="stlv"><i id="stlvn">Lv 1</i><div class="stbar"><span id="stbar"></span></div></div><small id="stnext"></small><small id="stsub">Bereit für dein Abenteuer?</small><div class="stinfo" id="stinfo"></div></div>
   <div class="stgrid" id="stgrid"></div>
 </section>
 <div class="tm" id="tmpl" hidden><div class="sky"></div><div class="ground"></div><div class="stairs"></div>
@@ -1280,7 +1282,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <div class="cats" id="cats"></div>
 
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 21</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 22</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
@@ -3231,8 +3233,8 @@ function renderStart(){if(!window.__newsTried){window.__newsTried=1;setTimeout((
   $('#stsub').textContent=`${stName(li)[3]} · ${xp.toLocaleString('de-DE')} XP`;
   $('#stlvn').textContent='Stufe '+(li+1);$('#stbar').style.width='0%';setTimeout(()=>{$('#stbar').style.width=(li<MX-1?Math.min(100,Math.round((xp-lo)/Math.max(1,hi-lo)*100)):100)+'%'},250);
   {const D=dayXp(),gl=cfg.goal||100,ol=lvOf(xp),nxt=REWARDS.find(r=>r.lv>ol+1),days=[6,5,4,3,2,1,0].map(n=>{const ds=dayShift(today(),-n),v=(cfg.hist||{})[ds]||0;return `<i class="${v>=gl?'full':v>0?'part':''}" title="${ds}"></i>`}).join('');
-   $('#stinfo').innerHTML=(li<MX-1?`<small>Noch ${Math.max(0,hi-xp).toLocaleString('de-DE')} XP bis Stufe ${li+2}: <span class="jp">${stName(li+1)[0]}</span>${STC[li+1]&&xp>=hi?' – Bedingung: '+STC[li+1].t:''}</small>`:'<small>Höchste Stufe erreicht: Legende!</small>')
-    +(nxt?`<small class="strew">🎁 Nächste Belohnung ab ${lvMin(nxt.lv-1).toLocaleString('de-DE')} XP: <b>${nxt.n}</b></small>`:'<small class="strew">🎁 Alle Belohnungen freigeschaltet!</small>')
+   $('#stnext').innerHTML=li<MX-1?`Noch ${Math.max(0,hi-xp).toLocaleString('de-DE')} XP bis Stufe ${li+2}: <span class="jp">${stName(li+1)[0]}</span>${STC[li+1]&&xp>=hi?' – Bedingung: '+STC[li+1].t:''}`:'Höchste Stufe erreicht: Legende!';
+   $('#stinfo').innerHTML=(nxt?`<small class="strew">🎁 Nächste Belohnung ab ${lvMin(nxt.lv-1).toLocaleString('de-DE')} XP: <b>${nxt.n}</b></small>`:'<small class="strew">🎁 Alle Belohnungen freigeschaltet!</small>')
     +`<div class="stday"><span>Heute ${Math.min(D.xp,9999)}/${gl} XP</span><span class="week">${days}</span></div><div class="stbar day"><span style="width:${Math.min(100,Math.round(D.xp/gl*100))}%"></span></div>`}
   $('#stav').innerHTML=player('happy','');
   $('#stfire').className='stfire'+(sk?'':' off');$('#stfire').innerHTML=`<svg viewBox="0 0 24 24"><path d="M12 2C9 7 5 9 5 14a7 7 0 0 0 14 0c0-3-2-5-3-7-1 2-2 3-3 3 1-3 0-6-1-8z" fill="#ff7a3a"/><path d="M12 12c-2 2-3 3-3 5a3 3 0 0 0 6 0c0-2-1-3-3-5z" fill="#ffd34a"/></svg>${sk}`;$('#stfire').title=sk?`${sk} Tage in Folge gelernt`:'Heute noch nicht gelernt';
@@ -3488,6 +3490,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-bug]');if(
 document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b||!b.closest('.xtr'))return;({diary:openDiary,duel:openDuel,speak:openSpeak,stats:openStats,zen:openZen,news:()=>appNews(true)})[b.dataset.x]()});
 
 const APP_NEWS={id:'2027-01-02f',items:[
+ ['⭐','Status übersichtlicher','Im Startbildschirm steht „Noch … XP bis Stufe …“ jetzt direkt unter der Stufenleiste, dein Bild ist größer.'],
  ['👘','Neue Figuren','Deine Figur, alle 23 Kleidungen und alle 34 Kopfbedeckungen und Extras sind neu gestaltet – im Chibi-Stil mit großen Anime-Augen und Frisuren, die zu Hüten und Helmen passen.'],
  ['🏘','Neue Bewohner','Alle Bewohner und Lehrer in Kana Quest sehen neu aus, jeder mit eigener Frisur und Kleidung.'],
  ['🚉','Bahnhofspersonal','An den Bahnhöfen in Tokio stehen jetzt Bahnhofsvorsteher, Bahnbeamte und Schaffnerinnen in Uniform.'],
