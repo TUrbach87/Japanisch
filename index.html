@@ -1230,7 +1230,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 6</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 7</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -5333,7 +5333,7 @@ const G3=(()=>{
   (e.m.parts||[]).forEach(p=>{let R=I4;const k=p.k;
    const A_=e.act,sl=Math.sin(t*5);
    if(k==='legL')R=RX(W_?ph*(e.pet?.7:.6):A_==='eat'?-1.2:0);else if(k==='legR')R=RX(W_?-ph*(e.pet?.7:.6):A_==='eat'?-1.2:0);
-   else if(k==='armL')R=A_==='eat'?RX(-1.15):(A_==='play'||A_==='game')?RX(-1.0+Math.sin(t*9)*(A_==='game'?.06:.12)):A_==='browse'?RX(-.3+Math.max(0,Math.sin(t*.8))*-.9):RX(W_?-ph*.55:idle*.05);
+   else if(k==='armL')R=A_==='petplay'?RX(-.45-Math.max(0,-Math.sin(t*Math.PI/.7))*.9):A_==='eat'?RX(-1.15):(A_==='play'||A_==='game')?RX(-1.0+Math.sin(t*9)*(A_==='game'?.06:.12)):A_==='browse'?RX(-.3+Math.max(0,Math.sin(t*.8))*-.9):RX(W_?-ph*.55:idle*.05);
    else if(k==='armR')R=A_==="wave"?mul(RZ3(2.2+Math.sin(t*11)*.35),RX(-.35)):A_==='eat'?RX(-1.3-Math.max(0,sl)*.9):(A_==='play'||A_==='game')?RX(-1.05+Math.sin(t*7+1)*(A_==='game'?.08:.25)):RX(W_?ph*.55:-idle*.05);
    else if(k==='tail')R=RY(Math.sin(t*(W_?9:4))*(W_?.5:.3));else if(k==='head')R=e.act==='eat'?RX(.18+Math.max(0,Math.sin(t*5))*.12):e.act==='browse'?RY(Math.sin(t*.6)*.5):e.act==='play'?RX(.1):e.act==='game'?RX(.3):e.act==='wave'?mul(RZ3(Math.sin(t*5.5)*.1),RX(-.05)):RY(W_?0:Math.sin(t*.7+(e.seed||0))*.12);
    else if(k==='eyes'){if(e.noOut)return;const hr=W_||e.act==='game'||e.act==='wave'?0:Math.sin(t*.7+(e.seed||0))*.12,bl=((t+(e.seed||0)*3)%3.7)<.12?.12:1;gl.uniformMatrix4fv(U('Mo'),false,mul(M,mul(T4(0,.8,0),mul(e.act==='game'?RX(.3):RY(hr),mul(T4(0,.18,.3),[1,0,0,0,0,bl,0,0,0,0,1,0,0,0,0,1])))));gl.bindVertexArray(p.m.v);gl.drawArrays(gl.TRIANGLES,0,p.m.n);return}
@@ -5341,7 +5341,12 @@ const G3=(()=>{
  function setLights(U,tx,tz){const L=LIT.map(l=>[(l[0]-tx)**2+(l[2]-tz)**2,l]).sort((a,b)=>a[0]-b[0]).slice(0,16).map(a=>a[1]);const P=new Float32Array(64),C=new Float32Array(48);
   const T_=performance.now()/1000;L.forEach((l,i)=>{const fl=l[7]?(.78+.14*Math.sin(T_*13+i*3.1)+.08*Math.sin(T_*29+i)):1;P.set([l[0],l[1],l[2],l[3]*fl],i*4);C.set([l[4],l[5],l[6]],i*3)});gl.uniform4fv(U('lp'),P);gl.uniform3fv(U('lc'),C);gl.uniform1i(U('ln'),L.length)}
  /* ---------- Bild-Effekte: weiches Leuchten, Sonnenlicht, Vignette, Farben ---------- */
- let PFX=null;const IDLE={t:0,wave:0};
+ let PFX=null,BALL=null;const IDLE={t:0,wave:0,z:0,zt:0};
+ function petXY(qx,qy,pdir){const pd=pdir||'up',ox=pd==='up'||pd==='down'?.48:0,oz=pd==='left'||pd==='right'?.42:-.15;return[qx+.5+ox,qy+.5+oz,pd]}
+ function idleAct(qx,qy,qd){const nowP=performance.now();if(moving||mode!=='walk'||!IDLE.t)IDLE.t=nowP;const it=nowP-IDLE.t;let act=null;
+  if(nowP<IDLE.wave)act='wave';else if(it>9000){const p=(it-9000)%38000;act=p<3500?'wave':p<6000?null:p<20000?'game':p<23000?null:p<34000&&CK!=='off'?'petplay':null}
+  const r={act,it};if(act==='petplay'){const [ex,ez]=petXY(qx,qy,qd),x0=px+.5,z0=py+.5;r.pet=[ex,ez];r.mid=[(x0+ex)/2,(z0+ez)/2]}return r}
+ function camZoom(on){const n=performance.now(),dt=Math.min(.1,(n-(IDLE.zt||n))/1000);IDLE.zt=n;IDLE.z+=((on?1:0)-IDLE.z)*Math.min(1,dt*(on?1.1:5));if(IDLE.z<.001)IDLE.z=0;const z=IDLE.z;return z*z*(3-2*z)}
  function fxBegin(w,h){try{if(!PFX){const f=gl.createFramebuffer(),c=gl.createTexture(),rb=gl.createRenderbuffer();
     const vs=`#version 300 es\nout vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Position=vec4(p*2.-1.,0.,1.);}`;
     const fs=`#version 300 es\nprecision highp float;in vec2 uv;uniform sampler2D C;uniform vec2 px;uniform float nt,ins;out vec4 o;
@@ -5369,7 +5374,7 @@ void main(){vec3 c=texture(C,uv).rgb;vec3 g=vec3(0.);
   if(can.width!==cw||can.height!==ch){can.width=cw;can.height=ch}
   can.style.display='block';
   MODE3='walk';const ph=PH[ph3()]||PH.day,LD=sunDir(),t=tm/1000;FLASH=AREA.id==='tokio'?((tm%9300)<90||(tm%9300>220&&tm%9300<300)?.9:0):0;
-  const tx=rx+.5,tz=ry+.5,IN=AREA.inside,cxl=IN?Math.max(3.6,Math.min(W-3.6,tx)):tx,ZM=(AREA.id==='shiro'?1.45:AREA.id==='tokio'?1.15:1)*(window.G3ZOOM||1),cam=IN?[cxl,6.0,Math.min(tz,H-2.5)+5.6]:[tx,6.5*ZM,tz+7.4*ZM],VP=mul(persp(.68,cw/ch,.3,80),look(cam,IN?[cxl,.55,Math.min(tz,H-2.5)-.7]:[tx,.85+Math.max(0,ZM-1)*2+(ZM<1?.4:0),tz-.5-Math.max(0,ZM-1)*4],[0,1,0]));
+  const tx=rx+.5,tz=ry+.5,IN=AREA.inside,cxl=IN?Math.max(3.6,Math.min(W-3.6,tx)):tx,ZM=(AREA.id==='shiro'?1.45:AREA.id==='tokio'?1.15:1)*(window.G3ZOOM||1),cam0=IN?[cxl,6.0,Math.min(tz,H-2.5)+5.6]:[tx,6.5*ZM,tz+7.4*ZM],tg0=IN?[cxl,.55,Math.min(tz,H-2.5)-.7]:[tx,.85+Math.max(0,ZM-1)*2+(ZM<1?.4:0),tz-.5-Math.max(0,ZM-1)*4],IA=idleAct(prx,pry,pdir),fc=IA.act==='petplay'?IA.mid:[tx,tz],CZ=camZoom(IA.act&&!moving),cam=cam0.map((v,i)=>v+([fc[0],IN?3.1:3.3,fc[1]+4.1][i]-v)*CZ),tg=tg0.map((v,i)=>v+([fc[0],.75,fc[1]-.1][i]-v)*CZ),VP=mul(persp(.68,cw/ch,.3,80),look(cam,tg,[0,1,0]));
   const PP=window.G3FX!==0&&!(window.APP&&APP.cfg&&APP.cfg.fx===false)&&fxBegin(cw,ch);
   gl.viewport(0,0,cw,ch);gl.clearColor(...ph.clear,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);
   gl.useProgram(pr);const U=n=>gl.getUniformLocation(pr,n);
@@ -5380,16 +5385,15 @@ void main(){vec3 c=texture(C,uv).rgb;vec3 g=vec3(0.);
   const occ=m=>{const o=m.o;if(IN||o.k==='fuji')return false;if(o.tree){const dz=o.y+.7-tz;return dz>.6&&dz<4.6&&Math.abs(o.x+.7-tx)<1.2+dz*.9}return o.y+o.h*.5>tz+.2&&o.y-tz<5.5&&tx>o.x-1.3&&tx<o.x+o.w+1.3};objM.forEach(m=>{if(!occ(m)){gl.bindVertexArray(m.v);gl.drawArrays(gl.TRIANGLES,0,m.n)}});
   // Figuren
   const ents=[],E=(m,x,z,ry,o)=>ents.push(Object.assign({m,x,z,ry,sc:1.3,y:IN?0:Math.max(0,gh(x,z))},o||{}));const lk=PL();
-  {const nowP=performance.now();if(moving||mode!=='walk'||!IDLE.t)IDLE.t=nowP;const it=nowP-IDLE.t,wv=nowP<IDLE.wave||(it>9000&&it<12500)||(it>45000&&(it%40000)<3000&&it%40000>0&&false),gm=it>22000;
-   const act=moving?null:wv&&!gm?'wave':gm?'game':null;E(getModel('pl:'+JSON.stringify(lk),()=>chibi(lk)),tx,tz,act==='wave'?0:act==='game'?0:(DIRY[dir]||0),{walk:!!moving,act});}
-  if(CK!=='off'){const pd=pdir||'up',ox=pd==='up'||pd==='down'?.48:0,oz=pd==='left'||pd==='right'?.42:-.15;E(getModel('pet:'+CK,()=>animal(PETC[CK]||PETC.fox,CK)),prx+.5+ox,pry+.5+oz,DIRY[pd]||0,{sc:1.0,walk:!!(petMove||moving),pet:1,seed:.37})}
+  {const act=moving?null:IA.act,pp=IA.pet;E(getModel('pl:'+JSON.stringify(lk),()=>chibi(lk)),tx,tz,act==='petplay'?Math.atan2(pp[0]-tx,pp[1]-tz):act?0:(DIRY[dir]||0),{walk:!!moving,act});}
+  if(CK!=='off'){const pd=pdir||'up',ox=pd==='up'||pd==='down'?.48:0,oz=pd==='left'||pd==='right'?.42:-.15;const PX=prx+.5+ox,PZ=pry+.5+oz,PP=IA.act==='petplay'&&!moving;E(getModel('pet:'+CK,()=>animal(PETC[CK]||PETC.fox,CK)),PX,PZ,PP?Math.atan2(tx-PX,tz-PZ):DIRY[pd]||0,{sc:1.0,walk:!!(petMove||moving),pet:1,seed:.37,hop:PP&&((tm/700)%2)>1});if(PP)BALL={a:[tx,tz],b:[PX,PZ]};else BALL=null}else BALL=null;
   if(moving&&tm-lastStep>260){lastStep=tm;fxStep(tm,tx,tz+.05)}
   NPC.forEach((n,i)=>{const np=typeof npcPos==='function'?npcPos(n,tm):{x:n.x,y:n.y,walk:false};if(n.boss){E(getModel('foe:mojikui',()=>foeModel('mojikui')),n.x+.5,n.y+.5,0,{sc:1.1});return}if(n.ani){E(getModel('pet:'+n.ani,()=>animal(PETC[n.ani]||PETC.fox,n.ani)),np.x+.5,np.y+.5,DIRY[n.dir]||0,{seed:i*1.7,walk:np.walk,pet:1,sc:n.stay?1.35:1.05});return}const L=NLOOK[n.look]||NLOOK.kid;E(getModel('npc:'+n.look,()=>chibi(L)),np.x+.5,np.y+.5,DIRY[n.dir]||0,{seed:i*1.7,walk:np.walk,act:n.act})});
   if(FOX){const fp=FOX.run?foxRun(tm):FOX;if(fp)E(getModel('kitsune',()=>animal(['#fffaf4','#ffffff','#c8321c','#d9381e'],'kitsune')),fp.x+.5,fp.y+.5,DIRY[fp.dir]||0,{sc:1.1,pet:1,walk:!!FOX.run})}
   gl.uniform1f(U('blob'),1);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.bindVertexArray(disc.v);
   ents.forEach(e=>{gl.uniformMatrix4fv(U('Mo'),false,modelM(e.x,e.y+.01,e.z,0,e.sc/1.3));gl.drawArrays(gl.TRIANGLES,0,disc.n)});
   gl.depthMask(true);gl.disable(gl.BLEND);gl.uniform1f(U('blob'),0);
-  ents.forEach(e=>drawEnt(U,e,tm));drawFX(U,tm);drawLife(U,tm,tx,tz);drawBeams(U,tm);try{drawGuide(U,tm)}catch(e){}
+  ents.forEach(e=>drawEnt(U,e,tm));if(BALL){const u0=(tm/700)%2,u=u0<1?u0:2-u0,[ax,az]=BALL.a,[bx,bz]=BALL.b,x=ax+(bx-ax)*u,z=az+(bz-az)*u,y=(IN?0:Math.max(0,gh(x,z)))+.55-(.2*u)+Math.sin(u*Math.PI)*.75,bm=getModel('toyball',()=>{B=Buf();blob({x:0,y:0,z:0},1,1,1,hx('#e8412a'),hx('#ffd0c0'),0,0,1);blob({x:0,y:.02,z:0},1.02,.25,1.02,hx('#fff4e0'),0,0,0,1);const r=upload(B);B=null;return r});gl.uniformMatrix4fv(U('Mo'),false,modelM(x,y,z,tm/300,.09));gl.bindVertexArray(bm.v);gl.drawArrays(gl.TRIANGLES,0,bm.n)}drawFX(U,tm);drawLife(U,tm,tx,tz);drawBeams(U,tm);try{drawGuide(U,tm)}catch(e){}
   // Ausgänge und Gullideckel
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gl.depthMask(false);gl.bindVertexArray(glow.v);gl.uniform1f(U('night'),1);
   const pulse=.55+Math.sin(tm/250)*.25;
@@ -6006,14 +6010,14 @@ function power(on){
   audioInit();music(null);mode='boot';const bt=$('#gboot');bt.className='gboot';void bt.offsetWidth;bt.className='gboot go';
   BOOT.start(()=>{bt.className='gboot';showTitle()});
 }
-const NEWS={id:'2027-01-02e',items:[
+const NEWS={id:'2027-01-02f',items:[
  ['🧑‍🏫','Lern-Bewohner','In jedem Gebiet steht ein Bewohner am Rastplatz. Sprich ihn an und lerne genau die Kana, Wörter oder Sätze, die dort vorkommen. Bist du in der Nähe, zeigen dir tagsüber Schmetterlinge und nachts Glühwürmchen den Weg.'],
  ['✨','Mehr Licht & Effekte','Kräftigere Schatten, leuchtende Laternen und Fenster, warmes Sonnenlicht – und eine tiefere Kamera, damit du deine Figur besser siehst.'],
  ['💇','Neue Frisuren','Spielerin und Spieler haben neue Anime-Frisuren und freundlichere Augen.'],
  ['🗼','Großes Tokio','Tokio ist dreimal so groß: Kana-Park, Yamanote-Bahn mit Ansagen, Quiz-Show, Ramen-Bestellungen, neuer Tokyo Tower und Skytree.'],
  ['📜','Schriftrollen','In den Häusern hängen Schriftrollen. Schreibe sie mit deinen gesammelten Zeichen – im Album unter „Rollen“.'],
  ['🎯','Neue Kämpfe','Schreib-Angriffe, Hör-Kämpfe und das Lern-Buch zum Nachschlagen jedes Zeichens.'],
- ['👋','Deine Figur lebt','Beim Start winkt dir deine Figur zu. Wartest du länger, winkt sie wieder – und irgendwann packt sie ihre Handheld-Konsole aus und spielt selbst Kana Quest.'],
+ ['👋','Deine Figur lebt','Beim Start winkt dir deine Figur zu. Wartest du länger, winkt sie wieder, spielt Ball mit deinem Begleiter oder packt ihre Handheld-Konsole aus – die Kamera fährt dabei näher heran.'],
  ['🌙','Lebendige Welt','Nachts schlafen die Vögel auf Bäumen und Dächern, Räume sind dunkler und Lampen flackern.']]};
 function newsShow(force){if(!force&&S.news===NEWS.id)return false;S.news=NEWS.id;save();const pv=mode;mode='cut';
   const el=document.createElement('div');el.className='nwpop';el.innerHTML=`<div class="nwbox"><b class="nwt">✨ Neu im Spiel</b><small>Das hat sich seit deinem letzten Besuch geändert:</small><div class="nwl">${NEWS.items.map(([i,t,d])=>`<div class="nwi"><span>${i}</span><p><b>${t}</b>${d}</p></div>`).join('')}</div><button class="nwok">Los geht’s!</button></div>`;
