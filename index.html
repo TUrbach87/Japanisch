@@ -1186,6 +1186,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
 .anhd{display:flex;gap:12px;align-items:center;padding:14px 16px;background:linear-gradient(135deg,#2a1a12,#4a2a1a);color:#f6e7c8}.anhd>span{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;color:#3a2608;background:radial-gradient(circle at 35% 30%,#fff6c8,#f6c343 35%,#a8761a 80%)}
 .anhd b{display:block;font-family:"Potta One","Zen Maru Gothic",sans-serif;font-weight:400;font-size:20px}.anhd small{font-size:12.5px;opacity:.85}
 .anl{overflow:auto;padding:12px 14px;display:grid;gap:8px;min-height:0}.ani{display:flex;gap:10px;align-items:flex-start;background:#f6ecd6;border-radius:12px;padding:8px 10px}.ani>span{flex:none;width:30px;text-align:center;font-size:22px;line-height:1.2}.ani p{margin:0;font-size:13.5px;line-height:1.4}.ani b{display:block;font-size:14.5px}
+.anchk{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;color:#5a4a3a;margin:2px 0 6px;cursor:pointer}.anchk input{width:20px;height:20px;accent-color:#c8321c}
 .anok{margin:4px auto 14px;border:0;border-radius:12px;padding:10px 28px;font:inherit;font-weight:800;color:#fff;background:linear-gradient(#e8553a,#c8321c);box-shadow:0 3px 0 #8a2010;cursor:pointer}
 
 /* Extras */
@@ -1257,7 +1258,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
       <button class="sw" id="auto"><span>Nach jeder Antwort automatisch vorlesen</span><i></i></button>
     </div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 11</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 12</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="ghost" id="newsbtn" style="margin:10px 0 4px">✨ Was ist neu?</button>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
@@ -3460,9 +3461,9 @@ const APP_NEWS={id:'2027-01-03a',items:[
  ['わ','Wa, Wo und N','わ・を・ん (und ワ・ヲ・ン) sind jetzt eine gemeinsame Lektion.'],
  ['🧑‍🏫','Kana Quest: Lern-Bewohner','In jedem Gebiet steht ein Bewohner, der mit dir die Inhalte dieses Gebiets übt. Schmetterlinge und Glühwürmchen zeigen dir den Weg.'],
  ['✨','Kana Quest: lebendigere Welt','Mehr Licht, Schatten und Effekte, eine tiefere Kamera, Passanten im Titelbild – und deine Figur winkt, spielt Konsole oder Ball mit dem Begleiter, wenn du Pause machst.']]};
-function appNews(force){if(!force&&(cfg.newsSeen===APP_NEWS.id))return;cfg.newsSeen=APP_NEWS.id;save();if(document.querySelector('.anews'))return;
-  const el=document.createElement('div');el.className='anews';el.innerHTML=`<div class="anbox" role="dialog" aria-label="Was ist neu"><div class="anhd"><span class="jp">新</span><div><b>Was ist neu?</b><small>Das hat sich seit deinem letzten Besuch geändert</small></div></div><div class="anl">${APP_NEWS.items.map(([i,t,d])=>`<div class="ani"><span>${i}</span><p><b>${t}</b>${d}</p></div>`).join('')}</div><button class="anok">Los geht’s!</button></div>`;
-  document.body.appendChild(el);el.querySelector('.anok').addEventListener('click',()=>el.remove());el.addEventListener('click',e=>{if(e.target===el)el.remove()})}
+function appNews(force){if(!force&&(cfg.newsSeen===APP_NEWS.id))return;if(document.querySelector('.anews:not(.xp)'))return;
+  const el=document.createElement('div');el.className='anews';el.innerHTML=`<div class="anbox" role="dialog" aria-label="Was ist neu"><div class="anhd"><span class="jp">新</span><div><b>Was ist neu?</b><small>Das hat sich seit deinem letzten Besuch geändert</small></div></div><div class="anl">${APP_NEWS.items.map(([i,t,d])=>`<div class="ani"><span>${i}</span><p><b>${t}</b>${d}</p></div>`).join('')}</div><label class="anchk"><input type="checkbox" id="annohide"${cfg.newsSeen===APP_NEWS.id?' checked':''}> Diese Meldung nicht mehr anzeigen</label><button class="anok">Los geht’s!</button></div>`;
+  document.body.appendChild(el);const done=()=>{const c=el.querySelector('#annohide').checked;cfg.newsSeen=c?APP_NEWS.id:null;save();el.remove()};el.querySelector('.anok').addEventListener('click',done);el.addEventListener('click',e=>{if(e.target===el)done()})}
 window.APP={NEWS:APP_NEWS,appNews,owns,get cfg(){return cfg},speak,KS,gain,gainMsg,toast,MASC,HAIR,EYES,H,HR,K,HD,KD,DR,SETS,show,save,grant,MH,mhSVG,mhCard,mhFound(id,d){cfg.mh=cfg.mh||{};cfg.mh[id]=d;save()}};
 show('start');
 $('#newsbtn').addEventListener('click',()=>appNews(true));
