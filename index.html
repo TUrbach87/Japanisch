@@ -1175,6 +1175,11 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
 .qzlearn{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 6px}.qzlearn span{background:#fff8ec;border:2px solid #e0c896;border-radius:10px;padding:4px 8px;min-width:54px;text-align:center}.qzlearn b{display:block;font-size:22px;color:#2a1a22}.qzlearn small{display:block;font-size:11px;color:#7a5a3a}
 
 #game .nwpop{position:absolute;inset:0;background:rgba(10,8,24,.6);display:grid;place-items:center;z-index:8}#game .nwbox{background:#fffdf6;border:3px solid #c9a23c;border-radius:12px;padding:10px 12px;width:min(520px,94%);max-height:calc(var(--sh,300px)*.9);box-sizing:border-box;display:flex;flex-direction:column;color:#1a1a2a;text-align:left}#game .nwt{font-size:17px}#game .nwbox>small{color:#7a6a5a;font-size:11.5px}#game .nwl{overflow:auto;min-height:0;flex:1;margin:6px 0;display:grid;gap:5px;align-content:start}#game .nwi{display:flex;gap:8px;align-items:flex-start;background:#f8f0de;border-radius:8px;padding:5px 8px}#game .nwi span{font-size:18px;line-height:1.2;flex:none;width:26px;text-align:center}#game .nwi p{margin:0;font-size:12px;line-height:1.35}#game .nwi b{display:block;font-size:13px}#game .nwok{align-self:center;border:0;background:#d9381e;color:#fff;font:inherit;font-weight:700;border-radius:10px;padding:7px 22px;cursor:pointer}
+
+#home #gameban,#home #pathban,#home #rewlink{display:none!important}
+.qhero{display:block!important}.qhero .scene{display:flex;align-items:center;gap:12px;position:relative;z-index:1}.qhero .bubble{margin-top:0}
+#home h2{font-family:"Potta One","Zen Maru Gothic",sans-serif;font-weight:400;letter-spacing:.02em}
+.jp,.kl,#game .jp,#game .kl,.mhb .jp,#game .gekana,.lc .jp,.sq.jp,.phic.jp{font-family:var(--jf),"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif!important}
 </style>
 </head>
 <body>
@@ -1198,14 +1203,21 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
   <div id="rkbody"></div></div></div>
 <button class="tostart" id="tostart" hidden aria-label="Zum Startbildschirm">⛩ Start</button>
 <section id="home" hidden>
-  <div class="hero"><div class="wrap">
-    <div class="htx"><h1>Japanisch üben</h1></div>
-    <div class="scene"><button class="stage" id="stage" aria-label="Gespräch fortsetzen"></button><div class="bubble" id="hbub"></div></div>
-  </div></div>
   <div class="wrap">
+    <div class="pagehead prem"><span class="phic jp">問</span><h1>Quiz</h1><p>Übe Kana, Wörter und Sätze – einzeln oder als eigene Mischung.</p></div>
+    <div class="rewhero qhero"><div class="scene"><button class="stage" id="stage" aria-label="Gespräch fortsetzen"></button><div class="bubble" id="hbub"></div></div></div>
+    <button class="cat" id="gameban" hidden></button><button class="cat" id="pathban" hidden></button>
+    <h2>Eigene Mischung</h2>
+    <div class="set">
+      <div class="row"><span class="lbl">Schnellauswahl</span><div class="chips" id="presets"></div></div>
+      <div class="row"><span class="lbl">Oder selbst zusammenstellen</span><div class="chips" id="mixsel"></div></div>
+      <button class="go" id="mixgo"></button>
+    </div>
+    <h2>Einzeln üben</h2>
+    <div class="cats" id="cats"></div>
     <h2>Einstellungen</h2>
     <div class="set">
-      <button class="rewlink" id="rewlink"></button>
+      <button class="rewlink" id="rewlink" hidden></button>
       <div class="row"><span class="lbl">Schrift für japanische Zeichen</span><div class="chips" id="fontsel"></div><span class="lbl" id="fontinfo" style="margin-top:2px"></span></div>
       <div class="row"><span class="lbl">Fragerichtung</span>
         <div class="seg" id="dir"><button data-v="fwd">Lesen</button><button data-v="rev">Wählen</button><button data-v="mix">Gemischt</button><button data-v="hear">Hören</button></div>
@@ -1217,20 +1229,8 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
       <button class="sw" id="hint"><span>Romaji-Hilfe bei Vokabeln und Sätzen</span><i></i></button>
       <button class="sw" id="auto"><span>Nach jeder Antwort automatisch vorlesen</span><i></i></button>
     </div>
-    <h2>Kana Quest</h2>
-    <button class="cat" id="gameban"><span class="sq jp">冒</span><span class="txt"><b>Spielen: Kana Quest</b><small>Die gestohlenen Zeichen – hol sie von Mojikui zurück</small></span></button>
-    <h2>Lernpfad</h2>
-    <button class="cat" id="pathban"></button>
-    <h2>Eigene Mischung</h2>
-    <div class="set">
-      <div class="row"><span class="lbl">Schnellauswahl</span><div class="chips" id="presets"></div></div>
-      <div class="row"><span class="lbl">Oder selbst zusammenstellen</span><div class="chips" id="mixsel"></div></div>
-      <button class="go" id="mixgo"></button>
-    </div>
-    <h2>Einzeln üben</h2>
-    <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 8</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 9</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
