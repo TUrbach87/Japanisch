@@ -1173,6 +1173,8 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease-out}@keyframes pop{0%{transform:scale(1.6) rotate(-30deg);opacity:0}100%{transform:rotate(-12deg);opacity:1}}}
 
 .qzlearn{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 6px}.qzlearn span{background:#fff8ec;border:2px solid #e0c896;border-radius:10px;padding:4px 8px;min-width:54px;text-align:center}.qzlearn b{display:block;font-size:22px;color:#2a1a22}.qzlearn small{display:block;font-size:11px;color:#7a5a3a}
+
+#game .nwpop{position:absolute;inset:0;background:rgba(10,8,24,.6);display:grid;place-items:center;z-index:8}#game .nwbox{background:#fffdf6;border:3px solid #c9a23c;border-radius:12px;padding:10px 12px;width:min(520px,94%);max-height:calc(var(--sh,300px)*.9);box-sizing:border-box;display:flex;flex-direction:column;color:#1a1a2a;text-align:left}#game .nwt{font-size:17px}#game .nwbox>small{color:#7a6a5a;font-size:11.5px}#game .nwl{overflow:auto;min-height:0;flex:1;margin:6px 0;display:grid;gap:5px;align-content:start}#game .nwi{display:flex;gap:8px;align-items:flex-start;background:#f8f0de;border-radius:8px;padding:5px 8px}#game .nwi span{font-size:18px;line-height:1.2;flex:none;width:26px;text-align:center}#game .nwi p{margin:0;font-size:12px;line-height:1.35}#game .nwi b{display:block;font-size:13px}#game .nwok{align-self:center;border:0;background:#d9381e;color:#fff;font:inherit;font-weight:700;border-radius:10px;padding:7px 22px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1228,7 +1230,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 3</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 4</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -1384,7 +1386,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
           <div class="gbopts" id="gbopts"></div>
         </div>
         <div class="galbum" id="galbum" hidden></div>
-        <div class="gtitle" id="gtitle"><div class="tt"><b>Kana Quest</b><span>Die gestohlenen Zeichen</span><em>かなクエスト</em></div><div class="menu" id="gmenu"><button data-m="0" class="sel">Spiel starten<small id="gmsub"></small></button><button data-m="1">Album<small>Erfolge und Sammlung</small></button><button data-m="2">Einstellungen<small>Romaji · Hilfe vom Begleiter</small></button></div></div><div class="gmini" id="gqz" hidden><div class="gm-box qz-box"><div class="qz-hd"><b id="qzt"></b><small id="qzp"></small><button id="qzx" class="qzx" aria-label="Beenden">✕</button></div><div class="qz-bar" id="qzbar" hidden><i></i></div><div class="qz-q" id="qzb"></div><div id="qzo"></div><div class="qz-f" id="qzf"></div></div></div><div class="gmini" id="gwr" hidden><div class="gm-box gw-box"><canvas id="gwc" width="420" height="420"></canvas><div class="gw-r"><b id="gwt"></b><div class="gw-w" id="gww"></div><p id="gwm"></p><div class="gm-bt"><button id="gwtpl" aria-pressed="true">Vorlage</button><button id="gwclr">Löschen</button></div><div class="gm-bt"><button id="gwok">Prüfen</button><button id="gwx">Zurück</button></div></div></div></div><div class="gmini" id="gmini" hidden><div class="gm-box"><b id="gmt"></b><div id="gmf"></div><p id="gmm"></p><div class="gm-bt"><button id="gmgo">Los!</button><button id="gmx">Zurück</button></div></div></div><div class="gset" id="gset" hidden><b>Einstellungen</b><button id="gsrom"></button><button id="gshelp"></button><small>Hilfe: Dein Begleiter streicht alle 10 Sekunden eine falsche Antwort, bis nur noch eine übrig ist.</small><button id="gs3d"></button><button id="gsfix">🔧 Spiel hängt? Hier reparieren</button><button class="gsx" id="gsx">Zurück</button></div>
+        <div class="gtitle" id="gtitle"><div class="tt"><b>Kana Quest</b><span>Die gestohlenen Zeichen</span><em>かなクエスト</em></div><div class="menu" id="gmenu"><button data-m="0" class="sel">Spiel starten<small id="gmsub"></small></button><button data-m="1">Album<small>Erfolge und Sammlung</small></button><button data-m="2">Einstellungen<small>Romaji · Hilfe vom Begleiter</small></button></div></div><div class="gmini" id="gqz" hidden><div class="gm-box qz-box"><div class="qz-hd"><b id="qzt"></b><small id="qzp"></small><button id="qzx" class="qzx" aria-label="Beenden">✕</button></div><div class="qz-bar" id="qzbar" hidden><i></i></div><div class="qz-q" id="qzb"></div><div id="qzo"></div><div class="qz-f" id="qzf"></div></div></div><div class="gmini" id="gwr" hidden><div class="gm-box gw-box"><canvas id="gwc" width="420" height="420"></canvas><div class="gw-r"><b id="gwt"></b><div class="gw-w" id="gww"></div><p id="gwm"></p><div class="gm-bt"><button id="gwtpl" aria-pressed="true">Vorlage</button><button id="gwclr">Löschen</button></div><div class="gm-bt"><button id="gwok">Prüfen</button><button id="gwx">Zurück</button></div></div></div></div><div class="gmini" id="gmini" hidden><div class="gm-box"><b id="gmt"></b><div id="gmf"></div><p id="gmm"></p><div class="gm-bt"><button id="gmgo">Los!</button><button id="gmx">Zurück</button></div></div></div><div class="gset" id="gset" hidden><b>Einstellungen</b><button id="gsrom"></button><button id="gshelp"></button><small>Hilfe: Dein Begleiter streicht alle 10 Sekunden eine falsche Antwort, bis nur noch eine übrig ist.</small><button id="gs3d"></button><button id="gsnews">✨ Was ist neu?</button><button id="gsfix">🔧 Spiel hängt? Hier reparieren</button><button class="gsx" id="gsx">Zurück</button></div>
         <div class="gboot" id="gboot"><canvas id="gbootc" width="720" height="405"></canvas></div>
         <div class="gfade" id="gfade"></div>
         <div class="goff" id="goff">Schiebe den POWER-Schalter<br>auf AN</div>
@@ -5976,17 +5978,29 @@ function power(on){
   audioInit();music(null);mode='boot';const bt=$('#gboot');bt.className='gboot';void bt.offsetWidth;bt.className='gboot go';
   BOOT.start(()=>{bt.className='gboot';showTitle()});
 }
+const NEWS={id:'2027-01-02c',items:[
+ ['🧑‍🏫','Lern-Bewohner','In jedem Gebiet steht ein Bewohner am Rastplatz. Sprich ihn an und lerne genau die Kana, Wörter oder Sätze, die dort vorkommen.'],
+ ['✨','Mehr Licht & Effekte','Kräftigere Schatten, leuchtende Laternen und Fenster, warmes Sonnenlicht – und eine tiefere Kamera, damit du deine Figur besser siehst.'],
+ ['💇','Neue Frisuren','Spielerin und Spieler haben neue Anime-Frisuren und freundlichere Augen.'],
+ ['🗼','Großes Tokio','Tokio ist dreimal so groß: Kana-Park, Yamanote-Bahn mit Ansagen, Quiz-Show, Ramen-Bestellungen, neuer Tokyo Tower und Skytree.'],
+ ['📜','Schriftrollen','In den Häusern hängen Schriftrollen. Schreibe sie mit deinen gesammelten Zeichen – im Album unter „Rollen“.'],
+ ['🎯','Neue Kämpfe','Schreib-Angriffe, Hör-Kämpfe und das Lern-Buch zum Nachschlagen jedes Zeichens.'],
+ ['🌙','Lebendige Welt','Nachts schlafen die Vögel auf Bäumen und Dächern, Räume sind dunkler und Lampen flackern.']]};
+function newsShow(force){if(!force&&S.news===NEWS.id)return false;S.news=NEWS.id;save();const pv=mode;mode='cut';
+  const el=document.createElement('div');el.className='nwpop';el.innerHTML=`<div class="nwbox"><b class="nwt">✨ Neu im Spiel</b><small>Das hat sich seit deinem letzten Besuch geändert:</small><div class="nwl">${NEWS.items.map(([i,t,d])=>`<div class="nwi"><span>${i}</span><p><b>${t}</b>${d}</p></div>`).join('')}</div><button class="nwok">Los geht’s!</button></div>`;
+  $('#gqz').parentElement.appendChild(el);sfx('page');el.querySelector('.nwok').addEventListener('click',()=>{el.remove();sfx('select');mode=pv==='cut'?'walk':pv});return true}
 function showTitle(){$('#gscreen').classList.add('tmode');mode='title';menuI=0;menuMark();const n=ITEMS.filter(i=>S.found[i.id]).length;$('#gmsub').textContent=S.flags.prolog?`Weiter · ${n}/${ITEMS.length}`:'Ein neues Abenteuer beginnt';$('#gtitle').classList.add('show');music('title')}
 function menuMark(){document.querySelectorAll('#gmenu button').forEach((b,i)=>b.classList.toggle('sel',i===menuI))}
 function menuMove(d){menuI=(menuI+d+3)%3;menuMark();sfx('blip')}
 function menuGo(){sfx('select');if(menuI===1)return erfolge();if(menuI===2)return openGSet();
   $('#gtitle').classList.remove('show');const f=$('#gfade');f.classList.add('on');music(null);mode='trans';
-  setTimeout(()=>{$('#gscreen').classList.remove('tmode');f.classList.remove('on');mode='walk';banner();music(AREA.music||(AREA.cave?'cave':'inside'));if(!S.flags.prolog)setTimeout(()=>{if(mode==='walk'&&!S.flags.prolog)prolog()},500)},500)}
+  setTimeout(()=>{$('#gscreen').classList.remove('tmode');f.classList.remove('on');mode='walk';banner();music(AREA.music||(AREA.cave?'cave':'inside'));if(!S.flags.prolog){S.news=NEWS.id;save();setTimeout(()=>{if(mode==='walk'&&!S.flags.prolog)prolog()},500)}else setTimeout(()=>{if(mode==='walk')newsShow()},700)},500)}
 $('#gmenu').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||mode!=='title')return;audioInit();menuI=+b.dataset.m;menuMark();menuGo()});
 $('#gpow').addEventListener('click',()=>power(!powered));
 function gsetLbl(){$('#gsrom').innerHTML=`Romaji anzeigen: <b>${S.romaji?'AN':'AUS'}</b>`;$('#gshelp').innerHTML=`Hilfe vom Begleiter: <b>${S.help?'AN':'AUS'}</b>`;
   {const g=$('#gs3d');if(g)g.innerHTML=`Grafik: <b>${S.g3d!==false?'3D':'Pixel'}</b>`+(S.g3d!==false&&typeof G3!=='undefined'?`<br><small>3D-Status: ${esc(G3.status())}</small>`:'')}const a=$('#gtrom'),b=$('#gthelp');if(a)a.textContent='Romaji: '+(S.romaji?'AN':'AUS');if(b)b.textContent='Hilfe: '+(S.help?'AN':'AUS')}
 function openGSet(){gsetLbl();$('#gset').hidden=false}
+$('#gsnews').addEventListener('click',()=>{$('#gset').hidden=true;mode='walk';newsShow(true)});
 $('#gsrom').addEventListener('click',()=>{S.romaji=!S.romaji;save();sfx('blip');gsetLbl()});
 $('#gshelp').addEventListener('click',()=>{S.help=!S.help;save();sfx('blip');gsetLbl()});
 $('#gsfix').addEventListener('click',()=>{safeSpot();S.area='oma';save();$('#gset').hidden=true;sfx('select');$('#gmsub').textContent='Repariert · weiter bei Oma'});
