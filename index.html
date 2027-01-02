@@ -1230,7 +1230,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 7</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 8</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -1391,7 +1391,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
         <div class="gfade" id="gfade"></div>
         <div class="goff" id="goff">Schiebe den POWER-Schalter<br>auf AN</div>
       </div>
-      <div class="gbrand"><span><span class="gled"></span>POWER</span><b>かなクエスト</b><span>Thanur Games</span></div>
+      <div class="gbrand"><span><span class="gled"></span>POWER</span><b>かなクエスト</b><span>THANUR Games</span></div>
     </div>
     <div class="gside gright">
       <div class="gab"><button class="b" id="gbb" aria-label="B-Knopf">B</button><button class="a" id="gba" aria-label="A-Knopf">A</button></div>
@@ -5585,7 +5585,17 @@ void main(){vec3 c=texture(C,uv).rgb;vec3 g=vec3(0.);
   const keep=LIT;LIT=tLIT;setLights(U,0,8);LIT=keep;gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shadowTex);gl.uniform1i(U('sm'),0);gl.uniform1f(U('nosh'),NOSH?1:0);gl.uniform1f(U('outl'),0);gl.uniform1f(U('toon'),0);gl.uniform1f(U('tex'),window.G3TEX===0?0:(MODE3==='walk'&&AREA&&AREA.inside)?2:1);setWind(U,WAREA());gl.uniform1f(U('fogn'),FOGN());gl.uniform1f(U('flash'),FLASH);
   gl.uniform1f(U('wat'),0);gl.uniformMatrix4fv(U('Mo'),false,[1,0,0,0,0,-1,0,0,0,0,1,0,0,0,0,1]);gl.bindVertexArray(tScene.v);gl.drawArrays(gl.TRIANGLES,0,tScene.n);
   gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.uniformMatrix4fv(U('Mo'),false,I4);gl.uniform1f(U('wat'),2);gl.bindVertexArray(tWater.v);gl.drawArrays(gl.TRIANGLES,0,tWater.n);gl.disable(gl.BLEND);
-  gl.uniform1f(U('wat'),0);gl.bindVertexArray(tScene.v);gl.drawArrays(gl.TRIANGLES,0,tScene.n)}
+  gl.uniform1f(U('wat'),0);gl.bindVertexArray(tScene.v);gl.drawArrays(gl.TRIANGLES,0,tScene.n);try{titleWalkers(U,tm)}catch(e){}}
+ const TW={list:[],next:0};
+ function titleWalkers(U,tm){const looks=['kid','girl','girl2','maiko','kimono','merchant','salary','oma','monk','hiker','chef'],pets=Object.keys(PETC).filter(k=>!['koi','tsuru','cabin','sensei','robo','mori'].includes(k));
+  if(!TW.next)TW.next=tm+2500;
+  if(tm>TW.next&&TW.list.length<3){const dir=R()<.5?1:-1,z=rr(5,6.6),sp=rr(.9,1.3),x0=-dir*11;
+   if(R()<.55){TW.list.push({m:'npc:'+looks[Math.floor(R()*looks.length)],x0,dir,z,sp,t0:tm});if(R()<.35)TW.list.push({m:'pet:'+pets[Math.floor(R()*pets.length)],x0:x0-dir*1.1,dir,z:z+.35,sp,t0:tm,pet:1})}
+   else TW.list.push({m:'pet:'+pets[Math.floor(R()*pets.length)],x0,dir,z,sp:sp*1.15,t0:tm,pet:1});
+   TW.next=tm+rr(5000,11000)}
+  TW.list=TW.list.filter(w=>Math.abs(w.x0+w.dir*(tm-w.t0)/1000*w.sp)<12);
+  TW.list.forEach((w,i)=>{const x=w.x0+w.dir*(tm-w.t0)/1000*w.sp,k=w.m.split(':')[1],m=w.pet?getModel(w.m,()=>animal(PETC[k]||PETC.fox,k)):getModel(w.m,()=>chibi(NLOOK[k]||NLOOK.kid));
+   drawEnt(U,{m,x,z:w.z,y:.05,ry:w.dir>0?Math.PI/2:-Math.PI/2,sc:w.pet?1.05:1.3,walk:1,pet:w.pet?1:0,seed:i*1.3},tm)});gl.uniform1f(U('toon'),0)}
  let SPR=null;
  function sprites(){if(!init())return null;if(!OPEN){CK=(APP.cfg&&APP.cfg.masc)||'fox';if(!APP.MASC[CK])CK='off'}const lk=PL(),key=JSON.stringify(lk)+'|'+CK;if(SPR&&SPR.key===key)return SPR.res;
   const S2=160,c2=document.createElement('canvas');c2.width=S2*8;c2.height=S2*4;const x2=c2.getContext('2d'),ow=can.width,oh=can.height;can.width=S2;can.height=S2;
@@ -5914,9 +5924,9 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('keyup',e=>{if(KM[e.key]===held)held=null});
 
-/* ---------- Einschalt-Animation: Tanuki trommelt „Thanur Games“ ---------- */
+/* ---------- Einschalt-Animation: Tanuki trommelt „THANUR Games“ ---------- */
 const BOOT=(()=>{
-const BW=720,BH=405,TS=260,BS=120,NAME='Thanur Games';
+const BW=720,BH=405,TS=260,BS=120,NAME='THANUR Games';
 let bc0=null,bx0=null,run=false,t0=0,fired={},done=null;
 const mk=n=>{const v=document.createElement('canvas');v.width=v.height=n;return v};
 const tOff=mk(TS),tg=tOff.getContext('2d'),bOff=mk(BS),bgc=bOff.getContext('2d'),small=document.createElement('canvas'),sg=small.getContext('2d');
@@ -6010,7 +6020,7 @@ function power(on){
   audioInit();music(null);mode='boot';const bt=$('#gboot');bt.className='gboot';void bt.offsetWidth;bt.className='gboot go';
   BOOT.start(()=>{bt.className='gboot';showTitle()});
 }
-const NEWS={id:'2027-01-02f',items:[
+const NEWS={id:'2027-01-02g',items:[
  ['🧑‍🏫','Lern-Bewohner','In jedem Gebiet steht ein Bewohner am Rastplatz. Sprich ihn an und lerne genau die Kana, Wörter oder Sätze, die dort vorkommen. Bist du in der Nähe, zeigen dir tagsüber Schmetterlinge und nachts Glühwürmchen den Weg.'],
  ['✨','Mehr Licht & Effekte','Kräftigere Schatten, leuchtende Laternen und Fenster, warmes Sonnenlicht – und eine tiefere Kamera, damit du deine Figur besser siehst.'],
  ['💇','Neue Frisuren','Spielerin und Spieler haben neue Anime-Frisuren und freundlichere Augen.'],
@@ -6018,6 +6028,7 @@ const NEWS={id:'2027-01-02f',items:[
  ['📜','Schriftrollen','In den Häusern hängen Schriftrollen. Schreibe sie mit deinen gesammelten Zeichen – im Album unter „Rollen“.'],
  ['🎯','Neue Kämpfe','Schreib-Angriffe, Hör-Kämpfe und das Lern-Buch zum Nachschlagen jedes Zeichens.'],
  ['👋','Deine Figur lebt','Beim Start winkt dir deine Figur zu. Wartest du länger, winkt sie wieder, spielt Ball mit deinem Begleiter oder packt ihre Handheld-Konsole aus – die Kamera fährt dabei näher heran.'],
+ ['🏮','Belebter Titel','Im Titelbildschirm laufen ab und zu Dorfbewohner und Tiere vorbei.'],
  ['🌙','Lebendige Welt','Nachts schlafen die Vögel auf Bäumen und Dächern, Räume sind dunkler und Lampen flackern.']]};
 function newsShow(force){if(!force&&S.news===NEWS.id)return false;S.news=NEWS.id;save();const pv=mode;mode='cut';
   const el=document.createElement('div');el.className='nwpop';el.innerHTML=`<div class="nwbox"><b class="nwt">✨ Neu im Spiel</b><small>Das hat sich seit deinem letzten Besuch geändert:</small><div class="nwl">${NEWS.items.map(([i,t,d])=>`<div class="nwi"><span>${i}</span><p><b>${t}</b>${d}</p></div>`).join('')}</div><button class="nwok">Los geht’s!</button></div>`;
