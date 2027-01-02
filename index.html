@@ -1171,6 +1171,8 @@ nav button{flex:1;max-width:190px;border:0;background:none;min-height:64px;displ
 nav svg{width:24px;height:24px}
 nav button[aria-current=page]{color:var(--redt);font-weight:700}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease-out}@keyframes pop{0%{transform:scale(1.6) rotate(-30deg);opacity:0}100%{transform:rotate(-12deg);opacity:1}}}
+
+.qzlearn{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 6px}.qzlearn span{background:#fff8ec;border:2px solid #e0c896;border-radius:10px;padding:4px 8px;min-width:54px;text-align:center}.qzlearn b{display:block;font-size:22px;color:#2a1a22}.qzlearn small{display:block;font-size:11px;color:#7a5a3a}
 </style>
 </head>
 <body>
@@ -1226,7 +1228,7 @@ nav button[aria-current=page]{color:var(--redt);font-weight:700}
     <h2>Einzeln üben</h2>
     <div class="cats" id="cats"></div>
     <div id="msg"></div>
-    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 2</small></p>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Was du falsch hattest, kommt öfter dran. <small style="opacity:.6">Version 02.01.2027 · 3</small></p>
     <div class="bkup"><button class="ghost" id="bksave">💾 Spielstand sichern</button><button class="ghost" id="bkload">📂 Spielstand laden</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <button class="link" id="reset">Fortschritt zurücksetzen</button>
   </div>
@@ -3611,6 +3613,7 @@ function loadArea(id,x,y){
     if(o.k==='torii'){if(yy===o.y+1&&(xx===o.x||xx===o.x+o.w-1))block.add(xx+','+yy);continue}
     if(o.door&&o.door[0]===xx&&o.door[1]===yy)continue;block.add(xx+','+yy)}});
   FURN.forEach(f=>{if(f.walk||f.deco)return;for(let yy=f.y;yy<f.y+f.h;yy++)for(let xx=f.x;xx<f.x+f.w;xx++)block.add(xx+','+yy)});
+  placeTeacher(id,x,y);
   S.area=id;px=x;py=y;S.x=x;S.y=y;petPos={x,y,dir};moving=null;petMove=null;FOX=null;save();
   if(outdoor(id))foxCheck();
   banner();
@@ -5660,7 +5663,7 @@ const speakJ=t=>{try{APP.speak&&APP.speak(t,.8)}catch(e){}};
 let QZ=null;
 function qzOpen(o){QZ={...o,i:0,score:0,lock:false,prev:mode==='battle'?'battle':'walk',res:[]};mode='cut';$('#gqz').hidden=false;$('#qzt').textContent=o.title;qzR()}
 function qzR(){const r=QZ.rounds[QZ.i];if(!r)return qzEnd();QZ.lock=false;clearInterval(QZ.tt);
-  $('#qzp').textContent=QZ.rounds.length>1&&!r.free?`Aufgabe ${QZ.i+1-(QZ.rounds[0].free?1:0)} von ${QZ.rounds.length-(QZ.rounds[0].free?1:0)}`:'';$('#qzf').innerHTML='';
+  {const qs=QZ.rounds.filter(x=>!x.free);$('#qzp').textContent=qs.length>1&&!r.free?`Aufgabe ${QZ.rounds.slice(0,QZ.i+1).filter(x=>!x.free).length} von ${qs.length}`:''}$('#qzf').innerHTML='';
   $('#qzb').innerHTML=r.html+(r.say?' <button class="qzsay" data-say="1">🔊 Nochmal</button>':'');
   if(r.build){r.cur=[];$('#qzo').className='qz-build';qzBuild()}
   else{$('#qzo').className='qz-opts n'+r.opts.length;$('#qzo').innerHTML=r.opts.map((o,j)=>`<button data-q="${j}">${o.h}</button>`).join('')}
@@ -5675,8 +5678,21 @@ function qzDone(ok){const r=QZ.rounds[QZ.i];QZ.lock=true;clearInterval(QZ.tt);QZ
   $('#qzf').innerHTML=ok?(r.okt||'Richtig!'):'Richtig wäre: '+r.sol;r.after&&r.after(ok);setTimeout(()=>{if(!QZ)return;QZ.i++;qzR()},ok?1000:1900)}
 function qzEnd(){const q=QZ;qzClose();q.onEnd&&q.onEnd(q.score,q.res.length,q.res)}
 function qzClose(){if(!QZ)return;clearInterval(QZ.tt);const pv=QZ.prev;QZ=null;$('#gqz').hidden=true;mode=pv}
+const TEACH={dorf:{n:'Lehrerin Sakura',look:'girl2',hi:'こんにちは!'},kyoto:{n:'Maiko Yuki',look:'maiko',hi:'おこしやす!'},tokio:{n:'Studentin Rika',look:'rika',hi:'やっほー!'},fuji:{n:'Bergführer Takeshi',look:'hiker',hi:'おーい!'},shiro:{n:'Mönch Ren',look:'komuso',hi:'…ようこそ。'}};
+function placeTeacher(id,ax,ay){const T0=TEACH[id],A0=AREAS[id];if(!T0||!A0||!A0.heal)return;const [hx0,hy0]=A0.heal;
+  const ok=(x,y)=>x>0&&y>0&&x<W-1&&y<H-1&&'.=k'.includes(M[y][x])&&!solid(x,y)&&!EXITS.some(e=>e.x===x&&e.y===y)&&!SIGNS[x+','+y]&&!(x===ax&&y===ay)&&!(x===hx0&&y===hy0);
+  for(let r=1;r<8;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;const x=hx0+dx,y=hy0+dy;if(ok(x,y)){NPC.push({x,y,dir:'down',n:T0.n,look:T0.look,game:'teach',area:id,stay:1,lines:[]});return}}}
+function teachGroups(a){const ids=new Set(poolOf(a).map(i=>i.id));return CATS.map(([k,nm,its])=>({k,nm,its:its.filter(i=>ids.has(i.id))})).filter(g=>g.its.length)}
+function teachTalk(n){const a=n.area,A0=AREAS[a],T0=TEACH[a],gs=teachGroups(a);if(!gs.length)return say(n.n,[['','Hier gibt es gerade nichts zu lernen.']]);
+  say(n.n,[[T0.hi,'Ich bin '+n.n+'. Ich helfe dir, alles zu lernen, was in '+A0.name+' vorkommt.'],['','Was möchtest du üben?']],()=>{
+   qzOpen({title:'📖 '+A0.jp+' · Lernen mit '+n.n,rounds:[{free:1,html:'Was möchtest du lernen?<small>Nur Inhalte aus '+A0.name+'</small>',opts:gs.map(g=>({h:'<b>'+g.nm+'</b><small>'+g.its.length+(g.its.length===1?' Eintrag':' Einträge')+'</small>',ok:true})),
+    after:j=>{const g=gs[j],lv=i=>((S.srs||{})[i.id]||[0])[0],its=shuf(g.its).sort((p,q)=>lv(p)-lv(q)).slice(0,8),kana=['hira','kata','daku','yoon'].includes(g.k);
+     QZ.rounds.push({free:1,html:'<b>Das lernst du jetzt:</b><div class="qzlearn">'+its.map(i=>'<span><b class="jp">'+esc(i.jp)+'</b><small>'+esc(kana?i.de:(i.ro?i.ro+' · ':'')+i.de)+'</small></span>').join('')+'</div><small>Schau sie dir in Ruhe an – dann kommen die Fragen.</small>',say:its.map(i=>i.jp).join('、'),opts:[{h:'<b>Los geht’s!</b>',ok:true}]});
+     its.forEach(it=>{const q=makeQ(it);QZ.rounds.push({html:qText2(q),opts:q.opts,sol:q.sol,say:q.say})})}}],
+    onEnd:(sc,tot)=>{if(!tot)return;xp(sc*3);save();say(n.n,[[sc>=tot*.8?'すごい!':sc>=tot/2?'いいね!':'がんばって!',sc+' von '+tot+' richtig! +'+sc*3+' XP. Sprich mich jederzeit wieder an.']])}})})}
 function miniGame(n){
   if(!S.flags.god)return say(n.n,[['？？？','… (Seit Mojikui da war, kann hier niemand mehr lesen.)']]);
+  if(n.game==='teach')return teachTalk(n);
   if(n.game==='rail')return railTalk(n);if(n.game==='word')return wordGame(n);if(n.game==='show')return quizShow(n);if(n.game==='menu')return menuGame(n)}
 function railTalk(n){const me=n.st,M0=STATIONS[me],oth=Object.keys(STATIONS).filter(k=>k!==me);
   say(n.n,[['ドアがしまります','Willkommen am Bahnhof '+M0.kj+' ('+M0.k+'). Die Yamanote-Linie fährt im Kreis durch ganz Tokio.'],['','Hör bei der Ansage genau hin und wähle den richtigen Halt – dann gibt es XP!']],()=>{
